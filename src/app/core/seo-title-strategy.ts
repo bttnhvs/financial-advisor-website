@@ -26,6 +26,8 @@ export class SeoTitleStrategy extends TitleStrategy {
     const url = SITE_URL + (path === '/' ? '/' : path);
 
     this.title.setTitle(title);
+    if (leaf.data['noindex']) this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    else this.meta.removeTag('name="robots"');
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:locale', content: 'hu_HU' });

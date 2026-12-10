@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "lib": ["ES2023"]
+  },
+  "include": ["**/*.ts", "../src/app/core/format.ts", "../src/app/core/site.ts", "../src/app/core/rules.ts", "../src/app/features/kgfb-reminder/kgfb.calc.ts"]
+}

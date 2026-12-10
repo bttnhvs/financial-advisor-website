@@ -20,16 +20,24 @@ Közös teendőlista Balázzsal (Google Docs): https://docs.google.com/document/
 
 ## Stack
 
-- **Angular** (legfrissebb), standalone komponensek, signals, új control flow (`@if`, `@for`).
-- **`@angular/ssr` statikus előrendereléssel** (`outputMode: 'static'`), minden route build közben HTML-lé renderelve. Nincs szerver.
-- **SCSS**, a design tokenek CSS custom propertyként (`:root`). Nincs UI-könyvtár.
-- **Űrlap:** Reactive Forms → **Web3Forms** (vagy Formspree) POST, címzett: `info@babarczibalazs.hu`. Spamvédelem: honeypot mező + Cloudflare Turnstile.
-- **Hírlevél és KGFB-emlékeztető:** **Brevo** (vagy MailerLite) feliratkozási API / beágyazott űrlap, double opt-in bekapcsolva.
-- **Képek:** `NgOptimizedImage`, WebP, `loading="lazy"` a hajtás alatt.
+**Alapelv: GDPR-szempontból a lehető legegyszerűbb, minimális számú szolgáltatóval.** Csak **AWS** (ami lehet, az `eu-central-1` Frankfurt régióban) + egy magyar **.hu domainregisztrátor**. Web3Forms, Brevo, Cloudflare (Pages, Turnstile) és Netlify **nem** kell.
+
+- **Frontend:** **Angular** (legfrissebb), standalone komponensek, signals, új control flow (`@if`, `@for`), **SCSS**, design tokenek CSS custom propertyként (`:root`), nincs UI-könyvtár. **`@angular/ssr` statikus előrendereléssel** (`outputMode: 'static'`).
+- **Tárhely:** **S3 + CloudFront** (Origin Access Control, a bucket nem publikus). ACM-tanúsítvány `us-east-1`-ben (a CloudFront csak ott fogadja el), DNS: **Route 53**. Biztonsági és gyorsítótár-fejlécek a CloudFronton / S3-objektumokon.
+- **Backend:** néhány **Lambda-függvény sima TypeScriptben** (NestJS nélkül), **API Gateway HTTP API** mögött, a CloudFront `/api/*` útvonalán (azonos origin, nincs CORS). Kód: `server/`.
+  - `contact` – visszahívás-űrlap → SES-levél az `info@babarczibalazs.hu` címre. **Nem tárol adatot.**
+  - `subscribe` / `confirm` / `unsubscribe` – hírlevél double opt-innel, **DynamoDB**-ben (token, status, `confirmedAt` mint a hozzájárulás bizonyítéka, TTL a meg nem erősített sorokra). Leiratkozáskor a sor törlődik.
+  - `kgfb-reminder` + `kgfb-send` – KGFB-emlékeztető (szintén megerősítéssel): **EventBridge Scheduler** időzíti az évforduló − 45 napra; kiküldés után a sor és az ütemezés törlődik.
+  - `newsletter-send` – hírlevél kiküldése SES-szel a megerősített címekre (kézzel indítva).
+  - `mail-forward` – az `info@` címre érkező leveleket SES receiving → S3 → Lambda továbbítja Balázs Gmailjére, utána törli.
+- **E-mail:** **SES** (`eu-central-1`), DKIM + SPF (saját MAIL FROM aldomain) + DMARC.
+- **Infra kódként:** **AWS CDK TypeScriptben** (`infra/`), **GitHub Actions** deploy OIDC-vel (nincs tárolt AWS-kulcs). Leírás: `infra/README.md`.
+- **Biztonság:** least privilege IAM, rate limit (API Gateway throttling + IP-nkénti limit DynamoDB-ben, hash-elt IP-vel) + honeypot, **logba nem kerül személyes adat**, AWS Budgets riasztás.
+- **Képek:** `NgOptimizedImage`, WebP, `loading="lazy"` a hajtás alatt (`npm run images`).
 - **SEO:** route-onként `Title` + `Meta` (description, og:*), `sitemap.xml`, `robots.txt`, JSON-LD `FinancialService` / `LocalBusiness` (Szeged).
-- **Analitika:** Plausible vagy Umami (sütimentes → nem kell süti-banner). Ha mégis GA/FB-pixel lesz, kötelező a hozzájárulás-kezelő banner.
-- **Hosting:** Cloudflare Pages vagy Netlify, GitHubról automatikus deploy. Domain: `babarczibalazs.hu`.
-- Tesztek: komponensek unit tesztje a kalkulátorra és az évforduló-számításra mindenképp.
+- **Analitika:** sütimentes (Plausible vagy Umami) → nincs süti-banner. Ha mégis GA/FB-pixel lesz, kötelező a hozzájárulás-kezelő banner.
+- **Domain:** `babarczibalazs.hu` magyar regisztrátornál, a névszerverek a Route 53-ra mutatnak.
+- Tesztek: a kalkulátor és az évforduló-számítás unit tesztje mindenképp (`ng test`); a Lambdák tesztjei: `npm run test:server`.
 
 ## Design tokenek
 
@@ -98,7 +106,7 @@ Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
 - Felmondási határidő = évforduló − 30 nap (eddig kell **beérkeznie** a felmondásnak).
 - Ha a határidő már elmúlt, a következő évi évfordulóval számol, és kiírja: „Az idei határidő már lejárt – a következő évfordulóra számoltam.”
 - Emlékeztető dátuma = évforduló − 45 nap (ha az már elmúlt, akkor ma).
-- Kimenet: évforduló, határidő (kiemelve), hátralévő napok, majd név + e-mail + hozzájárulás → Brevo feliratkozás a dátummal mint attribútum, automatizmus küldi a levelet. Sikeres küldés után zöld „Beállítva!” visszajelzés.
+- Kimenet: évforduló, határidő (kiemelve), hátralévő napok, majd név + e-mail + hozzájárulás → `POST /api/kgfb` (a szerver a kezdő dátumból maga is újraszámolja a dátumokat) → megerősítő e-mail → EventBridge Scheduler küldi az emlékeztetőt. Sikeres küldés után zöld „Beállítva!” visszajelzés.
 - Dátumformátum: `toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' })`. Figyelni a február 29-re.
 
 ### Adó-visszatérítés kalkulátor (`/nyugdij#kalkulator`)

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "AWS CDK infrastruktúra – a függőségek a gyökér package.json-ban vannak."
+}

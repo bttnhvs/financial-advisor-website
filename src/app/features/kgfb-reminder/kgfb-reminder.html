@@ -71,8 +71,6 @@
         <input id="kgfb-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
       </div>
 
-      <app-turnstile action="kgfb" />
-
       @if (errorText()) {
         <p class="error form-error" role="alert">{{ errorText() }}</p>
       }

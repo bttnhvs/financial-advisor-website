@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,7 +7,6 @@ import { LeadService, SEND_ERROR_TEXT } from '../../core/lead.service';
 import { RULES } from '../../core/rules';
 import { FeatureSection } from '../../shared/feature-section/feature-section';
 import { Icon } from '../../shared/icon/icon';
-import { Turnstile, TURNSTILE_PENDING_TEXT } from '../../shared/turnstile/turnstile';
 import { calcKgfbDates, parseIsoDate } from './kgfb.calc';
 
 type Field = 'start' | 'name' | 'email' | 'consent';
@@ -15,7 +14,7 @@ type Field = 'start' | 'name' | 'email' | 'consent';
 /** KGFB-évforduló emlékeztető (/gepjarmu-biztositas#emlekezteto) – design/pages/03-gepjarmu-biztositas.html */
 @Component({
   selector: 'app-kgfb-reminder',
-  imports: [ReactiveFormsModule, RouterLink, FeatureSection, Icon, Turnstile],
+  imports: [ReactiveFormsModule, RouterLink, FeatureSection, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './kgfb-reminder.html',
   styleUrl: './kgfb-reminder.scss',
@@ -33,7 +32,6 @@ export class KgfbReminder {
   });
 
   private readonly lead = inject(LeadService);
-  private readonly turnstile = viewChild(Turnstile);
   protected readonly sending = signal(false);
   protected readonly errorText = signal('');
 
@@ -82,33 +80,19 @@ export class KgfbReminder {
     const dates = this.dates();
     if (this.form.invalid || !start || !dates || this.sending()) return;
 
-    const turnstile = this.turnstile();
-    if (turnstile?.isPending()) {
-      this.errorText.set(TURNSTILE_PENDING_TEXT);
-      return;
-    }
-
     const v = this.form.getRawValue();
     this.sending.set(true);
     try {
-      await this.lead.subscribe({
-        type: 'kgfb',
-        email: v.email.trim(),
+      await this.lead.requestKgfbReminder({
         name: v.name.trim(),
-        kgfb: {
-          start: toIsoDate(start),
-          anniversary: toIsoDate(dates.anniversary),
-          deadline: toIsoDate(dates.deadline),
-          remindOn: toIsoDate(dates.remindOn),
-        },
+        email: v.email.trim(),
+        start: toIsoDate(start),
         honeypot: v.website,
-        turnstileToken: turnstile?.currentToken() ?? null,
       });
       this.sentRemindOn.set(formatDateHu(dates.remindOn));
       this.sent.set(true);
     } catch {
       this.errorText.set(SEND_ERROR_TEXT);
-      turnstile?.reset();
     } finally {
       this.sending.set(false);
     }

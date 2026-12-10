@@ -54,7 +54,6 @@
             <label for="hirlevel-website">Weboldal</label>
             <input id="hirlevel-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
           </div>
-          <app-turnstile action="hirlevel" />
           @if (errorText()) {
             <p class="newsletter__error" role="alert">{{ errorText() }}</p>
           }

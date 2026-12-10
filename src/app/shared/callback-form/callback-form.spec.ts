@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { LeadError, LeadService } from '../../core/lead.service';
-import { TURNSTILE_SITE_KEY } from '../turnstile/turnstile';
 import { CallbackForm } from './callback-form';
 
 describe('CallbackForm', () => {
@@ -18,7 +17,6 @@ describe('CallbackForm', () => {
         provideRouter([]),
         { provide: ActivatedRoute, useValue: { queryParamMap: query } },
         { provide: LeadService, useValue: { sendCallback } },
-        { provide: TURNSTILE_SITE_KEY, useValue: null },
       ],
     }).compileComponents();
     const fixture = TestBed.createComponent(CallbackForm);
@@ -92,7 +90,7 @@ describe('CallbackForm', () => {
     chip('hitel').click();
     await fillValid(fixture, el);
     expect(sendCallback).toHaveBeenCalledWith(
-      expect.objectContaining({ name: 'Kovács Anna', interestLabel: 'Hitel', honeypot: '', turnstileToken: null }),
+      expect.objectContaining({ name: 'Kovács Anna', interestLabel: 'Hitel', honeypot: '' }),
     );
     expect(el.querySelector('.done__title')?.textContent).toBe('Köszönöm, Kovács Anna!');
 

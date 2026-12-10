@@ -5,7 +5,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { buildCallbackMessage, DEFAULT_INTEREST_ID, findInterest, INTERESTS } from '../../core/interests';
 import { LeadService, SEND_ERROR_TEXT } from '../../core/lead.service';
 import { Icon } from '../icon/icon';
-import { Turnstile, TURNSTILE_PENDING_TEXT } from '../turnstile/turnstile';
 
 /** Query param, amivel a szolgáltatásoldalak előválasztják a chipet: `?erdeklodes=lakas`. */
 export const INTEREST_QUERY_PARAM = 'erdeklodes';
@@ -17,7 +16,7 @@ export const INTEREST_QUERY_PARAM = 'erdeklodes';
  */
 @Component({
   selector: 'app-callback-form',
-  imports: [ReactiveFormsModule, RouterLink, Icon, Turnstile],
+  imports: [ReactiveFormsModule, RouterLink, Icon],
   templateUrl: './callback-form.html',
   styleUrl: './callback-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,7 +42,6 @@ export class CallbackForm {
 
   private readonly lead = inject(LeadService);
   private readonly injector = inject(Injector);
-  private readonly turnstile = viewChild(Turnstile);
   private readonly doneTitle = viewChild<ElementRef<HTMLElement>>('doneTitle');
 
   protected readonly status = signal<'idle' | 'sending' | 'sent'>('idle');
@@ -82,12 +80,6 @@ export class CallbackForm {
     this.errorText.set('');
     if (this.form.invalid || this.status() === 'sending') return;
 
-    const turnstile = this.turnstile();
-    if (turnstile?.isPending()) {
-      this.errorText.set(TURNSTILE_PENDING_TEXT);
-      return;
-    }
-
     const v = this.form.getRawValue();
     this.status.set('sending');
     try {
@@ -98,7 +90,6 @@ export class CallbackForm {
         interestLabel: findInterest(this.interest())?.label ?? '',
         message: v.message.trim(),
         honeypot: v.website,
-        turnstileToken: turnstile?.currentToken() ?? null,
       });
       this.sentName.set(v.name.trim());
       this.status.set('sent');
@@ -106,7 +97,6 @@ export class CallbackForm {
     } catch {
       this.status.set('idle');
       this.errorText.set(SEND_ERROR_TEXT);
-      turnstile?.reset();
     }
   }
 

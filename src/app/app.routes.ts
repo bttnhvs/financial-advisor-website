@@ -43,5 +43,12 @@ export const routes: Routes = [
     data: { slug: l.path, heading: l.title, description: `${l.title} – ${SITE_NAME} pénzügyi tanácsadó, Szeged.` },
     loadComponent: () => import('./pages/legal/legal-page').then((m) => m.LegalPage),
   })),
+  // A levelekben lévő linkek oldalai – nem kerülnek a keresőbe és a sitemapbe.
+  ...(['megerosites', 'leiratkozas'] as const).map((path) => ({
+    path,
+    title: `${path === 'megerosites' ? 'Feliratkozás megerősítése' : 'Leiratkozás'} – ${TITLE_SUFFIX}`,
+    data: { mode: path === 'megerosites' ? 'confirm' : 'unsubscribe', noindex: true, description: '' },
+    loadComponent: () => import('./pages/subscription/subscription-action').then((m) => m.SubscriptionActionPage),
+  })),
   { path: '**', redirectTo: '' },
 ];

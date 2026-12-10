@@ -51,3 +51,6 @@ Thumbs.db
 /docs
 /financial-advisor.zip
 .claude/settings.local.json
+
+# CDK
+infra/cdk.out

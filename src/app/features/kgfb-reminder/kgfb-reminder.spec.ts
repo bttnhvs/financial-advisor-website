@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 import { formatDateHu } from '../../core/format';
 import { calcKgfbDates } from './kgfb.calc';
 import { LeadService } from '../../core/lead.service';
-import { TURNSTILE_SITE_KEY } from '../../shared/turnstile/turnstile';
 import { KgfbReminder } from './kgfb-reminder';
 
 describe('KgfbReminder', () => {
@@ -15,8 +14,7 @@ describe('KgfbReminder', () => {
       imports: [KgfbReminder],
       providers: [
         provideRouter([]),
-        { provide: LeadService, useValue: { subscribe } },
-        { provide: TURNSTILE_SITE_KEY, useValue: null },
+        { provide: LeadService, useValue: { requestKgfbReminder: subscribe } },
       ],
     }).compileComponents();
     const fixture = TestBed.createComponent(KgfbReminder);
@@ -63,12 +61,7 @@ describe('KgfbReminder', () => {
     await fixture.whenStable();
 
     expect(subscribe).toHaveBeenCalledWith(
-      expect.objectContaining({
-        type: 'kgfb',
-        email: 'anna@pelda.hu',
-        name: 'Kovács Anna',
-        kgfb: expect.objectContaining({ start: '2020-03-14' }),
-      }),
+      { name: 'Kovács Anna', email: 'anna@pelda.hu', start: '2020-03-14', honeypot: '' },
     );
     expect(el.querySelector('.success')?.textContent).toContain('Beállítva!');
     expect(el.querySelector('#kgfb-nev')).toBeNull();

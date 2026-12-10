@@ -25,7 +25,7 @@ export function yearWithInessive(year: number): string {
   return `${year}-${isBack ? 'ban' : 'ben'}`;
 }
 
-/** Date → „2027-03-14” (helyi idő szerint; ezt várja a Brevo dátum-attribútum). */
+/** Date → „2027-03-14” (helyi idő szerint; ezt várja a backend és a dátummező). */
 export function toIsoDate(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;

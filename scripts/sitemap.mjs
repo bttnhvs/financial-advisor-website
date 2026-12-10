@@ -6,7 +6,7 @@ const SITE_URL = 'https://babarczibalazs.hu';
 const root = process.argv[2] ?? 'dist/babarczi-balazs/browser';
 
 /** Kihagyandó útvonalak (pl. ha egy oldal noindex lesz). */
-const EXCLUDE = new Set([]);
+const EXCLUDE = new Set(['megerosites', 'leiratkozas']);
 
 function collect(dir) {
   const pages = [];

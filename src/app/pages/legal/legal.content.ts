@@ -93,15 +93,28 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
             label: 'KGFB-emlékeztető',
             value: 'Név, e-mail-cím, a kötelező biztosítás kezdete és a kiszámolt dátumok – az évforduló előtti emlékeztető küldéséhez, az Ön hozzájárulása alapján.',
           },
-          { label: 'Megőrzési idő', value: '[ ]' },
+          {
+            label: 'Megőrzési idő',
+            value:
+              'Visszahívás-kérés: a weboldal nem tárolja, e-mailben érkezik hozzám, és [ ] után törlöm. Hírlevél: a leiratkozásig. KGFB-emlékeztető: az emlékeztető kiküldéséig, utána automatikusan törlődik. Meg nem erősített feliratkozás: 7 nap után automatikusan törlődik.',
+          },
+          {
+            label: 'Visszaélések kiszűrése',
+            value:
+              'Az űrlapok túlterhelése elleni védelemhez az IP-cím egyirányúan kódolt (hash) változatát legfeljebb 1 óráig tároljuk.',
+          },
         ],
       },
       {
         title: 'Adatfeldolgozók',
         rows: [
-          { label: 'Web3Forms', value: 'A visszahívás-kérő űrlap továbbítása e-mailben. [cím, adatkezelési tájékoztató linkje]' },
-          { label: 'Brevo (Sendinblue SAS)', value: 'Hírlevél és KGFB-emlékeztető küldése. [cím, adatkezelési tájékoztató linkje]' },
-          { label: 'Cloudflare, Inc.', value: 'Tárhely és spamvédelem (Turnstile). [cím, adatkezelési tájékoztató linkje]' },
+          {
+            label: 'Amazon Web Services EMEA SARL',
+            value:
+              'Tárhely, e-mailek küldése és fogadása, a feliratkozások tárolása. Az adatok az Európai Unióban (Frankfurt) vannak. [Székhely: Luxemburg – ellenőrizendő; adatfeldolgozói feltételek linkje]',
+          },
+          { label: 'Google (Gmail)', value: 'Az info@ címre érkező levelek az én Gmail-postafiókomba kerülnek. [ellenőrizendő]' },
+          { label: 'Domainregisztrátor', value: '[ ]' },
         ],
       },
       {
@@ -153,7 +166,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
           { label: 'Látogatottság-mérés', value: '[Plausible vagy Umami – sütimentes, személyes adatot nem tárol]' },
           {
             label: 'Spamvédelem',
-            value: 'Cloudflare Turnstile az űrlapokon, a robotok kiszűréséhez. [Ellenőrizendő: a Cloudflare aktuális leírása szerint.]',
+            value: 'Rejtett csapdamező és kérésszám-korlátozás az űrlapokon – sütit nem használ.',
           },
         ],
       },

@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LeadService } from '../../core/lead.service';
-import { TURNSTILE_SITE_KEY } from '../../shared/turnstile/turnstile';
 import { Footer } from './footer';
 
 describe('Footer', () => {
@@ -13,8 +12,7 @@ describe('Footer', () => {
       imports: [Footer],
       providers: [
         provideRouter([]),
-        { provide: LeadService, useValue: { subscribe } },
-        { provide: TURNSTILE_SITE_KEY, useValue: null },
+        { provide: LeadService, useValue: { subscribeNewsletter: subscribe } },
       ],
     }).compileComponents();
     const fixture = TestBed.createComponent(Footer);
@@ -69,7 +67,7 @@ describe('Footer', () => {
     el.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click();
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
-    expect(subscribe).toHaveBeenCalledWith(expect.objectContaining({ type: 'newsletter', email: 'anna@pelda.hu' }));
+    expect(subscribe).toHaveBeenCalledWith({ email: 'anna@pelda.hu', honeypot: '' });
     expect(el.querySelector('.newsletter__done')?.textContent).toContain('megerősítő e-mailt');
   });
 });

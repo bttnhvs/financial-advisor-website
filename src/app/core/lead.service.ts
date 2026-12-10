@@ -1,26 +1,18 @@
 import { Injectable, InjectionToken, inject, isDevMode } from '@angular/core';
 import { CONTACT } from './site';
-import { INTEGRATIONS, isConfigured } from './integrations';
+import { API } from './integrations';
 
 export interface LeadConfig {
-  web3formsEndpoint: string;
-  /** null = nincs beállítva (helyőrző). */
-  web3formsAccessKey: string | null;
-  subscribeEndpoint: string;
+  api: typeof API;
   /**
-   * Fejlesztéskor (ng serve) nincs Pages Function, és a kulcsok is helyőrzők:
-   * ilyenkor a küldés csak szimulált, hogy az űrlapok végigpróbálhatók legyenek.
+   * Fejlesztéskor (ng serve) nincs backend: ilyenkor a küldés csak szimulált,
+   * hogy az űrlapok végigpróbálhatók legyenek.
    */
   simulate: boolean;
 }
 
 export const LEAD_CONFIG = new InjectionToken<LeadConfig>('LEAD_CONFIG', {
-  factory: () => ({
-    web3formsEndpoint: INTEGRATIONS.web3forms.endpoint,
-    web3formsAccessKey: isConfigured(INTEGRATIONS.web3forms.accessKey) ? INTEGRATIONS.web3forms.accessKey : null,
-    subscribeEndpoint: INTEGRATIONS.subscribeEndpoint,
-    simulate: isDevMode(),
-  }),
+  factory: () => ({ api: API, simulate: isDevMode() }),
 });
 
 export interface CallbackRequest {
@@ -31,21 +23,31 @@ export interface CallbackRequest {
   message: string;
   /** A rejtett csapdamező értéke – ha kitöltötték, robot küldte. */
   honeypot: string;
-  turnstileToken: string | null;
 }
 
-export interface SubscribeRequest {
-  type: 'newsletter' | 'kgfb';
+export interface NewsletterRequest {
   email: string;
-  name?: string;
-  /** ÉÉÉÉ-HH-NN dátumok a KGFB-emlékeztetőhöz. */
-  kgfb?: { start: string; anniversary: string; deadline: string; remindOn: string };
   honeypot: string;
-  turnstileToken: string | null;
 }
+
+export interface KgfbRequest {
+  name: string;
+  email: string;
+  /** A kockázatviselés kezdete, ÉÉÉÉ-HH-NN. A többi dátumot a szerver is kiszámolja. */
+  start: string;
+  honeypot: string;
+}
+
+export interface ConfirmResult {
+  kind: 'newsletter' | 'kgfb';
+  /** KGFB-nél az emlékeztető napja (ÉÉÉÉ-HH-NN). */
+  remindOn?: string;
+}
+
+export type LeadErrorReason = 'invalid' | 'not-found' | 'rate-limited' | 'rejected' | 'network';
 
 export class LeadError extends Error {
-  constructor(readonly reason: 'not-configured' | 'rejected' | 'network') {
+  constructor(readonly reason: LeadErrorReason) {
     super(reason);
   }
 }
@@ -53,41 +55,51 @@ export class LeadError extends Error {
 /** Közös hibaüzenet az űrlapokhoz. */
 export const SEND_ERROR_TEXT = `Nem sikerült elküldeni. Kérjük, próbálja újra, vagy hívjon: ${CONTACT.phoneDisplay}.`;
 
-/** Az űrlapok beküldése: visszahívás → Web3Forms, hírlevél és KGFB-emlékeztető → /api/subscribe (Brevo). */
+/** Az űrlapok beküldése a saját backendre (server/, AWS Lambda). */
 @Injectable({ providedIn: 'root' })
 export class LeadService {
   private readonly config = inject(LEAD_CONFIG);
 
   async sendCallback(req: CallbackRequest): Promise<void> {
     if (req.honeypot) return; // robotnak „sikert” mutatunk, de nem küldünk semmit
-    if (this.config.simulate) return this.simulated('visszahívás', req);
-
-    const accessKey = this.config.web3formsAccessKey;
-    if (!accessKey) throw new LeadError('not-configured');
-
-    await this.post(this.config.web3formsEndpoint, {
-      access_key: accessKey,
-      subject: `Visszahívás-kérés: ${req.interestLabel} – ${req.name}`,
-      from_name: 'babarczibalazs.hu',
+    await this.post('visszahívás', this.config.api.contact, {
       name: req.name,
       phone: req.phone,
-      ...(req.email ? { email: req.email } : {}),
-      'Terület': req.interestLabel,
+      email: req.email,
+      interest: req.interestLabel,
       message: req.message,
-      botcheck: '',
-      ...(req.turnstileToken ? { 'cf-turnstile-response': req.turnstileToken } : {}),
+      consent: true,
+      website: req.honeypot,
     });
   }
 
-  async subscribe(req: SubscribeRequest): Promise<void> {
+  async subscribeNewsletter(req: NewsletterRequest): Promise<void> {
     if (req.honeypot) return;
-    if (this.config.simulate) return this.simulated(req.type === 'kgfb' ? 'KGFB-emlékeztető' : 'hírlevél', req);
-
-    const { honeypot: _honeypot, ...body } = req;
-    await this.post(this.config.subscribeEndpoint, { ...body, consent: true });
+    await this.post('hírlevél', this.config.api.subscribe, { email: req.email, consent: true, website: req.honeypot });
   }
 
-  private async post(url: string, body: unknown): Promise<void> {
+  async requestKgfbReminder(req: KgfbRequest): Promise<void> {
+    if (req.honeypot) return;
+    await this.post('KGFB-emlékeztető', this.config.api.kgfb, {
+      name: req.name,
+      email: req.email,
+      start: req.start,
+      consent: true,
+      website: req.honeypot,
+    });
+  }
+
+  async confirm(token: string): Promise<ConfirmResult> {
+    const body = await this.post('megerősítés', this.config.api.confirm, { token });
+    return { kind: body['kind'] === 'kgfb' ? 'kgfb' : 'newsletter', remindOn: body['remindOn'] as string | undefined };
+  }
+
+  async unsubscribe(token: string): Promise<void> {
+    await this.post('leiratkozás', this.config.api.unsubscribe, { token });
+  }
+
+  private async post(kind: string, url: string, body: object): Promise<Record<string, unknown>> {
+    if (this.config.simulate) return this.simulated(kind, body);
     let response: Response;
     try {
       response = await fetch(url, {
@@ -98,12 +110,15 @@ export class LeadService {
     } catch {
       throw new LeadError('network');
     }
-    const json = (await response.json().catch(() => null)) as { success?: boolean; ok?: boolean } | null;
-    if (!response.ok || !(json?.success ?? json?.ok)) throw new LeadError('rejected');
+    const json = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+    if (response.ok && json?.['ok'] === true) return json;
+    const error = json?.['error'];
+    throw new LeadError(error === 'invalid' || error === 'not-found' || error === 'rate-limited' ? error : 'rejected');
   }
 
-  private async simulated(kind: string, req: object): Promise<void> {
-    console.info(`[LeadService] Fejlesztői mód: a(z) ${kind} küldése szimulált, nem ment el.`, Object.keys(req));
+  private async simulated(kind: string, body: object): Promise<Record<string, unknown>> {
+    console.info(`[LeadService] Fejlesztői mód: a(z) ${kind} küldése szimulált, nem ment el.`, Object.keys(body));
     await new Promise((resolve) => setTimeout(resolve, 400));
+    return { ok: true, kind: 'newsletter' };
   }
 }

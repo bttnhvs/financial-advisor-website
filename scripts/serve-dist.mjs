@@ -1,5 +1,5 @@
-// Helyi kiszolgáló az éles buildhez, Cloudflare Pages-hez hasonlóan: brotli/gzip tömörítés,
-// tiszta URL-ek (/hitel → hitel/index.html), és a public/_headers gyorsítótár-szabályai közelítve.
+// Helyi kiszolgáló az éles buildhez, a CloudFronthoz hasonlóan: brotli/gzip tömörítés,
+// tiszta URL-ek (/hitel → hitel/index.html), és az éles (CloudFront/S3) gyorsítótár-szabályok közelítve.
 // Lighthouse-méréshez: npm run build && node scripts/serve-dist.mjs  →  http://localhost:4300
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
