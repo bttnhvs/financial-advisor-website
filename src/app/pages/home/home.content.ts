@@ -217,14 +217,6 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     meta: 'Szeged · Hitel',
     sample: true,
   },
-  {
-    quote:
-      'Kis vállalkozásként nem volt időm a biztosításokkal és a számlavezetéssel foglalkozni. Balázs mindent egy helyre rendezett, és ha kérdésem van, ugyanazon a napon visszahív.',
-    name: 'Szabó Péter',
-    initials: 'SP',
-    meta: 'Makó · Vállalkozás',
-    sample: true,
-  },
 ];
 
 export const SEASONAL: readonly { tag: string; title: string; text: string; cta?: LinkRef }[] = [
