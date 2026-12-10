@@ -10,7 +10,8 @@
     "serve:static": "node scripts/serve-dist.mjs",
     "test:server": "vitest run --config server/vitest.config.mts",
     "images": "node scripts/images.mjs",
-    "typecheck:server": "tsc -p server"
+    "typecheck:server": "tsc -p server",
+    "local": "npm run build && node scripts/serve-dist.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

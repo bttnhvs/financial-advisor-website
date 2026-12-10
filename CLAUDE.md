@@ -38,6 +38,7 @@ Közös teendőlista Balázzsal (Google Docs): https://docs.google.com/document/
 - **Analitika:** sütimentes (Plausible vagy Umami) → nincs süti-banner. Ha mégis GA/FB-pixel lesz, kötelező a hozzájárulás-kezelő banner.
 - **Domain:** `babarczibalazs.hu` magyar regisztrátornál, a névszerverek a Route 53-ra mutatnak.
 - Tesztek: a kalkulátor és az évforduló-számítás unit tesztje mindenképp (`ng test`); a Lambdák tesztjei: `npm run test:server`.
+- **Helyi futtatás AWS nélkül:** `npm run local` → http://localhost:4300 – az éles build + helyi API (`server/local/dev-api.ts`): ugyanazok a kezelők, memóriában tárol, a leveleket a konzolra írja. Fejlesztői végpontok: `GET /api/_dev/outbox`, `GET /api/_dev/state`, `POST /api/_dev/send-reminders`.
 
 ## Design tokenek
 

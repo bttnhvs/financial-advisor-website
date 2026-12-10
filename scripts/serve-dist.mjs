@@ -1,7 +1,12 @@
 // Helyi kiszolgáló az éles buildhez, a CloudFronthoz hasonlóan: brotli/gzip tömörítés,
 // tiszta URL-ek (/hitel → hitel/index.html), és az éles (CloudFront/S3) gyorsítótár-szabályok közelítve.
-// Lighthouse-méréshez: npm run build && node scripts/serve-dist.mjs  →  http://localhost:4300
+// Helyi futtatás: npm run local  (= npm run build && node scripts/serve-dist.mjs)  →  http://localhost:4300
+//
+// A /api/* kéréseket a helyi API szolgálja ki (server/local/dev-api.ts): ugyanazok a kezelők, mint a Lambdákban,
+// de memóriában tárol, és a leveleket nem küldi el, hanem ide, a konzolra írja. API nélkül: API=off.
 import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
@@ -24,7 +29,36 @@ function resolve(urlPath) {
   return join(ROOT, 'index.html');
 }
 
-createServer((req, res) => {
+async function loadDevApi() {
+  if (process.env.API === 'off') return null;
+  const outfile = 'node_modules/.cache/babarczi/dev-api.mjs';
+  await build({ entryPoints: ['server/local/dev-api.ts'], bundle: true, platform: 'node', format: 'esm', outfile, logLevel: 'error' });
+  const { createDevApi } = await import(pathToFileURL(outfile).href + '?t=' + Date.now());
+  return createDevApi(`http://localhost:${PORT}`);
+}
+
+const devApi = await loadDevApi();
+
+async function readBody(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+createServer(async (req, res) => {
+  const url = new URL(req.url ?? '/', 'http://localhost');
+  if (url.pathname.startsWith('/api/')) {
+    if (!devApi) return res.writeHead(404).end();
+    const result = await devApi({
+      method: req.method ?? 'GET',
+      path: url.pathname,
+      query: Object.fromEntries(url.searchParams),
+      headers: Object.fromEntries(Object.entries(req.headers).map(([k, v]) => [k, String(v)])),
+      body: await readBody(req),
+    });
+    console.log(`${req.method} ${url.pathname} → ${result.statusCode}`);
+    return res.writeHead(result.statusCode ?? 200, result.headers).end(result.body);
+  }
   const file = resolve(req.url ?? '/');
   const ext = extname(file);
   let body = readFileSync(file);
@@ -37,4 +71,4 @@ createServer((req, res) => {
     else if (accept.includes('gzip')) [body, headers['Content-Encoding']] = [gzipSync(body), 'gzip'];
   }
   res.writeHead(200, headers).end(body);
-}).listen(PORT, () => console.log(`http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`http://localhost:${PORT}${devApi ? '  (helyi API: a levelek itt, a konzolon jelennek meg)' : ''}`));
