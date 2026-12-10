@@ -113,3 +113,56 @@
     color: #cfe0ff;
   }
 }
+
+// Laptopon (fekvő, ≥ 1024 px széles képernyő) a hero pontosan kitölti a látható részt a fejléc alatt,
+// és semmi nem lóg ki belőle – pl. 14 colos, 1920×1080-as kijelzőn 125–150% nagyítással (~1280×600 – 1536×730).
+// A függőleges méretek a képernyő magasságához igazodnak (svh), a dizájn értékei a felső határok.
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero {
+    --header-h: 73px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(calc(100svh - var(--header-h)), 900px);
+  }
+
+  .hero__inner {
+    gap: clamp(10px, 2.8svh, 28px);
+    padding-top: clamp(16px, 6svh, 112px);
+    padding-bottom: clamp(16px, 6svh, 96px);
+  }
+
+  .hero__badge {
+    padding: clamp(5px, 1svh, 8px) 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(34px, min(5.5vw, 7.6svh), 68px);
+
+    // Alacsony képernyőn a cím két sorban maradjon (három sor már nem férne ki).
+    @media (max-height: 900px) {
+      max-width: 19em;
+    }
+  }
+
+  .hero__lead {
+    font-size: clamp(16px, min(2vw, 2.9svh), 20px);
+    line-height: 1.5;
+  }
+
+  .hero__ctas .btn {
+    padding-block: clamp(11px, 2.2svh, 16px);
+  }
+
+  .hero__stats {
+    margin-top: clamp(0px, 2svh, 32px);
+  }
+
+  .hero__stat {
+    padding: clamp(10px, 2.2svh, 20px) 20px;
+
+    dt {
+      font-size: clamp(22px, 4svh, 30px);
+    }
+  }
+}

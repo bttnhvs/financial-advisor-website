@@ -11,7 +11,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 
-const ROOT = 'dist/babarczi-balazs/browser';
+const ROOT = process.env.ROOT ?? 'dist/babarczi-balazs/browser'; // bemutató build: ROOT=dist/demo/browser API=off
 const PORT = Number(process.env.PORT ?? 4300);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',

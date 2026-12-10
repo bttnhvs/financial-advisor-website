@@ -11,8 +11,12 @@ export interface LeadConfig {
   simulate: boolean;
 }
 
+/** Csak a bemutató buildben (npm run build:demo, angular.json „define”) igaz: ott sincs backend. */
+declare const DEMO_BUILD: boolean | undefined;
+const demoBuild = typeof DEMO_BUILD !== 'undefined' && DEMO_BUILD;
+
 export const LEAD_CONFIG = new InjectionToken<LeadConfig>('LEAD_CONFIG', {
-  factory: () => ({ api: API, simulate: isDevMode() }),
+  factory: () => ({ api: API, simulate: isDevMode() || demoBuild }),
 });
 
 export interface CallbackRequest {

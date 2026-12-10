@@ -19,6 +19,19 @@
         "scripts/serve-dist.mjs"
       ],
       "port": 4300
+    },
+    {
+      "name": "demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-dist.mjs"
+      ],
+      "env": {
+        "ROOT": "dist/demo/browser",
+        "API": "off",
+        "PORT": "4301"
+      },
+      "port": 4301
     }
   ]
 }

@@ -57,6 +57,11 @@
               ],
               "outputHashing": "all"
             },
+            "demo": {
+              "outputHashing": "all",
+              "outputPath": "dist/demo",
+              "define": { "DEMO_BUILD": "true" }
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

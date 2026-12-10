@@ -13,7 +13,36 @@ A Lambdák kódja: `server/` (tesztek: `npm run test:server`).
 
 **Várható költség:** kb. 1 USD/hó (Route 53 zóna 0,50 USD; a többi forgalom ekkora oldalnál az ingyenes kereten belül vagy fillérek; SES: 0,10 USD / 1000 levél). A Budgets 10 USD/hó felett riaszt.
 
+## Bemutató változat (domain és backend nélkül)
+
+Az oldal megmutatható a CloudFront saját címén (`https://dxxxx.cloudfront.net`), saját domain, tanúsítvány, e-mail és
+backend nélkül. Az űrlapok ebben a buildben csak **szimulálják** a küldést (nem megy levél, nem tárolódik adat), és
+a keresők nem indexelik az oldalt (`X-Robots-Tag: noindex`). A forgalom a CloudFront és az S3 ingyenes keretébe fér.
+
+A gyökérmappából:
+
+```powershell
+npm run build:demo
+```
+
+Az `infra` mappából (első alkalommal előtte egyszer: `npx cdk bootstrap aws://FIÓKSZÁM/eu-central-1`):
+
+```powershell
+$env:PREVIEW = "1"; npx cdk deploy BabarcziPreview
+```
+
+A kimenet `Url` sora a bemutató címe. Módosítás után ugyanez a két parancs. Törlés (minden törlődik):
+
+```powershell
+$env:PREVIEW = "1"; npx cdk destroy BabarcziPreview
+```
+
+Ha ugyanabban a terminálban utána az éles stackekkel dolgozol: `Remove-Item Env:PREVIEW`.
+
 ## Beállítások (környezeti változók)
+
+A beállítások nélkül a CDK hibát jelez. Ha csak kipróbálnád a `synth`-et, `$env:PLACEHOLDERS = "1"` mellett
+helyőrzőkkel fut (ezzel ne telepíts).
 
 | Név | Mi ez | Hol |
 |---|---|---|
