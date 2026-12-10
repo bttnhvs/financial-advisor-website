@@ -25,7 +25,7 @@ A gyökérmappából:
 npm run build:demo
 ```
 
-Az `infra` mappából (első alkalommal előtte egyszer: `npx cdk bootstrap aws://FIÓKSZÁM/eu-central-1`):
+Az `infra` mappából (első alkalommal előtte egyszer: `npx cdk bootstrap`). A bemutató abba a régióba települ, amelyikbe az `aws login` bejelentkezett:
 
 ```powershell
 $env:PREVIEW = "1"; npx cdk deploy BabarcziPreview

@@ -37,7 +37,9 @@ const app = new cdk.App();
 cdk.Tags.of(app).add('project', 'babarczibalazs');
 
 if (process.env['PREVIEW'] === '1') {
-  new PreviewStack(app, 'BabarcziPreview', { env: { account, region: 'eu-central-1' }, repoRoot });
+  // A bemutató abba a régióba megy, amelyikbe az AWS CLI be van jelentkezve (pl. egy Free plan projekt régiója).
+  const region = process.env['CDK_DEFAULT_REGION'] ?? 'eu-central-1';
+  new PreviewStack(app, 'BabarcziPreview', { env: { account, region }, repoRoot });
 } else {
   const global = new GlobalStack(app, 'BabarcziGlobal', {
     env: { account, region: 'us-east-1' },
