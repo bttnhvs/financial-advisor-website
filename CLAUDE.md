@@ -62,7 +62,7 @@ Betűtípusok: **Manrope** (címek, 700–800), **Inter** (szövegtörzs, 400–
 
 Szekcióritmus a főoldalon (fentről): navy hero → fehér → `#F5F8FF` → navy → fehér → `#F5F8FF` → fehér (navy kártya) → `#E3ECFF` → fehér → `#F5F8FF` (GYIK) → `#E3ECFF` (kapcsolat) → navy lábléc.
 
-Tartalom max. szélesség 1120 px (fejléc 1280 px), oldalsó padding `clamp(24px, 6vw, 96px)`, szekció padding ~88–96 px. Kártyák: 16–22 px lekerekítés. Gombok és inputok min. 44–52 px magasak (érintés). Akadálymentesség: WCAG AA kontraszt, minden képnek alt, label minden inputhoz, billentyűzettel kezelhető chipek.
+Tartalom max. szélesség 1280 px, ugyanannyi, mint a fejlécé (a szélek egy vonalban vannak; Bettina döntése, a dizájnban 1120 px volt), oldalsó padding `clamp(20px, 3vw, 48px)`, szekció padding ~88–96 px. Kártyák: 16–22 px lekerekítés. Gombok és inputok min. 44–52 px magasak (érintés). Akadálymentesség: WCAG AA kontraszt, minden képnek alt, label minden inputhoz, billentyűzettel kezelhető chipek.
 
 ## Oldaltérkép (route-ok)
 

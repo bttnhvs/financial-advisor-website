@@ -22,8 +22,8 @@
   --whatsapp-strong: #15803d;
   --nav-link: #334155;
   --bordo-on-dark: #f4b6c7;
-  --rocket-blue: #2563eb;
-  --rocket-blue-light: #93c5fd;
+  --rocket-teal: #005f73; // a Rocket Web márkaszíne (rocketweb projekt)
+  --rocket-teal-light: #73a7b2; // ugyanez sötét háttérre
   --white: #ffffff;
   --success: #15803d;
   --success-soft: #e7f6ee;
@@ -35,9 +35,10 @@
   --font-body: 'Inter Variable', 'Inter Variable Fallback', Arial, sans-serif;
 
   // Layout
-  --content-max: 1120px;
+  // A tartalom ugyanolyan széles, mint a fejléc menüsora (szélek egy vonalban).
   --header-max: 1280px;
-  --page-pad-x: clamp(24px, 6vw, 96px);
+  --content-max: var(--header-max);
+  --page-pad-x: clamp(20px, 3vw, 48px);
   --section-pad-y: clamp(64px, 8vw, 96px);
 
   // Formák

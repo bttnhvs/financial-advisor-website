@@ -70,7 +70,7 @@ button {
 
 // Közös segédosztályok
 .container {
-  // a dizájnban a 1120 px a paddinget is tartalmazza
+  // a max. szélesség a paddinget is tartalmazza (ugyanúgy, mint a fejlécben)
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 var(--page-pad-x);
