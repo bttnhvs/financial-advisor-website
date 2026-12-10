@@ -1,0 +1,58 @@
+<app-feature-section
+  sectionId="kalkulator"
+  pill="Adó-visszatérítés kalkulátor"
+  title="Mennyit kap vissza az államtól?"
+  [lead]="intro.lead"
+  [points]="intro.points"
+>
+  <div class="amount">
+    <div class="amount__head">
+      <label for="havi-befizetes" class="amount__label">Havi befizetés</label>
+      <output for="havi-befizetes" class="amount__value">{{ ft(monthly()) }}</output>
+    </div>
+    <input
+      id="havi-befizetes"
+      type="range"
+      class="amount__slider"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [value]="monthly()"
+      [attr.aria-valuetext]="ft(monthly())"
+      (input)="onSlide($event)"
+    />
+    <div class="presets" role="group" aria-label="Gyakori összegek">
+      @for (p of presets; track p) {
+        <button type="button" class="preset" [class.preset--active]="p === monthly()" [attr.aria-pressed]="p === monthly()"
+          (click)="monthly.set(p)">
+          {{ p === maxPreset ? 'Maximum: ' + ft(p) : ft(p) }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <dl class="stats">
+    <div class="stat">
+      <dt>Éves befizetés</dt>
+      <dd><strong>{{ ft(result().yearly) }}</strong><small>12 havi befizetés</small></dd>
+    </div>
+    <div class="stat stat--dark stat--main">
+      <dt>Éves adó-visszatérítés</dt>
+      <dd><strong>{{ ft(result().refund) }}</strong><small>a nyugdíjszámlájára érkezik</small></dd>
+    </div>
+    <div class="stat">
+      <dt>10 év alatt</dt>
+      <dd><strong>{{ ft(result().tenYears) }}</strong><small>csak a visszatérítések, hozam nélkül</small></dd>
+    </div>
+  </dl>
+
+  <div class="cap">
+    <div class="cap__track" aria-hidden="true">
+      <div class="cap__bar" [class.cap__bar--full]="result().atCap" [style.width.%]="result().capUsedPct"></div>
+    </div>
+    <p class="cap__text" aria-live="polite">{{ capText() }}</p>
+  </div>
+
+  <a class="cta" routerLink="/kapcsolat" [queryParams]="offerQuery">Segítsen beállítani – visszahívást kérek</a>
+  <p class="fine">{{ finePrint }}</p>
+</app-feature-section>

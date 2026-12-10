@@ -1,0 +1,19 @@
+// Metrika-igazított tartalék betűtípusok (Capsize, @capsizecss/metrics alapján generálva):
+// amíg a Manrope / Inter betöltődik, az Arial ugyanakkora helyet foglal, így a csere nem okoz elrendezés-ugrást (CLS).
+@font-face {
+  font-family: 'Manrope Variable Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 103.3095%;
+  descent-override: 29.074%;
+  line-gap-override: 0%;
+  size-adjust: 103.1851%;
+}
+
+@font-face {
+  font-family: 'Inter Variable Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+  size-adjust: 107.1194%;
+}

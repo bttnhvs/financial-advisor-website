@@ -1,0 +1,157 @@
+@use 'form-fields';
+
+:host {
+  display: block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 36px);
+  border-top: 5px solid var(--primary);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(11, 31, 58, 0.08);
+}
+
+.form__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form__title {
+  font-size: 22px;
+}
+
+.form__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.form__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-mid);
+  color: var(--primary-hover);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+// Chipek (rádiógombok)
+.chips {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chips__legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--nav-link);
+}
+
+.chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-blue);
+  border-radius: 999px;
+  background: var(--bg-light);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+.chip--active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--white);
+}
+
+// Mezők
+
+.form__error {
+  margin: 0;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+// Sikeres küldés
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.done__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--bg-mid);
+  color: var(--primary);
+}
+
+.done__title {
+  font-size: 24px;
+  outline: none;
+}
+
+.done__text {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.done__again {
+  min-height: var(--touch-min);
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-blue);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+}

@@ -1,0 +1,294 @@
+:host {
+  display: block;
+}
+
+.footer {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+a {
+  color: var(--on-dark);
+
+  &:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+%row {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-left: var(--page-pad-x);
+  padding-right: var(--page-pad-x);
+}
+
+// Hírlevél
+.newsletter {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.newsletter__inner {
+  @extend %row;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.newsletter__intro {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.newsletter__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--bordo-on-dark);
+}
+
+.newsletter__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.newsletter__title {
+  font-size: 20px;
+  color: var(--white);
+}
+
+.newsletter__text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.newsletter__form {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.newsletter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+
+    &::placeholder {
+      color: var(--on-dark);
+      opacity: 0.85;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--bordo-on-dark);
+    }
+  }
+
+  button {
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--bordo);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--bordo-hover);
+    }
+  }
+}
+
+.newsletter__consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+
+  input {
+    margin: 2px 0 0;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  a {
+    color: var(--white);
+    text-decoration: underline;
+  }
+}
+
+.newsletter__error {
+  font-size: 13px;
+  color: var(--bordo-on-dark);
+}
+
+// Fő rész
+.main {
+  @extend %row;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.main__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.main__name {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 18px;
+}
+
+.main__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.main__heading {
+  color: var(--white);
+}
+
+.main__strong-link {
+  color: var(--white);
+}
+
+// Alsó sáv
+.bottom {
+  @extend %row;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bottom__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bottom__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  a {
+    color: var(--white);
+  }
+}
+
+// rocket.web jelvény
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-dark);
+  font-size: 13px;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.credit__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.credit__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--rocket-blue);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.credit__wordmark {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.credit__rocket {
+  font-weight: 800;
+}
+
+.credit__web {
+  font-weight: 500;
+  color: var(--rocket-blue-light);
+}
+
+.newsletter__done {
+  flex: 1 1 380px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  line-height: 1.5;
+
+  app-icon {
+    flex: 0 0 auto;
+    color: #4ade80;
+  }
+}
+
+.newsletter__row button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}

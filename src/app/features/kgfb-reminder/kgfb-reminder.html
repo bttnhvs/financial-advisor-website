@@ -1,0 +1,97 @@
+<app-feature-section
+  sectionId="emlekezteto"
+  pill="Ingyenes emlékeztető"
+  pillIcon="calendar"
+  title="Mikor válthat kötelezőt?"
+  [lead]="intro.lead"
+  [points]="intro.points"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="reminder">
+    <div class="field">
+      <label for="kgfb-kezdet">Mikor kötötte a jelenlegi kötelezőjét?</label>
+      <input id="kgfb-kezdet" type="date" formControlName="start" min="1990-01-01"
+        aria-describedby="kgfb-kezdet-sugo" [attr.aria-invalid]="showError('start')" />
+      <span id="kgfb-kezdet-sugo" class="hint">A kötvényen vagy a biztosító levelében „kockázatviselés kezdete” néven találja.</span>
+      @if (showError('start')) {
+        <p class="error">Kérjük, adja meg a kockázatviselés kezdetét.</p>
+      }
+    </div>
+
+    <dl class="stats" aria-live="polite">
+      <div class="stat">
+        <dt>Következő évforduló</dt>
+        <dd><strong>{{ view().anniversary }}</strong><small>ekkor indulhat az új szerződés</small></dd>
+      </div>
+      <div class="stat stat--dark">
+        <dt>Felmondás határideje</dt>
+        <dd><strong>{{ view().deadline }}</strong><small>eddig kell beérkeznie</small></dd>
+      </div>
+      <div class="stat">
+        <dt>Hátralévő idő</dt>
+        <dd><strong>{{ view().daysLeft }}</strong><small>a határidőig</small></dd>
+      </div>
+    </dl>
+
+    @if (view().note; as note) {
+      <p class="note">{{ note }}</p>
+    }
+
+    @if (!sent()) {
+      <div class="row">
+        <div class="field">
+          <label for="kgfb-nev">Név</label>
+          <input id="kgfb-nev" type="text" formControlName="name" placeholder="Kovács Anna" autocomplete="name"
+            [attr.aria-invalid]="showError('name')" />
+          @if (showError('name')) {
+            <p class="error">Kérjük, adja meg a nevét.</p>
+          }
+        </div>
+        <div class="field">
+          <label for="kgfb-email">E-mail</label>
+          <input id="kgfb-email" type="email" formControlName="email" placeholder="anna@pelda.hu" autocomplete="email"
+            [attr.aria-invalid]="showError('email')" />
+          @if (showError('email')) {
+            <p class="error">Kérjük, adjon meg egy érvényes e-mail-címet.</p>
+          }
+        </div>
+      </div>
+
+      <div>
+        <label class="consent">
+          <input type="checkbox" formControlName="consent" [attr.aria-invalid]="showError('consent')" />
+          <span>Elfogadom az <a routerLink="/adatkezeles">adatkezelési tájékoztatót</a>, és kérem, hogy az évforduló előtt e-mailben emlékeztessenek.</span>
+        </label>
+        @if (showError('consent')) {
+          <p class="error">Az emlékeztetőhöz kérjük, fogadja el az adatkezelési tájékoztatót.</p>
+        }
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="kgfb-website">Weboldal</label>
+        <input id="kgfb-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <app-turnstile action="kgfb" />
+
+      @if (errorText()) {
+        <p class="error form-error" role="alert">{{ errorText() }}</p>
+      }
+
+      <button type="submit" class="submit" [disabled]="sending()">
+        @if (sending()) {
+          Küldés…
+        } @else {
+          Kérem az emlékeztetőt{{ view().remindOn ? ' – ' + view().remindOn : '' }}
+        }
+      </button>
+    } @else {
+      <div class="success" role="status">
+        <app-icon name="check" [size]="24" [strokeWidth]="2.4" class="success__icon" />
+        <p>
+          <strong>Beállítva!</strong> {{ sentRemindOn() }} körül e-mailben jelentkezem, és addigra összehasonlítom a
+          lehetőségeket. Előbb kérjük, erősítse meg a feliratkozást a most küldött e-mailben.
+        </p>
+      </div>
+    }
+  </form>
+</app-feature-section>

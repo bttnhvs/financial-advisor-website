@@ -1,0 +1,83 @@
+<header class="header">
+  <div class="header__inner">
+    <a routerLink="/" class="brand">
+      <app-logo class="brand__logo" />
+      <span class="brand__text">
+        <strong class="brand__name">Babarczi Balázs</strong>
+        <span class="brand__role">Pénzügyi tanácsadó · Szeged</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Fő navigáció">
+      @for (item of nav; track item.label) {
+        <a
+          class="nav__link"
+          [routerLink]="item.link"
+          [fragment]="item.fragment"
+          routerLinkActive
+          [routerLinkActiveOptions]="activeOptions(item)"
+          ariaCurrentWhenActive="page"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      <a class="btn-phone" [href]="contact.phoneHref">
+        <app-icon name="phone" [size]="18" />{{ contact.phoneDisplay }}
+      </a>
+      <a
+        class="btn-whatsapp"
+        [href]="contact.whatsappUrl"
+        aria-label="WhatsApp üzenet"
+        title="Írjon WhatsAppon"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="whatsapp" />
+      </a>
+      <a class="btn-cta" routerLink="/kapcsolat">Ingyenes konzultáció</a>
+    </div>
+
+    <button
+      #toggle
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobil-menu"
+      (click)="toggleMenu()"
+    >
+      <span class="visually-hidden">{{ menuOpen() ? 'Menü bezárása' : 'Menü' }}</span>
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" [strokeWidth]="2.2" />
+    </button>
+  </div>
+
+  <div id="mobil-menu" class="mobile-menu" [hidden]="!menuOpen()">
+    <nav aria-label="Mobil navigáció">
+      <ul class="mobile-menu__list">
+        @for (item of nav; track item.label) {
+          <li>
+            <a
+              class="mobile-menu__link"
+              [routerLink]="item.link"
+              [fragment]="item.fragment"
+              routerLinkActive
+              [routerLinkActiveOptions]="activeOptions(item)"
+              ariaCurrentWhenActive="page"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn-cta" routerLink="/kapcsolat">Ingyenes konzultáció</a>
+      <a class="btn-phone" [href]="contact.phoneHref">
+        <app-icon name="phone" [size]="18" />{{ contact.phoneDisplay }}
+      </a>
+      <a class="btn-whatsapp btn-whatsapp--wide" [href]="contact.whatsappUrl" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" />WhatsApp
+      </a>
+    </div>
+  </div>
+</header>

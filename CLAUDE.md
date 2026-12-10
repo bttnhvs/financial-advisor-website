@@ -1,0 +1,134 @@
+# Babarczi Balázs – pénzügyi tanácsadó weboldal
+
+Lead-generáló bemutatkozó weboldal Babarczi Balázs szegedi OVB-s pénzügyi tanácsadónak.
+Készíti: **Rocket Web** (Bettina). A cél: új ügyfelek szerzése (visszahívás-kérés, hívás, WhatsApp, hírlevél, KGFB-emlékeztető).
+
+A weboldal **magyar nyelvű**, az ügyfelet magázza („Ön”). Minden szöveg a `design/pages/` alatti HTML-fájlokból vehető át.
+
+## Mi van ebben a mappában
+
+| Útvonal | Tartalom |
+|---|---|
+| `design/pages/*.html` | A végleges többoldalas dizájn oldalanként, statikus HTML-ként, inline stílusokkal. Ez a **vizuális és szöveges referencia**: böngészőben megnyitható. Nem production kód, komponensekre kell bontani. |
+| `design/canvas-source/` | A tervezővászon eredeti forrásfájljai (`MP_*` = többoldalas verzió, `Main`/`Green` = egyoldalas kék/zöld változat, `Urlap*` = űrlapváltozatok, `Logok*` = logótervek). Csak referencia. A `MP_*` fájlok végén lévő `<script type="text/x-dc">` blokk mutatja az interaktív logikát (űrlap, kalkulátor, emlékeztető). |
+| `assets/images/` | A felhasznált képek (Pexels, Unsplash, Pixabay – ingyenes licenc). Élesítés előtt WebP-be konvertálni, több méretben. |
+| `assets/logo.svg` | A pajzs logó (fehér pajzs, sötétkék keret, egymásba csúszó sötétkék és bordó „B”). |
+| `docs/` | Ügyfélszerzési javaslatok Balázsnak (Word). |
+
+Figma (ugyanez a dizájn): https://www.figma.com/design/l5YszXaoN0Mtl9nmIQ0fbs
+Közös teendőlista Balázzsal (Google Docs): https://docs.google.com/document/d/1VPs34D8P5BMA2QCMLT1tavUQQjrgk_E0DA9k1vb-17o/edit
+
+## Stack
+
+- **Angular** (legfrissebb), standalone komponensek, signals, új control flow (`@if`, `@for`).
+- **`@angular/ssr` statikus előrendereléssel** (`outputMode: 'static'`), minden route build közben HTML-lé renderelve. Nincs szerver.
+- **SCSS**, a design tokenek CSS custom propertyként (`:root`). Nincs UI-könyvtár.
+- **Űrlap:** Reactive Forms → **Web3Forms** (vagy Formspree) POST, címzett: `info@babarczibalazs.hu`. Spamvédelem: honeypot mező + Cloudflare Turnstile.
+- **Hírlevél és KGFB-emlékeztető:** **Brevo** (vagy MailerLite) feliratkozási API / beágyazott űrlap, double opt-in bekapcsolva.
+- **Képek:** `NgOptimizedImage`, WebP, `loading="lazy"` a hajtás alatt.
+- **SEO:** route-onként `Title` + `Meta` (description, og:*), `sitemap.xml`, `robots.txt`, JSON-LD `FinancialService` / `LocalBusiness` (Szeged).
+- **Analitika:** Plausible vagy Umami (sütimentes → nem kell süti-banner). Ha mégis GA/FB-pixel lesz, kötelező a hozzájárulás-kezelő banner.
+- **Hosting:** Cloudflare Pages vagy Netlify, GitHubról automatikus deploy. Domain: `babarczibalazs.hu`.
+- Tesztek: komponensek unit tesztje a kalkulátorra és az évforduló-számításra mindenképp.
+
+## Design tokenek
+
+Betűtípusok: **Manrope** (címek, 700–800), **Inter** (szövegtörzs, 400–600). Google Fonts, `display=swap`, ideálisan self-hostolva.
+
+| Token | Érték | Használat |
+|---|---|---|
+| `--navy` | `#0B1F3A` | sötét szekciók, címek, lábléc, logó keret |
+| `--primary` | `#0369A1` | linkek, elsődleges kék gombok, eyebrow feliratok |
+| `--primary-hover` | `#075985` | |
+| `--bordo` | `#A3244A` | fő CTA gombok, kiemelések, számozás |
+| `--bordo-soft` | `#F8E1E8` | bordó címkék háttere (szöveg: `#7A1534`) |
+| `--bg-light` | `#F5F8FF` | halványkék szekcióháttér |
+| `--bg-mid` | `#E3ECFF` | űrlap, vélemények, kalkulátor szekció háttere |
+| `--text` | `#0F172A` | szövegtörzs |
+| `--muted` | `#475569` | másodlagos szöveg |
+| `--border` | `#E2E8F0` / `#DCE7FA` | kártyák, inputok kerete |
+| `--on-dark` | `#C7D6F2` | szöveg sötét háttéren |
+| `--on-dark-accent` | `#8DB4FF` | eyebrow sötét háttéren |
+| `--whatsapp` | `#25D366` | WhatsApp gomb |
+
+Szekcióritmus a főoldalon (fentről): navy hero → fehér → `#F5F8FF` → navy → fehér → `#F5F8FF` → fehér (navy kártya) → `#E3ECFF` → fehér → `#F5F8FF` (GYIK) → `#E3ECFF` (kapcsolat) → navy lábléc.
+
+Tartalom max. szélesség 1120 px (fejléc 1280 px), oldalsó padding `clamp(24px, 6vw, 96px)`, szekció padding ~88–96 px. Kártyák: 16–22 px lekerekítés. Gombok és inputok min. 44–52 px magasak (érintés). Akadálymentesség: WCAG AA kontraszt, minden képnek alt, label minden inputhoz, billentyűzettel kezelhető chipek.
+
+## Oldaltérkép (route-ok)
+
+| Route | Referencia |
+|---|---|
+| `/` | `01-fooldal.html` |
+| `/lakas-vagyonbiztositas` | `02-…` |
+| `/gepjarmu-biztositas` | `03-…` (KGFB-emlékeztetővel) |
+| `/elet-balesetbiztositas` | `04-…` |
+| `/megtakaritas` | `05-…` |
+| `/nyugdij` | `06-…` (adó-visszatérítés kalkulátorral) |
+| `/egeszsegpenztar` | `07-…` |
+| `/hitel` | `08-…` |
+| `/vallalkozasoknak` | `09-…` |
+| `/tarsashaz-biztositas` | `10-…` |
+| `/rolam` | `11-rolam.html` |
+| `/kapcsolat` | `12-kapcsolat.html` |
+| `/impresszum`, `/adatkezeles`, `/panaszkezeles`, `/sutik` | még nincs dizájn – egyszerű szövegoldal-sablon, adatok Balázstól |
+
+## Közös elemek (komponensek)
+
+- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: Szolgáltatások, Vállalkozásoknak, Rólam, Kapcsolat; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
+- **Mobil alsó sáv** (≤768 px, fixed): „Hívás” (kék) + „WhatsApp” (zöld) gomb, `env(safe-area-inset-bottom)`.
+- **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek, elérhetőség, jogi linkek, „© Babarczi Balázs EV · Szeged · Felügyeleti hatóság: Magyar Nemzeti Bank”, és „A weboldalt készítette: rocket.web” jelvény (kék négyzet rakéta ikonnal).
+- **Szolgáltatásoldal sablon** (a 9 aloldal ugyanaz a szerkezet, más tartalommal): breadcrumb → split hero képpel → „Kinek ajánlom?” (4 kártya) → „Erre figyeljen” (5 pont) → „Hogyan segítek” (3 lépés) → GYIK (3 kérdés, `<details>`) → „Ez is érdekelheti” (3 kapcsolódó kártya) → sötét CTA sáv. Érdemes egy adatvezérelt `ServicePageComponent`-et írni, a tartalmat pedig oldalanként TS/JSON fájlba tenni.
+
+## Főoldal szekciói
+
+Hero (navy, statisztikák: [X] év, [X] elismerés, Szeged) → „Mi történik most az életében?” (6 élethelyzet-kártya linkekkel) → Magánszemélyeknek (6 képes kártya) → Vállalkozásoknak (navy) → Rólam (portré, „Elismerések és vizsgák”) → Így dolgozunk együtt (3 lépés) → „Mennyibe kerül a tanácsadás?” (0 Ft, jutalék magyarázat) → Ügyfélvélemények (4 kártya) → Aktuális (3 szezonális kártya) → GYIK (6 kérdés) → Kapcsolat (űrlap) → lábléc.
+
+## Interaktív funkciók
+
+### Visszahívás-kérő űrlap
+Mezők: Név, Telefonszám, E-mail, érdeklődési chip (egy választható), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). Fejléc-címke: „Munkanapokon 24 órán belül visszahívom”.
+Chip-opciók (id → címke → mondatrész az üzenetben):
+`lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
+Az üzenet mező előtöltése: `Helló, {név || 'XY'} vagyok, érdekelne {phrase}.` – a chip és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő chip legyen kiválasztva.
+
+### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)
+Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
+- Következő évforduló = a dátum hónap/nap értéke az aktuális évben; ha ma vagy korábbi, akkor a következő évben.
+- Felmondási határidő = évforduló − 30 nap (eddig kell **beérkeznie** a felmondásnak).
+- Ha a határidő már elmúlt, a következő évi évfordulóval számol, és kiírja: „Az idei határidő már lejárt – a következő évfordulóra számoltam.”
+- Emlékeztető dátuma = évforduló − 45 nap (ha az már elmúlt, akkor ma).
+- Kimenet: évforduló, határidő (kiemelve), hátralévő napok, majd név + e-mail + hozzájárulás → Brevo feliratkozás a dátummal mint attribútum, automatizmus küldi a levelet. Sikeres küldés után zöld „Beállítva!” visszajelzés.
+- Dátumformátum: `toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' })`. Figyelni a február 29-re.
+
+### Adó-visszatérítés kalkulátor (`/nyugdij#kalkulator`)
+- Havi befizetés csúszkával (2 000–100 000 Ft, lépték 500) + gyorsgombok: 5 000, 10 000, 20 000, „Maximum: 62 500”.
+- Éves befizetés = havi × 12. Visszatérítés = min(éves × 20%, 150 000 Ft). 10 év = visszatérítés × 10 (hozam nélkül).
+- Keret-sáv: visszatérítés / 150 000; alatta: hány %-ot használ ki, és havonta mennyivel többet kellene befizetni a teljes kerethez (62 500 − havi). 62 500 felett: „A havi 62 500 Ft feletti rész után már nem jár visszatérítés.”
+- Apró betű: tájékoztató jellegű; legfeljebb a befizetett SZJA-ig jár; a 150 000 Ft-os keret közös az egészség- és önsegélyező pénztárral; hozamot nem tartalmaz.
+- **A számok (20%, 150 000, 62 500, 30 nap, 45 nap) egyetlen config fájlban legyenek** `lastChecked` dátummal; évente (dec–jan) ellenőrizni az SZJA-törvény változásai miatt.
+
+## Jogi és tartalmi szabályok
+
+- Balázs OVB-n keresztül dolgozó közvetítő (valószínűleg többes ügynök). **Ne írjuk, hogy „alkusz”**, amíg ezt nem erősíti meg. Kötelező: impresszum MNB-nyilvántartási számmal, panaszkezelési tájékoztató link, adatkezelési tájékoztató (GDPR), hozzájárulás minden űrlapnál.
+- **Ügyfélvéleményeket nem szabad kitalálni.** A dizájnban lévő 4 vélemény „MINTA” címkés helyőrző; élesben csak valódi, engedéllyel közölt vélemény mehet ki (vagy a szekció kimarad).
+- Ne ígérjünk garantáltan olcsóbb árat („Gyakran olcsóbb is” a megengedett megfogalmazás, Balázs megerősítése után).
+- Az OVB logó és név használatához OVB-jóváhagyás kell.
+
+## Még hiányzó adatok (helyőrzők a dizájnban)
+
+`[X] év` tapasztalat · `[X] elismerés` és az elismerések/vizsgák listája · impresszum adatai (MNB-szám, adószám, OVB-jogviszony, panaszkezelési link, tárhelyszolgáltató) · valódi vélemények · LinkedIn URL · Hitel oldal GYIK-válasz `[Balázs adja meg.]` · Rólam oldal `[Balázs saját értéke]` · az első beszélgetés pontos hossza/módja. Részletek és státusz: a fenti Google Docs teendőlistában.
+
+## Elérhetőség (a tartalomhoz)
+
+Telefon: +36 30 331 1106 · E-mail: info@babarczibalazs.hu · WhatsApp: https://wa.me/36303311106 · Digitális névjegykártya: https://me.ovb.hu/babarczi.balazs/ · Helyszín: Szeged.
+
+## Munkamódszer
+
+1. Angular projekt létrehozása (`ng new`, SCSS, SSR), tokenek és alap layout (fejléc, lábléc, mobil sáv).
+2. Főoldal, majd a szolgáltatásoldal sablon adatvezérelten, utána Rólam és Kapcsolat.
+3. Űrlap, kalkulátor, emlékeztető – unit tesztekkel.
+4. SEO, jogi oldalak, képoptimalizálás, Lighthouse (cél: 90+ minden kategóriában), mobil teszt.
+5. Deploy.
+
+Mindig a `design/pages/` HTML-jéhez igazodj pixelre és szövegre; ha eltérnél tőle, előbb kérdezz.

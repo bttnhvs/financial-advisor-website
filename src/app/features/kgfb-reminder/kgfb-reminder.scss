@@ -1,0 +1,64 @@
+@use 'form-fields';
+@use 'stats';
+
+.reminder {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// A dizájnban ezek a mezők kerettel jelennek meg.
+.field input {
+  width: 100%;
+  border-color: var(--border-blue);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bordo);
+}
+
+.submit {
+  background: var(--bordo);
+
+  &:hover {
+    background: var(--bordo-hover);
+  }
+}
+
+.success {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--success-soft);
+  color: var(--success-text);
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+.success__icon {
+  flex: 0 0 auto;
+  color: var(--success);
+}
+
+.form-error {
+  margin: 0;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}

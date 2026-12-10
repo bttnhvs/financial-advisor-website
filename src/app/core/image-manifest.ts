@@ -1,0 +1,80 @@
+// GENERÁLT FÁJL – ne szerkeszd kézzel. Forrás: scripts/images.mjs (npm run images).
+export const IMAGE_WIDTHS: Readonly<Record<string, readonly number[]>> = {
+  "babarczi-balazs-portre": [
+    160,
+    400,
+    500
+  ],
+  "egeszsegpenztar-orvos": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "elet-csalad": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "gepjarmu-autoszalon": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "hero-kezfogas": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "hitel-illusztracio": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "hitel-kulcs": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "kezfogas-oltony": [
+    400,
+    800,
+    1200,
+    1280
+  ],
+  "lakas-kulcsatadas": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "megtakaritas-malacpersely": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "nyugdij-konzultacio": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "tarsashaz": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "vallalkozasok-csapat": [
+    400,
+    800,
+    1200,
+    1600
+  ]
+};

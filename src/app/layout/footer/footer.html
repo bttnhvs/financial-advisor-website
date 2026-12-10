@@ -1,0 +1,126 @@
+<footer class="footer">
+  <!-- Hírlevél -->
+  <div class="newsletter">
+    <div class="newsletter__inner">
+      <div class="newsletter__intro">
+        <span class="newsletter__icon"><app-icon name="mail" [size]="24" /></span>
+        <div class="newsletter__copy">
+          <h2 class="newsletter__title">Hírlevél – szólok, ha határidő közeleg</h2>
+          <p class="newsletter__text">
+            Negyedévente egy rövid levél: kötelezőváltás, év végi pénztári befizetés, fontos változások. Bármikor
+            leiratkozhat.
+          </p>
+        </div>
+      </div>
+
+      @if (status() === 'sent') {
+        <p class="newsletter__done" role="status">
+          <app-icon name="check" [size]="22" [strokeWidth]="2.4" />
+          <span><strong>Már csak egy lépés:</strong> küldtem egy megerősítő e-mailt. Kérjük, kattintson a benne lévő linkre.</span>
+        </p>
+      } @else {
+        <form class="newsletter__form" [formGroup]="newsletterForm" (ngSubmit)="subscribe()" novalidate>
+          <div class="newsletter__row">
+            <label for="hirlevel-email" class="visually-hidden">E-mail-cím a hírlevélhez</label>
+            <input
+              id="hirlevel-email"
+              type="email"
+              formControlName="email"
+              placeholder="E-mail-címe"
+              autocomplete="email"
+              [attr.aria-invalid]="attempted() && newsletterForm.controls.email.invalid"
+              [attr.aria-describedby]="attempted() && newsletterForm.controls.email.invalid ? 'hirlevel-email-hiba' : null"
+            />
+            <button type="submit" [disabled]="status() === 'sending'">{{ status() === 'sending' ? 'Küldés…' : 'Feliratkozom' }}</button>
+          </div>
+          @if (attempted() && newsletterForm.controls.email.invalid) {
+            <p id="hirlevel-email-hiba" class="newsletter__error">Kérjük, adjon meg egy érvényes e-mail-címet.</p>
+          }
+          <label class="newsletter__consent">
+            <input
+              type="checkbox"
+              formControlName="consent"
+              [attr.aria-invalid]="attempted() && newsletterForm.controls.consent.invalid"
+            />
+            <span
+              >Hozzájárulok, hogy hírlevelet küldjenek nekem. Az
+              <a routerLink="/adatkezeles">adatkezelési tájékoztatót</a> elolvastam.</span
+            >
+          </label>
+          @if (attempted() && newsletterForm.controls.consent.invalid) {
+            <p class="newsletter__error">A feliratkozáshoz kérjük, fogadja el a hozzájárulást.</p>
+          }
+          <div class="hp-field" aria-hidden="true">
+            <label for="hirlevel-website">Weboldal</label>
+            <input id="hirlevel-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <app-turnstile action="hirlevel" />
+          @if (errorText()) {
+            <p class="newsletter__error" role="alert">{{ errorText() }}</p>
+          }
+        </form>
+      }
+    </div>
+  </div>
+
+  <!-- Fő rész -->
+  <div class="main">
+    <div class="main__brand">
+      <app-logo variant="dark" [size]="52" />
+      <p>
+        <strong class="main__name">Babarczi Balázs</strong><br />
+        Pénzügyi tanácsadó · OVB<br />
+        Babarczi Balázs EV · Szeged
+      </p>
+    </div>
+
+    <nav class="main__col" aria-labelledby="lablec-szolgaltatasok">
+      <strong id="lablec-szolgaltatasok" class="main__heading">Szolgáltatások</strong>
+      @for (s of services; track s.path) {
+        <a [routerLink]="'/' + s.path">{{ s.footerLabel }}</a>
+      }
+    </nav>
+
+    <div class="main__col">
+      <a class="main__strong-link" [href]="contact.phoneHref">{{ contact.phoneDisplay }}</a>
+      <a class="main__strong-link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+    </div>
+
+    <div class="main__col">
+      <a class="main__strong-link" [href]="contact.businessCardUrl" target="_blank" rel="noopener"
+        >Digitális névjegykártya</a
+      >
+      @if (contact.linkedinUrl; as linkedin) {
+        <a class="main__strong-link" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      }
+    </div>
+  </div>
+
+  <!-- Alsó sáv -->
+  <div class="bottom">
+    <div class="bottom__row">
+      <p>© Babarczi Balázs EV · Szeged · Felügyeleti hatóság: Magyar Nemzeti Bank</p>
+
+      <ng-template #credit>
+        <span>A weboldalt készítette:</span>
+        <span class="credit__badge">
+          <span class="credit__icon"><app-icon name="rocket" [size]="17" /></span>
+          <span class="credit__wordmark"><span class="credit__rocket">rocket</span><span class="credit__web">.web</span></span>
+        </span>
+      </ng-template>
+      @if (creditUrl) {
+        <a class="credit" [href]="creditUrl" target="_blank" rel="noopener">
+          <ng-container [ngTemplateOutlet]="credit" />
+        </a>
+      } @else {
+        <span class="credit"><ng-container [ngTemplateOutlet]="credit" /></span>
+      }
+    </div>
+
+    <nav class="bottom__legal" aria-label="Jogi információk">
+      @for (l of legalPages; track l.path) {
+        <a [routerLink]="'/' + l.path">{{ l.footerLabel }}</a>
+      }
+    </nav>
+  </div>
+</footer>

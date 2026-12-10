@@ -1,0 +1,23 @@
+// Töréspontok
+// ≤ $bp-mobile: mobil alsó sáv látszik (CLAUDE.md)
+// ≤ $bp-nav: a fejléc hamburger menüre vált (ennél szélesebben fér ki egy sorba)
+$bp-mobile: 768px;
+$bp-nav: 1180px;
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin below-nav {
+  @media (max-width: $bp-nav) {
+    @content;
+  }
+}
+
+@mixin above-nav {
+  @media (min-width: ($bp-nav + 1)) {
+    @content;
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <title>Babarczi Balázs – pénzügyi tanácsadó, Szeged</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <!-- A címsorok betűje: előtöltve, hogy a csere ne tolja el az elrendezést. -->
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <!-- Strukturált adat a keresőknek. TODO: pontos cím (streetAddress, postalCode) Balázs megerősítése után. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": [
+          "FinancialService",
+          "LocalBusiness"
+        ],
+        "@id": "https://babarczibalazs.hu/#szolgaltato",
+        "name": "Babarczi Balázs – pénzügyi tanácsadó",
+        "description": "Biztosítások, megtakarítások, nyugdíjcélú megoldások és vállalati pénzügyek Szegeden és online.",
+        "url": "https://babarczibalazs.hu/",
+        "logo": "https://babarczibalazs.hu/logo.svg",
+        "image": "https://babarczibalazs.hu/images/babarczi-balazs-portre-500.webp",
+        "telephone": "+36303311106",
+        "email": "info@babarczibalazs.hu",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Szeged",
+          "addressCountry": "HU"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Szeged"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Babarczi Balázs",
+          "jobTitle": "Pénzügyi tanácsadó"
+        },
+        "sameAs": [
+          "https://me.ovb.hu/babarczi.balazs/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

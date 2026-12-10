@@ -1,0 +1,48 @@
+// Design tokenek – forrás: CLAUDE.md „Design tokenek” és design/pages/*.html
+:root {
+  // Színek
+  --navy: #0b1f3a;
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --bordo: #a3244a;
+  --bordo-hover: #8b1d3e;
+  --bordo-soft: #f8e1e8;
+  --bordo-soft-text: #7a1534;
+  --bg-light: #f5f8ff;
+  --bg-mid: #e3ecff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --border-blue: #dce7fa;
+  --on-dark: #c7d6f2;
+  --on-dark-accent: #8db4ff;
+  --whatsapp: #25d366;
+  --whatsapp-soft: #e9fbf0;
+  --whatsapp-dark: #128c4a;
+  --whatsapp-strong: #15803d;
+  --nav-link: #334155;
+  --bordo-on-dark: #f4b6c7;
+  --rocket-blue: #2563eb;
+  --rocket-blue-light: #93c5fd;
+  --white: #ffffff;
+  --success: #15803d;
+  --success-soft: #e7f6ee;
+  --success-text: #14532d;
+  --subtle: #64748b;
+
+  // Tipográfia
+  --font-heading: 'Manrope Variable', 'Manrope Variable Fallback', Arial, sans-serif;
+  --font-body: 'Inter Variable', 'Inter Variable Fallback', Arial, sans-serif;
+
+  // Layout
+  --content-max: 1120px;
+  --header-max: 1280px;
+  --page-pad-x: clamp(24px, 6vw, 96px);
+  --section-pad-y: clamp(64px, 8vw, 96px);
+
+  // Formák
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --touch-min: 44px;
+}

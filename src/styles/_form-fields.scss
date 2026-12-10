@@ -1,0 +1,89 @@
+// Közös űrlapmező-stílusok (visszahívás-űrlap, KGFB-emlékeztető).
+// Használat: `@use 'form-fields';` a komponens SCSS-ében.
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--nav-link);
+  }
+
+  input,
+  textarea {
+    min-height: 48px;
+    padding: 13px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--bg-light);
+    color: var(--text);
+
+    &:focus {
+      border-color: var(--primary);
+      background: var(--white);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--bordo);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+
+  input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--bordo);
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--primary-hover);
+  }
+}

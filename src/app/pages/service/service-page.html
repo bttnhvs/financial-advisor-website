@@ -1,0 +1,116 @@
+@if (content(); as c) {
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="szolg-cim">
+    <div class="container hero__inner">
+      <nav aria-label="Morzsamenü">
+        <ol class="crumbs">
+          <li><a routerLink="/">Főoldal</a></li>
+          <li>{{ groupLabel() }}</li>
+          <li aria-current="page">{{ c.title }}</li>
+        </ol>
+      </nav>
+
+      <div class="hero__split">
+        <div class="hero__text">
+          <span class="eyebrow">{{ groupLabel() }}</span>
+          <h1 id="szolg-cim" class="hero__title">{{ c.title }}</h1>
+          <p class="hero__lead">{{ c.lead }}</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" routerLink="/kapcsolat" [queryParams]="offerQuery()">Kérek ajánlatot</a>
+            <a class="btn btn--outline" [href]="contact.phoneHref">Hívjon: {{ contact.phoneDisplay }}</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img [ngSrc]="c.image.src" [alt]="c.image.alt" fill priority sizes="(max-width: 768px) 100vw, 45vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @switch (c.feature) {
+    @case ('kgfb-reminder') {
+      <app-kgfb-reminder />
+    }
+    @case ('tax-calculator') {
+      <app-tax-refund-calculator />
+    }
+  }
+
+  <!-- Kinek ajánlom? -->
+  <section class="section block" aria-labelledby="kinek-cim">
+    <div class="container stack">
+      <span class="eyebrow">Kinek ajánlom?</span>
+      <h2 id="kinek-cim" class="title">Ismerős helyzet?</h2>
+      <ul class="grid audience" role="list">
+        @for (a of c.audience; track a.title) {
+          <li class="card audience__card">
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Erre figyeljen -->
+  <section class="section section--light block" aria-labelledby="figyeljen-cim">
+    <div class="container watch">
+      <div class="watch__head">
+        <span class="eyebrow">Mit érdemes tudni?</span>
+        <h2 id="figyeljen-cim" class="title">Erre figyeljen a döntés előtt</h2>
+        <p class="watch__lead">A konzultáción mindezt végigvesszük, és több ajánlatot hasonlítunk össze.</p>
+      </div>
+      <ul class="watch__list" role="list">
+        @for (w of c.watchOut; track w) {
+          <li><app-icon name="check" [size]="22" [strokeWidth]="2.2" class="watch__check" /><span>{{ w }}</span></li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Hogyan segítek? -->
+  <section class="section block" aria-labelledby="lepesek-cim">
+    <div class="container stack">
+      <span class="eyebrow">Hogyan segítek?</span>
+      <h2 id="lepesek-cim" class="title">Három egyszerű lépés</h2>
+      <ol class="grid steps">
+        @for (s of steps; track s.title; let i = $index) {
+          <li class="card step">
+            <div class="step__num" aria-hidden="true">0{{ i + 1 }}</div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- GYIK -->
+  <section class="section section--light block" aria-labelledby="gyik-cim">
+    <div class="container stack">
+      <span class="eyebrow">GYIK</span>
+      <h2 id="gyik-cim" class="title">Gyakori kérdések</h2>
+      <app-faq class="faq" [items]="c.faq" />
+    </div>
+  </section>
+
+  <!-- Ez is érdekelheti -->
+  <section class="section section--light block" aria-labelledby="kapcsolodo-cim">
+    <div class="container stack">
+      <span class="eyebrow">Kapcsolódó</span>
+      <h2 id="kapcsolodo-cim" class="title">Ez is érdekelheti</h2>
+      <ul class="grid related" role="list">
+        @for (r of related(); track r.slug) {
+          <li>
+            <a class="card related__card" [routerLink]="'/' + r.slug">
+              <span class="related__img"><img [ngSrc]="r.image.src" alt="" fill sizes="(max-width: 768px) 100vw, 33vw" /></span>
+              <span class="related__label">{{ r.title }}<span class="related__arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <app-cta-band [queryParams]="offerQuery()" />
+}

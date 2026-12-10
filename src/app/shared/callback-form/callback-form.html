@@ -1,0 +1,103 @@
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="visszahivas-cim">
+  <div class="form__head">
+    @if (titleLevel() === 2) {
+      <h2 id="visszahivas-cim" class="form__title">Visszahívás kérése</h2>
+    } @else {
+      <h3 id="visszahivas-cim" class="form__title">Visszahívás kérése</h3>
+    }
+    <span class="form__meta">
+      <span class="form__promise"><app-icon name="clock-small" [size]="14" [strokeWidth]="2.4" />Munkanapokon 24 órán belül visszahívom</span>
+      Kb. 1 perc kitölteni
+    </span>
+  </div>
+
+  @if (status() === 'sent') {
+    <div class="done" role="status">
+      <span class="done__icon"><app-icon name="check" [size]="36" [strokeWidth]="2.4" /></span>
+      <h3 #doneTitle class="done__title" tabindex="-1">Köszönöm, {{ sentName() }}!</h3>
+      <p class="done__text">Munkanapokon 24 órán belül visszahívom a megadott telefonszámon.</p>
+      <button type="button" class="done__again" (click)="restart()">Új kérés</button>
+    </div>
+  } @else {
+    <fieldset class="chips">
+      <legend class="chips__legend">Milyen terület érdekli?</legend>
+      <div class="chips__list">
+        @for (opt of interests; track opt.id) {
+          <label class="chip" [class.chip--active]="interest() === opt.id">
+            <input
+              type="radio"
+              name="erdeklodes"
+              class="visually-hidden"
+              [value]="opt.id"
+              [checked]="interest() === opt.id"
+              (change)="pickInterest(opt.id)"
+            />
+            {{ opt.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <div class="field">
+        <label for="cb-nev">Név</label>
+        <input id="cb-nev" type="text" formControlName="name" placeholder="Kovács Anna" autocomplete="name"
+          [attr.aria-invalid]="showError('name')" [attr.aria-describedby]="showError('name') ? 'cb-nev-hiba' : null" />
+        @if (showError('name')) {
+          <p id="cb-nev-hiba" class="error">Kérjük, adja meg a nevét.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="cb-tel">Telefonszám</label>
+        <input id="cb-tel" type="tel" formControlName="phone" placeholder="+36 30 123 4567" autocomplete="tel"
+          [attr.aria-invalid]="showError('phone')" [attr.aria-describedby]="showError('phone') ? 'cb-tel-hiba' : null" />
+        @if (showError('phone')) {
+          <p id="cb-tel-hiba" class="error">Kérjük, adjon meg egy érvényes telefonszámot.</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cb-email">E-mail</label>
+      <input id="cb-email" type="email" formControlName="email" placeholder="anna@pelda.hu" autocomplete="email"
+        [attr.aria-invalid]="showError('email')" [attr.aria-describedby]="showError('email') ? 'cb-email-hiba' : null" />
+      @if (showError('email')) {
+        <p id="cb-email-hiba" class="error">Kérjük, adjon meg egy érvényes e-mail-címet.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="cb-uzenet">Üzenet</label>
+      <textarea id="cb-uzenet" rows="4" formControlName="message" (input)="onMessageInput()"></textarea>
+    </div>
+
+    <div>
+      <label class="consent">
+        <input type="checkbox" formControlName="consent" [attr.aria-invalid]="showError('consent')" />
+        <span>Elfogadom az <a routerLink="/adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy felvegyék velem a kapcsolatot.</span>
+      </label>
+      @if (showError('consent')) {
+        <p class="error">A visszahíváshoz kérjük, fogadja el az adatkezelési tájékoztatót.</p>
+      }
+    </div>
+
+    <div class="hp-field" aria-hidden="true">
+      <label for="cb-website">Weboldal</label>
+      <input id="cb-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <app-turnstile action="visszahivas" />
+
+    @if (errorText()) {
+      <p class="error form__error" role="alert">{{ errorText() }}</p>
+    }
+
+    <button type="submit" class="submit" [disabled]="status() === 'sending'">
+      @if (status() === 'sending') {
+        Küldés…
+      } @else {
+        Visszahívást kérek<app-icon name="arrow-right" [strokeWidth]="2.2" />
+      }
+    </button>
+  }
+</form>

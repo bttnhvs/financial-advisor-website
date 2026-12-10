@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Kapcsolat – C változat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0369A1;text-decoration:none}a:hover{color:#075985}
+input,select,textarea,button{font:inherit}
+</style>
+</helmet>
+<section id="kapcsolat" style="background: #F5F8FF; font-family: Inter, system-ui, sans-serif; color: #0F172A; width: 100%">
+<div style="max-width: 1160px; margin: 0 auto; padding: 96px clamp(24px, 6vw, 96px); display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div style="flex: 1 1 380px; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; min-height: 560px; background: #0B1F3A">
+<img src="/_blob/4d3c5bb5e84f8968f798bf0aef45f7e1" alt="Kulcsátadás új otthonban" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; background: rgba(255,255,255,0.96); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Manrope, sans-serif; font-size: 20px; line-height: 1.45; font-weight: 700; color: #0B1F3A">„Nem terméket árulok, hanem megoldást keresek arra, ami Önnek fontos.”</p>
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/68e15a1f4fe43655cf02b68185a83b68" alt="Babarczi Balázs" style="width: 52px; height: 52px; border-radius: 999px; object-fit: cover; object-position: center top; background: #E3ECFF">
+<div style="display: flex; flex-direction: column"><strong style="font-size: 15px; color: #0B1F3A">Babarczi Balázs</strong><a href="tel:+36303311106" style="font-size: 14px; font-weight: 600">+36 30 331 1106</a></div>
+</div>
+</div>
+</div>
+<div style="flex: 1.3 1 520px; min-width: 0; background: #fff; border-radius: 28px; border: 1px solid #E2E8F0; padding: 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="color: #0369A1; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">Ingyenes visszahívás · 3 lépés</span>
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 36px; line-height: 1.15; color: #0B1F3A">Kérjen visszahívást 1 perc alatt</h2>
+</div>
+<div style="display: flex; gap: 8px" aria-hidden="true">
+<span style="{{ bar1 }}"></span><span style="{{ bar2 }}"></span><span style="{{ bar3 }}"></span>
+</div>
+<sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px; color: #0B1F3A">1. Miben segíthetek?</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px">
+<button type="button" onClick="{{ pick_lakas }}" style="{{ st_lakas }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M10 21v-6h4v6"></path></svg><span>Lakásbiztosítás</span></button>
+<button type="button" onClick="{{ pick_auto }}" style="{{ st_auto }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5Z"></path><circle cx="7.5" cy="17" r="2"></circle><circle cx="16.5" cy="17" r="2"></circle><path d="M5 12h14"></path></svg><span>Gépjármű</span></button>
+<button type="button" onClick="{{ pick_hitel }}" style="{{ st_hitel }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle><path d="M6 9v.01M18 15v.01"></path></svg><span>Hitel</span></button>
+<button type="button" onClick="{{ pick_nyugdij }}" style="{{ st_nyugdij }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"></path><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z"></path><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"></path></svg><span>Nyugdíjpénztár</span></button>
+<button type="button" onClick="{{ pick_egeszseg }}" style="{{ st_egeszseg }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg><span>Egészségpénztár</span></button>
+<button type="button" onClick="{{ pick_megtakaritas }}" style="{{ st_megtakaritas }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg><span>Megtakarítás</span></button>
+<button type="button" onClick="{{ pick_vallalati }}" style="{{ st_vallalati }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg><span>Vállalkozás</span></button>
+<button type="button" onClick="{{ pick_tarsashaz }}" style="{{ st_tarsashaz }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01"></path><path d="M10 21v-3h4v3"></path></svg><span>Társasház</span></button>
+</div>
+<button type="button" onClick="{{ next }}" style="align-self: flex-end; background: #0369A1; color: #fff; border: 0; padding: 16px 28px; border-radius: 14px; font-weight: 700; font-size: 16px; cursor: pointer; min-height: 52px">Tovább →</button>
+</div>
+</sc-if>
+<sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px; color: #0B1F3A">2. Hogyan érhetem el?</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #334155">Név<input type="text" placeholder="Kovács Anna" onInput="{{ onName }}" style="padding: 14px 16px; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; font-weight: 400; min-height: 48px; box-sizing: border-box; color: #0F172A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #334155">Telefonszám<input type="tel" placeholder="+36 30 123 4567" style="padding: 14px 16px; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; font-weight: 400; min-height: 48px; box-sizing: border-box; color: #0F172A"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #334155">E-mail<input type="email" placeholder="anna@pelda.hu" style="padding: 14px 16px; border: 1px solid #CBD5E1; border-radius: 12px; background: #fff; font-weight: 400; min-height: 48px; box-sizing: border-box; color: #0F172A"></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 600; font-size: 14px; color: #334155">Mikor hívhatom?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ t_de }}" style="{{ ts_de }}">Délelőtt</button><button type="button" onClick="{{ t_du }}" style="{{ ts_du }}">Délután</button><button type="button" onClick="{{ t_es }}" style="{{ ts_es }}">Este</button>
+</div></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #475569; line-height: 1.5"><input type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; flex: none">Elfogadom az adatkezelési tájékoztatót, és hozzájárulok, hogy felvegyék velem a kapcsolatot.</label>
+<div style="display: flex; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ back }}" style="background: #fff; color: #334155; border: 1px solid #CBD5E1; padding: 16px 24px; border-radius: 14px; font-weight: 600; font-size: 16px; cursor: pointer; min-height: 52px">← Vissza</button>
+<button type="button" onClick="{{ next }}" style="background: #0369A1; color: #fff; border: 0; padding: 16px 28px; border-radius: 14px; font-weight: 700; font-size: 16px; cursor: pointer; min-height: 52px">Visszahívást kérek</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 0">
+<span style="width: 72px; height: 72px; border-radius: 999px; background: #E3ECFF; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; color: #0B1F3A">Köszönöm, {{ who }}!</h3>
+<p style="margin: 0; color: #475569; font-size: 17px; line-height: 1.6; max-width: 440px">Hamarosan hívom {{ topic }} ügyében, {{ when }}.</p>
+<button type="button" onClick="{{ restart }}" style="background: #fff; color: #0369A1; border: 1px solid #0369A1; padding: 12px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; min-height: 44px">Új kérés</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, picked: 'lakas', name: '', time: 'du' };
+  }
+  renderVals() {
+    const topics = { lakas: 'a lakásbiztosítás', auto: 'a gépjármű-biztosítás', hitel: 'a hitel', nyugdij: 'a nyugdíjpénztár', egeszseg: 'az egészségpénztár', megtakaritas: 'a megtakarítás', vallalati: 'a vállalati ügyek', tarsashaz: 'a társasház-biztosítás' };
+    const times = { de: 'délelőtt', du: 'délután', es: 'este' };
+    const tileBase = 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 10px; border-radius: 16px; cursor: pointer; font-size: 14px; font-weight: 600; min-height: 104px; text-align: center; ';
+    const on = 'background: #E3ECFF; color: #075985; border: 2px solid #0369A1;';
+    const off = 'background: #fff; color: #334155; border: 2px solid #E2E8F0;';
+    const pill = 'padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+    const bar = (n) => 'flex: 1; height: 6px; border-radius: 999px; background: ' + (this.state.step >= n ? '#0369A1' : '#E2E8F0') + ';';
+    const v = {
+      isStep1: this.state.step === 1, isStep2: this.state.step === 2, isStep3: this.state.step === 3,
+      bar1: bar(1), bar2: bar(2), bar3: bar(3),
+      next: () => this.setState({ step: Math.min(3, this.state.step + 1) }),
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      restart: () => this.setState({ step: 1 }),
+      onName: (e) => this.setState({ name: e.target.value }),
+      who: this.state.name || 'Anna',
+      topic: topics[this.state.picked],
+      when: times[this.state.time]
+    };
+    Object.keys(topics).forEach((k) => {
+      v['pick_' + k] = () => this.setState({ picked: k });
+      v['st_' + k] = tileBase + (this.state.picked === k ? on : off);
+    });
+    Object.keys(times).forEach((k) => {
+      v['t_' + k] = () => this.setState({ time: k });
+      v['ts_' + k] = pill + (this.state.time === k ? 'background: #0369A1; color: #fff; border: 1px solid #0369A1;' : 'background: #fff; color: #334155; border: 1px solid #CBD5E1;');
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
