@@ -35,10 +35,9 @@
   --font-body: 'Inter Variable', 'Inter Variable Fallback', Arial, sans-serif;
 
   // Layout
-  // A tartalom ugyanolyan széles, mint a fejléc menüsora (szélek egy vonalban).
+  --content-max: 1120px;
   --header-max: 1280px;
-  --content-max: var(--header-max);
-  --page-pad-x: clamp(20px, 3vw, 48px);
+  --page-pad-x: clamp(24px, 6vw, 96px);
   --section-pad-y: clamp(64px, 8vw, 96px);
 
   // Formák
