@@ -22,7 +22,7 @@ describe('LegalPage', () => {
       'Tárhelyszolgáltató',
       'Szerzői jogok',
     ]);
-    expect(el.querySelector('a[href="tel:+36303311106"]')).not.toBeNull();
+    expect(el.querySelector('a[href="tel:+3630xxxxxxx"]')).not.toBeNull();
     expect(el.querySelector('a[href="https://apps.mnb.hu/regiszter"]')?.getAttribute('rel')).toBe('noopener');
   });
 });

@@ -18,8 +18,8 @@ describe('Header', () => {
 
   it('renders the phone and WhatsApp links', async () => {
     const { el } = await setup();
-    expect(el.querySelector('a[href="tel:+36303311106"]')).not.toBeNull();
-    expect(el.querySelector('a[href="https://wa.me/36303311106"]')).not.toBeNull();
+    expect(el.querySelector('a[href="tel:+3630xxxxxxx"]')).not.toBeNull();
+    expect(el.querySelector('a[href="https://wa.me/3630xxxxxxx"]')).not.toBeNull();
   });
 
   it('opens and closes the mobile menu with the toggle', async () => {

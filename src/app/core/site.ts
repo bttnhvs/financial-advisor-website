@@ -12,9 +12,9 @@ export const SITE_URL = 'https://babarczibalazs.hu';
 export const TITLE_SUFFIX = `${SITE_NAME}, Szeged`;
 
 export const CONTACT = {
-  phoneDisplay: '+36 30 331 1106',
-  phoneHref: 'tel:+36303311106',
-  whatsappUrl: 'https://wa.me/36303311106',
+  phoneDisplay: '+36 30 xxx xxxx',
+  phoneHref: 'tel:+3630xxxxxxx',
+  whatsappUrl: 'https://wa.me/3630xxxxxxx',
   email: 'info@babarczibalazs.hu',
   businessCardUrl: 'https://me.ovb.hu/babarczi.balazs/',
   /** TODO: Balázstól – amíg null, a lábléc nem mutatja. */
