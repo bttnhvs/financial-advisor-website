@@ -1,5 +1,6 @@
 import { Injectable, InjectionToken, inject, isDevMode } from '@angular/core';
 import { CONTACT } from './site';
+import { IS_DEMO_BUILD } from './build';
 import { API } from './integrations';
 
 export interface LeadConfig {
@@ -11,12 +12,8 @@ export interface LeadConfig {
   simulate: boolean;
 }
 
-/** Csak a bemutató buildben (npm run build:demo, angular.json „define”) igaz: ott sincs backend. */
-declare const DEMO_BUILD: boolean | undefined;
-const demoBuild = typeof DEMO_BUILD !== 'undefined' && DEMO_BUILD;
-
 export const LEAD_CONFIG = new InjectionToken<LeadConfig>('LEAD_CONFIG', {
-  factory: () => ({ api: API, simulate: isDevMode() || demoBuild }),
+  factory: () => ({ api: API, simulate: isDevMode() || IS_DEMO_BUILD }),
 });
 
 export interface CallbackRequest {

@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, isDevMode } from '@angular/core';
+import { IS_DEMO_BUILD } from '../../../core/build';
 import { GOOGLE_REVIEWS_URL } from '../../../core/site';
 import { Icon } from '../../../shared/icon/icon';
 import { Testimonial, TESTIMONIALS } from '../home.content';
 
 /**
- * Ügyfélvélemények. A MINTA véleményeket csak fejlesztői módban mutatja –
+ * Ügyfélvélemények. A MINTA véleményeket csak fejlesztői módban és a bemutató buildben mutatja –
  * élesben (production build) csak valódi, engedéllyel közölt vélemény jelenik meg,
  * ha egy sincs, a szekció kimarad.
  */
@@ -63,7 +64,7 @@ export function visibleTestimonials(all: readonly Testimonial[], devMode: boolea
   styleUrl: './testimonials.scss',
 })
 export class HomeTestimonials {
-  protected readonly items = visibleTestimonials(TESTIMONIALS, isDevMode());
+  protected readonly items = visibleTestimonials(TESTIMONIALS, isDevMode() || IS_DEMO_BUILD);
   protected readonly reviewsUrl = GOOGLE_REVIEWS_URL;
   protected readonly stars = [1, 2, 3, 4, 5];
 }
