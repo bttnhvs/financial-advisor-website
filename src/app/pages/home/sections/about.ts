@@ -37,9 +37,9 @@ import { ABOUT } from '../home.content';
           <div class="awards">
             <!-- A /rolam oldalon h1 alatt áll, ezért ott h2 (helyes címsor-sorrend). -->
             @if (asPage()) {
-              <h2 class="awards__title"><app-icon name="trophy" [size]="22" class="awards__icon" />Elismerések és vizsgák</h2>
+              <h2 class="awards__title"><app-icon name="graduation" [size]="22" class="awards__icon" />Szakmai vizsgák</h2>
             } @else {
-              <h3 class="awards__title"><app-icon name="trophy" [size]="22" class="awards__icon" />Elismerések és vizsgák</h3>
+              <h3 class="awards__title"><app-icon name="graduation" [size]="22" class="awards__icon" />Szakmai vizsgák</h3>
             }
             <ul class="awards__list" role="list">
               @for (a of about.awards; track $index) {
@@ -58,7 +58,9 @@ import { ABOUT } from '../home.content';
             @if (!asPage()) {
               <a class="act act--primary" routerLink="/rolam">Bővebben rólam</a>
             }
-            <a class="act act--soft" [href]="contact.businessCardUrl" target="_blank" rel="noopener">Digitális névjegykártya</a>
+            @if (contact.businessCardUrl; as card) {
+              <a class="act act--soft" [href]="card" target="_blank" rel="noopener">Digitális névjegykártya</a>
+            }
             @if (contact.linkedinUrl; as linkedin) {
               <a class="act act--outline" [href]="linkedin" target="_blank" rel="noopener">
                 <app-icon name="linkedin" [size]="18" />LinkedIn profil

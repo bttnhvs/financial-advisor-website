@@ -123,14 +123,14 @@ export interface ContactRequest {
 export function contactMail(req: ContactRequest, to: string): MailMessage {
   return {
     to,
-    subject: `Visszahívás-kérés: ${req.interest} – ${req.name}`,
+    subject: req.interest ? `Visszahívás-kérés: ${req.interest} – ${req.name}` : `Visszahívás-kérés – ${req.name}`,
     replyTo: req.email || undefined,
     text: `Új visszahívás-kérés érkezett a weboldalról.
 
 Név:       ${req.name}
 Telefon:   ${req.phone}
 E-mail:    ${req.email || '(nem adta meg)'}
-Terület:   ${req.interest}
+Terület:   ${req.interest || '(nem választott)'}
 
 Üzenet:
 ${req.message || '(nincs)'}

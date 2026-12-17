@@ -68,7 +68,7 @@
       <app-logo variant="dark" [size]="52" />
       <p>
         <strong class="main__name">Babarczi Balázs</strong><br />
-        Pénzügyi tanácsadó · OVB<br />
+        Pénzügyi tanácsadó<br />
         Babarczi Balázs EV · Szeged
       </p>
     </div>
@@ -85,14 +85,16 @@
       <a class="main__strong-link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
     </div>
 
-    <div class="main__col">
-      <a class="main__strong-link" [href]="contact.businessCardUrl" target="_blank" rel="noopener"
-        >Digitális névjegykártya</a
-      >
-      @if (contact.linkedinUrl; as linkedin) {
-        <a class="main__strong-link" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-      }
-    </div>
+    @if (contact.businessCardUrl || contact.linkedinUrl) {
+      <div class="main__col">
+        @if (contact.businessCardUrl; as card) {
+          <a class="main__strong-link" [href]="card" target="_blank" rel="noopener">Digitális névjegykártya</a>
+        }
+        @if (contact.linkedinUrl; as linkedin) {
+          <a class="main__strong-link" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        }
+      </div>
+    }
   </div>
 
   <!-- Alsó sáv -->

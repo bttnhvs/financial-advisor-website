@@ -14,7 +14,7 @@ export function makeContact(deps: ApiDeps) {
       name: text(body['name'], 100),
       phone: phone(body['phone']),
       email: body['email'] ? email(body['email']) : '',
-      interest: text(body['interest'], 60),
+      interest: text(body['interest'], 60, { required: false }), // a látogató nem köteles területet választani
       message: text(body['message'], 2000, { required: false, multiline: true }),
     };
     if (body['consent'] !== true || Object.values(req).some((v) => v === null)) return fail('invalid');

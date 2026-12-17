@@ -6,7 +6,6 @@
       <h3 id="visszahivas-cim" class="form__title">Visszahívás kérése</h3>
     }
     <span class="form__meta">
-      <span class="form__promise"><app-icon name="clock-small" [size]="14" [strokeWidth]="2.4" />Munkanapokon 24 órán belül visszahívom</span>
       Kb. 1 perc kitölteni
     </span>
   </div>
@@ -15,7 +14,7 @@
     <div class="done" role="status">
       <span class="done__icon"><app-icon name="check" [size]="36" [strokeWidth]="2.4" /></span>
       <h3 #doneTitle class="done__title" tabindex="-1">Köszönöm, {{ sentName() }}!</h3>
-      <p class="done__text">Munkanapokon 24 órán belül visszahívom a megadott telefonszámon.</p>
+      <p class="done__text">Hamarosan visszahívom a megadott telefonszámon.</p>
       <button type="button" class="done__again" (click)="restart()">Új kérés</button>
     </div>
   } @else {

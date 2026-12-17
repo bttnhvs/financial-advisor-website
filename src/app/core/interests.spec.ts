@@ -7,19 +7,20 @@ describe('interests', () => {
     ]);
   });
 
-  it('uses XY when the name is empty or blank', () => {
-    expect(buildCallbackMessage('', 'lakas')).toBe('Helló, XY vagyok, érdekelne a lakásbiztosítás.');
-    expect(buildCallbackMessage('   ', 'hitel')).toBe('Helló, XY vagyok, érdekelne egy hitel.');
+  it('leaves out the name sentence when the name is empty or blank', () => {
+    expect(buildCallbackMessage('', 'lakas')).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni a lakásbiztosítással kapcsolatban. Kérem, hívjon vissza.');
+    expect(buildCallbackMessage('   ', 'hitel')).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni a hitellehetőségekkel kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('uses the trimmed name and the phrase of the chosen interest', () => {
     expect(buildCallbackMessage(' Kiss Péter ', 'vallalati')).toBe(
-      'Helló, Kiss Péter vagyok, érdekelne a vállalati bankszámla vagy hitel.',
+      'Jó napot kívánok! Kiss Péter vagyok. Szeretnék tájékoztatást kérni a vállalati bankszámlával vagy hitellel kapcsolatban. Kérem, hívjon vissza.',
     );
   });
 
-  it('falls back to the default interest for an unknown id', () => {
-    expect(buildCallbackMessage('Anna', 'nincs-ilyen')).toBe('Helló, Anna vagyok, érdekelne a lakásbiztosítás.');
+  it('is general when no interest (or an unknown one) is chosen', () => {
+    expect(buildCallbackMessage('', null)).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
+    expect(buildCallbackMessage('Anna', 'nincs-ilyen')).toBe('Jó napot kívánok! Anna vagyok. Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
     expect(findInterest('nincs-ilyen')).toBeUndefined();
   });
 });

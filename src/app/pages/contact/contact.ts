@@ -7,7 +7,7 @@ export const PROMISES = ['Ingyenes', 'Kötelezettség nélkül', 'Személyesen v
 
 /** „Így zajlik az első beszélgetés”. A 30–45 perc Balázs megerősítésére vár (CLAUDE.md – hiányzó adatok). */
 export const FIRST_MEETING: readonly { title: string; text: string }[] = [
-  { title: 'Visszahívom', text: 'Munkanapokon 24 órán belül felhívom, és röviden megbeszéljük, miben segíthetek.' },
+  { title: 'Visszahívom', text: 'Felhívom a megadott számon, és röviden megbeszéljük, miben segíthetek.' },
   {
     title: 'Időpontot egyeztetünk',
     text: 'Találkozhatunk személyesen Szegeden, Önnél otthon, vagy online, videóhívásban – ahogy Önnek kényelmes.',

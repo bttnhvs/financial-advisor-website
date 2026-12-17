@@ -11,13 +11,13 @@ export interface LinkRef {
 }
 
 export const HERO = {
-  badge: 'OVB pénzügyi tanácsadó · Szeged és környéke',
+  badge: 'Pénzügyi tanácsadó · Szeged és környéke',
   title: 'Pénzügyi biztonság, személyesen – Önnek és a vállalkozásának',
   lead: 'Biztosítások, megtakarítások, nyugdíjcélú megoldások és vállalati pénzügyek egy kézben. Átlátható tanácsadás, ami az Ön céljaiból indul ki.',
   stats: [
-    { value: '[X] év', label: 'tapasztalat a pénzügyi tanácsadásban' },
-    { value: '[X] elismerés', label: 'szakmai elismerés és sikeres vizsga' },
-    { value: 'Szeged', label: 'személyes találkozó vagy online' },
+    { value: '0 Ft', label: 'a tanácsadás díja – Önnek ingyenes' },
+    { value: 'Kötelezettség nélkül', label: 'az első beszélgetés után sem kell döntenie' },
+    { value: 'Több szolgáltató', label: 'ajánlatait hasonlítom össze Önnek' },
   ],
 };
 
@@ -153,13 +153,11 @@ export const BUSINESS_ITEMS: readonly { title: string; text: string; link: strin
 
 export const ABOUT = {
   title: 'Babarczi Balázs vagyok, pénzügyi tanácsadó',
-  text: '[X] éve segítek magánszemélyeknek és vállalkozásoknak eligazodni a biztosítások, megtakarítások és hitelek világában. Az OVB tanácsadójaként több szolgáltató ajánlatát hasonlítom össze, így mindig azt javaslom, ami valóban az Ön helyzetéhez illik.',
+  text: 'Segítek magánszemélyeknek és vállalkozásoknak eligazodni a biztosítások, megtakarítások és hitelek világában. Több szolgáltató ajánlatát hasonlítom össze, így mindig azt javaslom, ami valóban az Ön helyzetéhez illik.',
   bullets: ['Több szolgáltató ajánlata', 'Érthető magyarázat', 'Hosszú távú kapcsolat'],
   awards: [
-    { icon: 'trophy', title: '[Elismerés neve]', meta: '[Évszám · OVB]' },
-    { icon: 'trophy', title: '[Elismerés neve]', meta: '[Évszám · OVB]' },
-    { icon: 'graduation', title: '[Vizsga / képesítés neve]', meta: '[Évszám · vizsgaszervező]' },
-    { icon: 'graduation', title: '[Vizsga / képesítés neve]', meta: '[Évszám · vizsgaszervező]' },
+    { icon: 'graduation', title: '[Vizsga neve]', meta: 'Magyar Nemzeti Bank · [évszám]' },
+    { icon: 'graduation', title: '[Vizsga neve]', meta: 'Magyar Nemzeti Bank · [évszám]' },
   ] satisfies { icon: IconName; title: string; meta: string }[],
 };
 
@@ -258,7 +256,7 @@ export const FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Milyen biztosítók és bankok ajánlatai közül választhatok?',
-    a: '[Balázs adja meg az OVB aktuális partnerlistája alapján.]',
+    a: '[Balázs adja meg az aktuális partnerlista alapján.]',
   },
   {
     q: 'Vállalkozásként is fordulhatok Önhöz?',

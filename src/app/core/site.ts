@@ -16,7 +16,8 @@ export const CONTACT = {
   phoneHref: 'tel:+3630xxxxxxx',
   whatsappUrl: 'https://wa.me/3630xxxxxxx',
   email: 'info@babarczibalazs.hu',
-  businessCardUrl: 'https://me.ovb.hu/babarczi.balazs/',
+  /** Digitális névjegykártya – amíg null, a gomb nem látszik (az OVB-s névjegy nem tüntethető fel). */
+  businessCardUrl: null as string | null,
   /** TODO: Balázstól – amíg null, a lábléc nem mutatja. */
   linkedinUrl: null as string | null,
   city: 'Szeged',

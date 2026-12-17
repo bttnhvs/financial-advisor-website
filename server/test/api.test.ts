@@ -74,6 +74,13 @@ describe('contact', () => {
     expect(deps.store.items.size).toBe(0); // nem tárol
   });
 
+  it('terület nélkül is értelmes a tárgy', async () => {
+    const deps = makeDeps();
+    await makeContact(deps)(event({ ...contactBody, interest: '' }));
+    expect(deps.mailer.sent[0].subject).toBe('Visszahívás-kérés – Kovács Anna');
+    expect(deps.mailer.sent[0].text).toContain('(nem választott)');
+  });
+
   it('e-mail nélkül is működik', async () => {
     const deps = makeDeps();
     await makeContact(deps)(event({ ...contactBody, email: '' }));

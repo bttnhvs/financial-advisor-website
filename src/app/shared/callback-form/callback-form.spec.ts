@@ -33,10 +33,10 @@ describe('CallbackForm', () => {
     input.dispatchEvent(new Event('input'));
   }
 
-  it('prefills the message with XY and the default interest', async () => {
+  it('prefills a general message with no chip selected', async () => {
     const { message, chip } = await setup();
-    expect(message.value).toBe('Helló, XY vagyok, érdekelne a lakásbiztosítás.');
-    expect(chip('lakas').checked).toBe(true);
+    expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
+    expect(chip('lakas').checked).toBe(false);
   });
 
   it('updates the message when the name or the chip changes', async () => {
@@ -44,7 +44,7 @@ describe('CallbackForm', () => {
     type(name, 'Anna');
     chip('hitel').click();
     await fixture.whenStable();
-    expect(message.value).toBe('Helló, Anna vagyok, érdekelne egy hitel.');
+    expect(message.value).toBe('Jó napot kívánok! Anna vagyok. Szeretnék tájékoztatást kérni a hitellehetőségekkel kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('stops overwriting the message once the user edits it', async () => {
@@ -60,12 +60,13 @@ describe('CallbackForm', () => {
     const { fixture, message, chip } = await setup({ erdeklodes: 'nyugdij' });
     await fixture.whenStable();
     expect(chip('nyugdij').checked).toBe(true);
-    expect(message.value).toBe('Helló, XY vagyok, érdekelne az önkéntes nyugdíjpénztár.');
+    expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni az önkéntes nyugdíjpénztárral kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('ignores an unknown query param value', async () => {
-    const { chip } = await setup({ erdeklodes: 'kitalalt' });
-    expect(chip('lakas').checked).toBe(true);
+    const { chip, message } = await setup({ erdeklodes: 'kitalalt' });
+    expect(chip('lakas').checked).toBe(false);
+    expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
   });
 
   it('shows required-field errors only after a submit attempt', async () => {

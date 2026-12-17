@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { buildCallbackMessage, DEFAULT_INTEREST_ID, findInterest, INTERESTS } from '../../core/interests';
+import { buildCallbackMessage, findInterest, INTERESTS } from '../../core/interests';
 import { LeadService, SEND_ERROR_TEXT } from '../../core/lead.service';
 import { Icon } from '../icon/icon';
 
@@ -25,7 +25,8 @@ export class CallbackForm {
   /** A cím szintje: 3 egy h2-es szekción belül (főoldal), 2 a h1 alatt (Kapcsolat oldal). */
   readonly titleLevel = input<2 | 3>(3);
   protected readonly interests = INTERESTS;
-  protected readonly interest = signal(DEFAULT_INTEREST_ID);
+  /** Alapból nincs választott terület – az üzenet általános, amíg a látogató nem választ. */
+  protected readonly interest = signal<string | null>(null);
   /** A hibák csak az első beküldési kísérlet után jelennek meg. */
   protected readonly attempted = signal(false);
   private messageEditedByUser = false;

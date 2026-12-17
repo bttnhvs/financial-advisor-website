@@ -91,15 +91,15 @@ Tartalom max. szélesség 1120 px (fejléc 1280 px), oldalsó padding `clamp(24p
 
 ## Főoldal szekciói
 
-Hero (navy, statisztikák: [X] év, [X] elismerés, Szeged) → „Mi történik most az életében?” (6 élethelyzet-kártya linkekkel) → Magánszemélyeknek (6 képes kártya) → Vállalkozásoknak (navy) → Rólam (portré, „Elismerések és vizsgák”) → Így dolgozunk együtt (3 lépés) → „Mennyibe kerül a tanácsadás?” (0 Ft, jutalék magyarázat) → Ügyfélvélemények (4 kártya) → Aktuális (3 szezonális kártya) → GYIK (6 kérdés) → Kapcsolat (űrlap) → lábléc.
+Hero (navy, statisztikák: 0 Ft, Kötelezettség nélkül, Több szolgáltató) → „Mi történik most az életében?” (6 élethelyzet-kártya linkekkel) → Magánszemélyeknek (6 képes kártya) → Vállalkozásoknak (navy) → Rólam (portré, „Szakmai vizsgák” – 2 MNB-vizsga) → Így dolgozunk együtt (3 lépés) → „Mennyibe kerül a tanácsadás?” (0 Ft, jutalék magyarázat) → Ügyfélvélemények (4 kártya) → Aktuális (3 szezonális kártya) → GYIK (6 kérdés) → Kapcsolat (űrlap) → lábléc.
 
 ## Interaktív funkciók
 
 ### Visszahívás-kérő űrlap
-Mezők: Név, Telefonszám, E-mail, érdeklődési chip (egy választható), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). Fejléc-címke: „Munkanapokon 24 órán belül visszahívom”.
+Mezők: Név, Telefonszám, E-mail, érdeklődési chip (egy választható), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). A „24 órán belül visszahívom” ígéret nem szerepelhet az oldalon.
 Chip-opciók (id → címke → mondatrész az üzenetben):
 `lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
-Az üzenet mező előtöltése: `Helló, {név || 'XY'} vagyok, érdekelne {phrase}.` – a chip és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő chip legyen kiválasztva.
+Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék tájékoztatást kérni {phrase} kapcsolatban. Kérem, hívjon vissza.` (név nélkül a „{név} vagyok.” kimarad; alapból nincs kiválasztott chip, ilyenkor a „{phrase} kapcsolatban” rész is kimarad) – a chip és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő chip legyen kiválasztva.
 
 ### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)
 Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
@@ -122,11 +122,11 @@ Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
 - Balázs OVB-n keresztül dolgozó közvetítő (valószínűleg többes ügynök). **Ne írjuk, hogy „alkusz”**, amíg ezt nem erősíti meg. Kötelező: impresszum MNB-nyilvántartási számmal, panaszkezelési tájékoztató link, adatkezelési tájékoztató (GDPR), hozzájárulás minden űrlapnál.
 - **Ügyfélvéleményeket nem szabad kitalálni.** A dizájnban lévő 4 vélemény „MINTA” címkés helyőrző; élesben csak valódi, engedéllyel közölt vélemény mehet ki (vagy a szekció kimarad).
 - Ne ígérjünk garantáltan olcsóbb árat („Gyakran olcsóbb is” a megengedett megfogalmazás, Balázs megerősítése után).
-- Az OVB logó és név használatához OVB-jóváhagyás kell.
+- **Az OVB nevét, logóját és OVB-s linket (pl. me.ovb.hu névjegy) nem tüntetjük fel** sehol az oldalon. Tapasztalati évet („[X] év”) sem írunk ki.
 
 ## Még hiányzó adatok (helyőrzők a dizájnban)
 
-`[X] év` tapasztalat · `[X] elismerés` és az elismerések/vizsgák listája · impresszum adatai (MNB-szám, adószám, OVB-jogviszony, panaszkezelési link, tárhelyszolgáltató) · valódi vélemények · LinkedIn URL · Hitel oldal GYIK-válasz `[Balázs adja meg.]` · Rólam oldal `[Balázs saját értéke]` · az első beszélgetés pontos hossza/módja. Részletek és státusz: a fenti Google Docs teendőlistában.
+a 2 MNB-vizsga neve és éve · impresszum adatai (MNB-szám, adószám, OVB-jogviszony, panaszkezelési link, tárhelyszolgáltató) · valódi vélemények · LinkedIn URL · Hitel oldal GYIK-válasz `[Balázs adja meg.]` · Rólam oldal `[Balázs saját értéke]` · az első beszélgetés pontos hossza/módja. Részletek és státusz: a fenti Google Docs teendőlistában.
 
 ## Elérhetőség (a tartalomhoz)
 

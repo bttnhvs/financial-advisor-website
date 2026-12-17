@@ -4,7 +4,7 @@ import { CONTACT } from '../../core/site';
  * A jogi oldalak tartalma. Szerkezet: design/canvas-source/Impresszum.dc.html (kártyák, címke–érték sorok).
  * A [ ] jelölésű értékek hiányzó adatok (CLAUDE.md – „Még hiányzó adatok”): Balázstól, illetve jogi
  * átnézés után kerülnek be. TODO: élesítés előtt az adatkezelési és a közvetítői tájékoztató szövegét
- * jogásszal / az OVB-vel jóvá kell hagyatni.
+ * jogásszal / a megbízóval jóvá kell hagyatni.
  */
 export interface LegalRow {
   label: string;
@@ -45,11 +45,11 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       {
         title: 'Biztosításközvetítői adatok',
         rows: [
-          { label: 'Tevékenység', value: '[az OVB-vel fennálló jogviszony pontos megnevezése]' },
+          { label: 'Tevékenység', value: '[a megbízóval fennálló jogviszony pontos megnevezése]' },
           { label: 'MNB-regiszterszám', value: '[ ]' },
           { label: 'Nyilvántartás ellenőrzése', value: 'apps.mnb.hu/regiszter', href: 'https://apps.mnb.hu/regiszter' },
           { label: 'Felügyeleti hatóság', value: 'Magyar Nemzeti Bank' },
-          { label: 'Panaszkezelés', value: '[link az OVB panaszkezelési oldalára]' },
+          { label: 'Panaszkezelés', value: '[link a panaszkezelési oldalra]' },
         ],
       },
       {
@@ -145,12 +145,12 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
     sections: [
       {
         title: 'Panasz bejelentése',
-        rows: [phoneRow, emailRow, { label: 'OVB panaszkezelés', value: '[link az OVB panaszkezelési oldalára]' }],
+        rows: [phoneRow, emailRow, { label: 'Panaszkezelési szabályzat', value: '[link a panaszkezelési oldalra]' }],
       },
       {
         title: 'Ha nem sikerül megegyezni',
         paragraphs: [
-          'A Magyar Nemzeti Bank mellett működő Pénzügyi Békéltető Testülethez, illetve a Magyar Nemzeti Bank fogyasztóvédelmi eljárásában is jogorvoslatot kérhet. [Az OVB panaszkezelési szabályzata szerint pontosítandó.]',
+          'A Magyar Nemzeti Bank mellett működő Pénzügyi Békéltető Testülethez, illetve a Magyar Nemzeti Bank fogyasztóvédelmi eljárásában is jogorvoslatot kérhet. [A panaszkezelési szabályzat szerint pontosítandó.]',
         ],
         rows: [{ label: 'Felügyeleti hatóság', value: 'Magyar Nemzeti Bank' }],
       },
@@ -186,7 +186,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
         title: 'A közvetítő',
         rows: [
           { label: 'Név', value: 'Babarczi Balázs EV' },
-          { label: 'Jogállás', value: '[az OVB-vel fennálló jogviszony pontos megnevezése]' },
+          { label: 'Jogállás', value: '[a megbízóval fennálló jogviszony pontos megnevezése]' },
           { label: 'MNB-regiszterszám', value: '[ ]' },
           { label: 'Nyilvántartás ellenőrzése', value: 'apps.mnb.hu/regiszter', href: 'https://apps.mnb.hu/regiszter' },
           { label: 'Felügyeleti hatóság', value: 'Magyar Nemzeti Bank' },
@@ -195,12 +195,12 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       {
         title: 'Díjazás',
         paragraphs: [
-          'A tanácsadás Önnek díjtalan. Ha Ön szerződést köt, a biztosító vagy a bank fizet nekem jutalékot. [Pontosítandó az OVB tájékoztatója szerint.]',
+          'A tanácsadás Önnek díjtalan. Ha Ön szerződést köt, a biztosító vagy a bank fizet nekem jutalékot. [Pontosítandó a megbízó tájékoztatója szerint.]',
         ],
       },
       {
         title: 'Partnerek',
-        paragraphs: ['[Azoknak a biztosítóknak és pénzügyi intézményeknek a listája, amelyek termékeit közvetítem – az OVB aktuális partnerlistája alapján.]'],
+        paragraphs: ['[Azoknak a biztosítóknak és pénzügyi intézményeknek a listája, amelyek termékeit közvetítem – az aktuális partnerlista alapján.]'],
       },
     ],
   },
