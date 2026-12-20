@@ -16,8 +16,8 @@ import { FAQ } from '../home.content';
     </section>
   `,
   styles: `
+    // ugyanolyan széles, mint az oldal többi tartalma (.container)
     .narrow {
-      max-width: 900px;
       display: flex;
       flex-direction: column;
       gap: 16px;

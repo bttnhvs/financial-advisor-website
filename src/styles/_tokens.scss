@@ -35,9 +35,9 @@
   --font-body: 'Inter Variable', 'Inter Variable Fallback', Arial, sans-serif;
 
   // Layout
-  --content-max: 1120px;
-  --header-max: 1280px;
-  --page-pad-x: clamp(24px, 6vw, 96px);
+  // a régi (~956 px) és a Valentovics-féle (1200 px) között: 1080 px tartalom + 2 × 64 px margó (Bettina döntése)
+  --content-max: 1208px;
+  --page-pad-x: clamp(20px, 5vw, 64px);
   --section-pad-y: clamp(64px, 8vw, 96px);
 
   // Formák

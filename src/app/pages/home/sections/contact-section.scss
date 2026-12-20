@@ -2,6 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 48px;
+  container-type: inline-size;
 }
 
 .info {
@@ -130,4 +131,15 @@ a.channel:hover {
   flex: 1 1 480px;
   min-width: 0;
   align-self: flex-start;
+}
+
+// Egymás mellett (info 340 + rés 48 + űrlap 480 px): a kép magassága rugalmas, így az
+// elérhetőségek (az utolsó a Helyszín) pontosan az űrlap aljáig érnek – egy vonalban.
+// Egymás alatt (keskeny képernyőn) a kép marad 240 px magas.
+@container (min-width: 868px) {
+  .photo {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 120px;
+  }
 }

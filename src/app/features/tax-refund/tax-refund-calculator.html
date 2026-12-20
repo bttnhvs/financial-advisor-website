@@ -8,16 +8,29 @@
   <div class="amount">
     <div class="amount__head">
       <label for="havi-befizetes" class="amount__label">Havi befizetés</label>
-      <output for="havi-befizetes" class="amount__value">{{ ft(monthly()) }}</output>
+      <span class="amount__field">
+        <input
+          id="havi-befizetes"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          class="amount__input"
+          [value]="inputValue()"
+          (input)="onType($event)"
+          (blur)="commitInput()"
+          (keydown.enter)="commitInput()"
+        />
+        <span class="amount__unit" aria-hidden="true">Ft</span>
+      </span>
     </div>
     <input
-      id="havi-befizetes"
       type="range"
       class="amount__slider"
+      aria-label="Havi befizetés csúszkával"
       [min]="min"
       [max]="max"
       [step]="step"
-      [value]="monthly()"
+      [value]="sliderValue()"
       [attr.aria-valuetext]="ft(monthly())"
       (input)="onSlide($event)"
     />
@@ -54,5 +67,28 @@
   </div>
 
   <a class="cta" routerLink="/kapcsolat" [queryParams]="offerQuery">Segítsen beállítani – visszahívást kérek</a>
+  <details class="behind">
+    <summary>Mi van a számok mögött?</summary>
+    <div class="behind__body">
+      <ol class="behind__steps">
+        <li><strong>Éves befizetés:</strong> {{ breakdown().yearly }}</li>
+        <li><strong>{{ rules.rate }}% adójóváírás:</strong> {{ breakdown().raw }}</li>
+        <li><strong>Évi keret:</strong> {{ breakdown().capped }}</li>
+        <li><strong>10 év alatt:</strong> {{ breakdown().tenYears }} – változatlan szabályokkal, a pénztár hozama nélkül</li>
+      </ol>
+      <p class="behind__head">Amire még figyelni kell</p>
+      <ul class="behind__notes">
+        <li>Legfeljebb annyi jár vissza, amennyi személyi jövedelemadót az adott évben befizetett.</li>
+        <li>A {{ rules.annualCap }}-os keret közös az egészség- és önsegélyező pénztárral: ha oda is fizet, a kettő együtt számít.</li>
+        <li>A saját befizetése számít, a munkáltatói hozzájárulás után nem jár visszatérítés.</li>
+        <li>Az éves SZJA-bevallásban kell rendelkeznie róla – a NAV ez alapján utalja az összeget a pénztári számlájára.</li>
+      </ul>
+      <p class="behind__source">
+        Forrás: a személyi jövedelemadóról szóló 1995. évi CXVII. törvény (Szja tv.), a {{ rules.validFor }} érvényes
+        szabályok szerint. A számokat évente ellenőrizzük.
+      </p>
+    </div>
+  </details>
+
   <p class="fine">{{ finePrint }}</p>
 </app-feature-section>

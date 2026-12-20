@@ -45,6 +45,7 @@ import { LIFE_SITUATIONS } from '../home.content';
     }
     .situations {
       --grid-min: 300px;
+      --grid-max-cols: 3;
       gap: 20px;
       list-style: none;
       margin: 0;

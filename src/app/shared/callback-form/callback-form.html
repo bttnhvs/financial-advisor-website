@@ -5,9 +5,6 @@
     } @else {
       <h3 id="visszahivas-cim" class="form__title">Visszahívás kérése</h3>
     }
-    <span class="form__meta">
-      Kb. 1 perc kitölteni
-    </span>
   </div>
 
   @if (status() === 'sent') {
@@ -18,24 +15,10 @@
       <button type="button" class="done__again" (click)="restart()">Új kérés</button>
     </div>
   } @else {
-    <fieldset class="chips">
-      <legend class="chips__legend">Milyen terület érdekli?</legend>
-      <div class="chips__list">
-        @for (opt of interests; track opt.id) {
-          <label class="chip" [class.chip--active]="interest() === opt.id">
-            <input
-              type="radio"
-              name="erdeklodes"
-              class="visually-hidden"
-              [value]="opt.id"
-              [checked]="interest() === opt.id"
-              (change)="pickInterest(opt.id)"
-            />
-            {{ opt.label }}
-          </label>
-        }
-      </div>
-    </fieldset>
+    <div class="field">
+      <label id="cb-terulet-cimke" for="cb-terulet">Milyen terület érdekli?</label>
+      <app-interest-picker inputId="cb-terulet" labelId="cb-terulet-cimke" [value]="interest()" (valueChange)="pickInterest($event)" />
+    </div>
 
     <div class="row">
       <div class="field">

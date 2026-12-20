@@ -5,8 +5,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { buildCallbackMessage, findInterest, INTERESTS } from '../../core/interests';
 import { LeadService, SEND_ERROR_TEXT } from '../../core/lead.service';
 import { Icon } from '../icon/icon';
+import { InterestPicker } from './interest-picker';
 
-/** Query param, amivel a szolgáltatásoldalak előválasztják a chipet: `?erdeklodes=lakas`. */
+/** Query param, amivel a szolgáltatásoldalak előválasztják a területet: `?erdeklodes=lakas`. */
 export const INTEREST_QUERY_PARAM = 'erdeklodes';
 
 /**
@@ -16,7 +17,7 @@ export const INTEREST_QUERY_PARAM = 'erdeklodes';
  */
 @Component({
   selector: 'app-callback-form',
-  imports: [ReactiveFormsModule, RouterLink, Icon],
+  imports: [ReactiveFormsModule, RouterLink, Icon, InterestPicker],
   templateUrl: './callback-form.html',
   styleUrl: './callback-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +64,7 @@ export class CallbackForm {
       });
   }
 
-  protected pickInterest(id: string): void {
+  protected pickInterest(id: string | null): void {
     this.interest.set(id);
     this.refreshMessage();
   }

@@ -207,9 +207,8 @@
   color: var(--bordo);
 }
 
-// GYIK
+// GYIK – ugyanolyan széles, mint az oldal többi tartalma
 .faq {
-  max-width: 860px;
   gap: 12px;
 }
 
@@ -224,7 +223,10 @@
   height: 100%;
   overflow: hidden;
   color: var(--navy);
-  transition: border-color 0.15s;
+  transition:
+    border-color 0.15s,
+    translate 0.3s ease,
+    box-shadow 0.3s ease;
 
   &:hover {
     border-color: var(--primary);

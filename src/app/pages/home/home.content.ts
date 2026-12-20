@@ -11,7 +11,6 @@ export interface LinkRef {
 }
 
 export const HERO = {
-  badge: 'Pénzügyi tanácsadó · Szeged és környéke',
   title: 'Pénzügyi biztonság, személyesen – Önnek és a vállalkozásának',
   lead: 'Biztosítások, megtakarítások, nyugdíjcélú megoldások és vállalati pénzügyek egy kézben. Átlátható tanácsadás, ami az Ön céljaiból indul ki.',
   stats: [
@@ -156,8 +155,8 @@ export const ABOUT = {
   text: 'Segítek magánszemélyeknek és vállalkozásoknak eligazodni a biztosítások, megtakarítások és hitelek világában. Több szolgáltató ajánlatát hasonlítom össze, így mindig azt javaslom, ami valóban az Ön helyzetéhez illik.',
   bullets: ['Több szolgáltató ajánlata', 'Érthető magyarázat', 'Hosszú távú kapcsolat'],
   awards: [
-    { icon: 'graduation', title: '[Vizsga neve]', meta: 'Magyar Nemzeti Bank · [évszám]' },
-    { icon: 'graduation', title: '[Vizsga neve]', meta: 'Magyar Nemzeti Bank · [évszám]' },
+    { icon: 'graduation', title: 'Biztosítási ügynöki, brókeri tevékenység', meta: 'Magyar Nemzeti Bank · 2023' },
+    { icon: 'graduation', title: 'Egyéb pénzügyi kiegészítő tevékenység', meta: 'Magyar Nemzeti Bank · 2024' },
   ] satisfies { icon: IconName; title: string; meta: string }[],
 };
 
@@ -165,6 +164,7 @@ export const STEPS: readonly { title: string; text: string }[] = [
   { title: 'Ismerkedés', text: 'Kitölti az űrlapot, és hamarosan visszahívom.' },
   { title: 'Igényfelmérés', text: 'Személyesen Szegeden vagy online átbeszéljük a céljait.' },
   { title: 'Személyre szabott ajánlat', text: 'Összehasonlított ajánlatokat kap, kötelezettség nélkül.' },
+  { title: 'Utánkövetés', text: 'A döntés után is figyelek a szerződéseire, és jelzem, ha érdemes változtatni.' },
 ];
 
 export const PRICING_POINTS: readonly { strong: string; text: string }[] = [

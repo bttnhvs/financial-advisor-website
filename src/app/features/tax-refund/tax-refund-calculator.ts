@@ -4,7 +4,7 @@ import { formatFt, yearWithInessive } from '../../core/format';
 import { RULES } from '../../core/rules';
 import { INTEREST_QUERY_PARAM } from '../../shared/callback-form/callback-form';
 import { FeatureSection } from '../../shared/feature-section/feature-section';
-import { calcTaxRefund } from './tax-refund.calc';
+import { calcTaxRefund, parseMonthlyInput } from './tax-refund.calc';
 
 const { annualCap, monthlyForFullCap, rate } = RULES.pensionTaxCredit;
 
@@ -22,8 +22,33 @@ export class TaxRefundCalculator {
   protected readonly step = 500;
   protected readonly presets = [5000, 10_000, 20_000, monthlyForFullCap];
 
+  /** A számmezőbe ennél többet nem engedünk (a csúszka a `max`-nál megáll). */
+  protected readonly inputMax = 1_000_000;
+
   protected readonly monthly = signal(10_000);
   protected readonly result = computed(() => calcTaxRefund(this.monthly()));
+
+  /** Gépelés közben a nyers szöveg marad a mezőben (nem ugrik a kurzor); elhagyáskor formázzuk. */
+  private readonly draft = signal<string | null>(null);
+  protected readonly inputValue = computed(() => this.draft() ?? this.monthly().toLocaleString('hu-HU'));
+  /** A csúszka a saját tartományán belül marad, ha a beírt összeg kívül esik rajta. */
+  protected readonly sliderValue = computed(() => Math.min(this.max, Math.max(this.min, this.monthly())));
+
+  /** „Mi van a számok mögött?” – a számítás lépései az aktuális összeggel. */
+  protected readonly breakdown = computed(() => {
+    const r = this.result();
+    const raw = r.yearly * rate;
+    return {
+      yearly: `${formatFt(r.monthly)} × 12 = ${formatFt(r.yearly)}`,
+      raw: `${formatFt(r.yearly)} × ${rate * 100}% = ${formatFt(raw)}`,
+      capped:
+        raw > annualCap
+          ? `${formatFt(raw)} több a ${formatFt(annualCap)}-os keretnél, ezért ${formatFt(annualCap)} jár vissza`
+          : `${formatFt(raw)} belefér a ${formatFt(annualCap)}-os keretbe, ezért a teljes összeg visszajár`,
+      tenYears: `${formatFt(r.refund)} × 10 = ${formatFt(r.tenYears)}`,
+    };
+  });
+  protected readonly rules = { rate: rate * 100, annualCap: formatFt(annualCap), validFor: yearWithInessive(RULES.validForYear) };
 
   protected readonly capText = computed(() => {
     const r = this.result();
@@ -53,5 +78,17 @@ export class TaxRefundCalculator {
 
   protected onSlide(event: Event): void {
     this.monthly.set(Number((event.target as HTMLInputElement).value));
+  }
+
+  protected onType(event: Event): void {
+    const raw = (event.target as HTMLInputElement).value;
+    this.draft.set(raw);
+    const value = parseMonthlyInput(raw, this.inputMax);
+    if (value !== null) this.monthly.set(value);
+  }
+
+  /** Mező elhagyása / Enter: a mező a ténylegesen számolt, formázott összeget mutatja. */
+  protected commitInput(): void {
+    this.draft.set(null);
   }
 }

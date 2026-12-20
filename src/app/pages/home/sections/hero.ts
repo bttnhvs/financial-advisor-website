@@ -14,10 +14,15 @@ import { HERO } from '../home.content';
     <section id="top" class="hero" aria-labelledby="hero-title">
       <img ngSrc="images/hero-kezfogas.jpg" alt="" fill priority class="hero__bg" sizes="100vw" />
       <div class="hero__overlay"></div>
+      <div class="hero__orbit" aria-hidden="true">
+        <span class="orbit__sweep"></span>
+        <span class="orbit__ring orbit__ring--solid"></span>
+        <span class="orbit__ring orbit__ring--dashed"></span>
+        <span class="orbit__ring orbit__ring--dot"><i></i></span>
+      </div>
       <app-logo class="hero__watermark" variant="white" [size]="440" />
 
       <div class="container hero__inner">
-        <span class="hero__badge">{{ hero.badge }}</span>
         <h1 id="hero-title" class="hero__title">{{ hero.title }}</h1>
         <p class="hero__lead">{{ hero.lead }}</p>
         <div class="hero__ctas">

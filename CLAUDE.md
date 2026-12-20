@@ -62,7 +62,7 @@ Betűtípusok: **Manrope** (címek, 700–800), **Inter** (szövegtörzs, 400–
 
 Szekcióritmus a főoldalon (fentről): navy hero → fehér → `#F5F8FF` → navy → fehér → `#F5F8FF` → fehér (navy kártya) → `#E3ECFF` → fehér → `#F5F8FF` (GYIK) → `#E3ECFF` (kapcsolat) → navy lábléc.
 
-Tartalom max. szélesség 1120 px (fejléc 1280 px), oldalsó padding `clamp(24px, 6vw, 96px)`, szekció padding ~88–96 px. Kártyák: 16–22 px lekerekítés. Gombok és inputok min. 44–52 px magasak (érintés). Akadálymentesség: WCAG AA kontraszt, minden képnek alt, label minden inputhoz, billentyűzettel kezelhető chipek.
+Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px)` (`--content-max: 1208px`; a régi dizájn és a Valentovics-oldal 1200 px-e közötti köztes szélesség, a fejléc ugyanott kezdődik és végződik, mint a tartalom – Bettina döntése; 6 kártyás rácsnál `--grid-max-cols: 3`), szekció padding ~88–96 px. Kártyák: 16–22 px lekerekítés. Gombok és inputok min. 44–52 px magasak (érintés). Akadálymentesség: WCAG AA kontraszt, minden képnek alt, label minden inputhoz, billentyűzettel kezelhető chipek.
 
 ## Oldaltérkép (route-ok)
 
@@ -84,22 +84,22 @@ Tartalom max. szélesség 1120 px (fejléc 1280 px), oldalsó padding `clamp(24p
 
 ## Közös elemek (komponensek)
 
-- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: Szolgáltatások, Vállalkozásoknak, Rólam, Kapcsolat; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
+- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 2 oldal; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
 - **Mobil alsó sáv** (≤768 px, fixed): „Hívás” (kék) + „WhatsApp” (zöld) gomb, `env(safe-area-inset-bottom)`.
 - **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek, elérhetőség, jogi linkek, „© Babarczi Balázs EV · Szeged · Felügyeleti hatóság: Magyar Nemzeti Bank”, és „A weboldalt készítette: rocket.web” jelvény (kék négyzet rakéta ikonnal).
 - **Szolgáltatásoldal sablon** (a 9 aloldal ugyanaz a szerkezet, más tartalommal): breadcrumb → split hero képpel → „Kinek ajánlom?” (4 kártya) → „Erre figyeljen” (5 pont) → „Hogyan segítek” (3 lépés) → GYIK (3 kérdés, `<details>`) → „Ez is érdekelheti” (3 kapcsolódó kártya) → sötét CTA sáv. Érdemes egy adatvezérelt `ServicePageComponent`-et írni, a tartalmat pedig oldalanként TS/JSON fájlba tenni.
 
 ## Főoldal szekciói
 
-Hero (navy, statisztikák: 0 Ft, Kötelezettség nélkül, Több szolgáltató) → „Mi történik most az életében?” (6 élethelyzet-kártya linkekkel) → Magánszemélyeknek (6 képes kártya) → Vállalkozásoknak (navy) → Rólam (portré, „Szakmai vizsgák” – 2 MNB-vizsga) → Így dolgozunk együtt (3 lépés) → „Mennyibe kerül a tanácsadás?” (0 Ft, jutalék magyarázat) → Ügyfélvélemények (4 kártya) → Aktuális (3 szezonális kártya) → GYIK (6 kérdés) → Kapcsolat (űrlap) → lábléc.
+Hero (navy, statisztikák: 0 Ft, Kötelezettség nélkül, Több szolgáltató) → „Mi történik most az életében?” (6 élethelyzet-kártya linkekkel) → Magánszemélyeknek (6 képes kártya) → Vállalkozásoknak (navy) → Rólam (portré, „Szakmai vizsgák” – MNB: Biztosítási ügynöki, brókeri tevékenység (2023), Egyéb pénzügyi kiegészítő tevékenység (2024)) → Így dolgozunk együtt (3 lépés) → „Mennyibe kerül a tanácsadás?” (0 Ft, jutalék magyarázat) → Ügyfélvélemények (4 kártya) → Aktuális (3 szezonális kártya) → GYIK (6 kérdés) → Kapcsolat (űrlap) → lábléc.
 
 ## Interaktív funkciók
 
 ### Visszahívás-kérő űrlap
-Mezők: Név, Telefonszám, E-mail, érdeklődési chip (egy választható), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). A „24 órán belül visszahívom” ígéret nem szerepelhet az oldalon.
-Chip-opciók (id → címke → mondatrész az üzenetben):
+Mezők: Név, Telefonszám, E-mail, „Milyen terület érdekli?” legördülő lista (nem kötelező; a dizájn chipjei helyett – Bettina döntése), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). A „24 órán belül visszahívom” ígéret nem szerepelhet az oldalon.
+Opciók (id → címke → mondatrész az üzenetben):
 `lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
-Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék tájékoztatást kérni {phrase} kapcsolatban. Kérem, hívjon vissza.` (név nélkül a „{név} vagyok.” kimarad; alapból nincs kiválasztott chip, ilyenkor a „{phrase} kapcsolatban” rész is kimarad) – a chip és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő chip legyen kiválasztva.
+Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék tájékoztatást kérni {phrase} kapcsolatban. Kérem, hívjon vissza.` (név nélkül a „{név} vagyok.” kimarad; alapból nincs kiválasztott terület, ilyenkor a „{phrase} kapcsolatban” rész is kimarad) – a terület és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő terület legyen kiválasztva.
 
 ### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)
 Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
@@ -126,7 +126,7 @@ Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
 
 ## Még hiányzó adatok (helyőrzők a dizájnban)
 
-a 2 MNB-vizsga neve és éve · impresszum adatai (MNB-szám, adószám, OVB-jogviszony, panaszkezelési link, tárhelyszolgáltató) · valódi vélemények · LinkedIn URL · Hitel oldal GYIK-válasz `[Balázs adja meg.]` · Rólam oldal `[Balázs saját értéke]` · az első beszélgetés pontos hossza/módja. Részletek és státusz: a fenti Google Docs teendőlistában.
+impresszum adatai (MNB-szám, adószám, OVB-jogviszony, panaszkezelési link, tárhelyszolgáltató) · valódi vélemények · LinkedIn URL · Hitel oldal GYIK-válasz `[Balázs adja meg.]` · Rólam oldal `[Balázs saját értéke]` · az első beszélgetés pontos hossza/módja. Részletek és státusz: a fenti Google Docs teendőlistában.
 
 ## Elérhetőség (a tartalomhoz)
 

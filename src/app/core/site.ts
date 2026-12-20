@@ -35,9 +35,8 @@ export interface NavItem {
   fragment?: string;
 }
 
+/** A „Szolgáltatások ▾” lenyíló menü után következő menüpontok. */
 export const MAIN_NAV: readonly NavItem[] = [
-  { label: 'Szolgáltatások', link: '/', fragment: 'maganszemelyek' },
-  { label: 'Vállalkozásoknak', link: '/vallalkozasoknak' },
   { label: 'Rólam', link: '/rolam' },
   { label: 'Kapcsolat', link: '/kapcsolat' },
 ];
@@ -51,18 +50,30 @@ export interface PageEntry {
   footerLabel: string;
 }
 
+export interface ServiceEntry extends PageEntry {
+  /** A fejléc „Szolgáltatások” lenyíló menüjének csoportja és felirata. */
+  group: 'private' | 'business';
+  navLabel: string;
+}
+
 /** A 9 szolgáltatásoldal – a lábléc sorrendjében. */
-export const SERVICES: readonly PageEntry[] = [
-  { path: 'lakas-vagyonbiztositas', title: 'Lakás- és vagyonbiztosítás', footerLabel: 'Lakásbiztosítás' },
-  { path: 'gepjarmu-biztositas', title: 'Gépjármű-biztosítás', footerLabel: 'Gépjármű-biztosítás' },
-  { path: 'elet-balesetbiztositas', title: 'Élet- és balesetbiztosítás', footerLabel: 'Élet- és balesetbiztosítás' },
-  { path: 'megtakaritas', title: 'Megtakarítás', footerLabel: 'Megtakarítások' },
-  { path: 'nyugdij', title: 'Nyugdíj-előtakarékosság', footerLabel: 'Nyugdíjcélú megoldások' },
-  { path: 'egeszsegpenztar', title: 'Egészségpénztár', footerLabel: 'Egészségpénztár' },
-  { path: 'hitel', title: 'Hitel', footerLabel: 'Hitelek' },
-  { path: 'vallalkozasoknak', title: 'Vállalkozásoknak', footerLabel: 'Vállalkozásoknak' },
-  { path: 'tarsashaz-biztositas', title: 'Társasház-biztosítás', footerLabel: 'Társasház-biztosítás' },
+export const SERVICES: readonly ServiceEntry[] = [
+  { path: 'lakas-vagyonbiztositas', title: 'Lakás- és vagyonbiztosítás', footerLabel: 'Lakásbiztosítás', group: 'private', navLabel: 'Lakás- és vagyonbiztosítás' },
+  { path: 'gepjarmu-biztositas', title: 'Gépjármű-biztosítás', footerLabel: 'Gépjármű-biztosítás', group: 'private', navLabel: 'Gépjármű-biztosítás' },
+  { path: 'elet-balesetbiztositas', title: 'Élet- és balesetbiztosítás', footerLabel: 'Élet- és balesetbiztosítás', group: 'private', navLabel: 'Élet- és balesetbiztosítás' },
+  { path: 'megtakaritas', title: 'Megtakarítás', footerLabel: 'Megtakarítások', group: 'private', navLabel: 'Megtakarítás' },
+  { path: 'nyugdij', title: 'Nyugdíj-előtakarékosság', footerLabel: 'Nyugdíjcélú megoldások', group: 'private', navLabel: 'Nyugdíj-előtakarékosság' },
+  { path: 'egeszsegpenztar', title: 'Egészségpénztár', footerLabel: 'Egészségpénztár', group: 'private', navLabel: 'Egészségpénztár' },
+  { path: 'hitel', title: 'Hitel', footerLabel: 'Hitelek', group: 'private', navLabel: 'Hitel' },
+  { path: 'vallalkozasoknak', title: 'Vállalkozásoknak', footerLabel: 'Vállalkozásoknak', group: 'business', navLabel: 'Vállalati bankszámla, hitel, biztosítás' },
+  { path: 'tarsashaz-biztositas', title: 'Társasház-biztosítás', footerLabel: 'Társasház-biztosítás', group: 'business', navLabel: 'Társasház-biztosítás' },
 ];
+
+/** A lenyíló menü két oszlopa. */
+export const SERVICE_GROUPS = [
+  { id: 'private', label: 'Magánszemélyeknek', items: SERVICES.filter((s) => s.group === 'private') },
+  { id: 'business', label: 'Vállalkozásoknak', items: SERVICES.filter((s) => s.group === 'business') },
+] as const;
 
 /** Jogi oldalak – a lábléc alsó sorának sorrendjében. */
 export const LEGAL_PAGES: readonly PageEntry[] = [

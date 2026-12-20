@@ -1,0 +1,114 @@
+// A fejléc „Szolgáltatások” paneljének stílusa (header.scss: .dropdown__panel, __heading, __link).
+
+:host {
+  position: relative;
+  display: block;
+}
+
+// A gomb úgy néz ki, mint a többi mező (_form-fields.scss).
+.picker__toggle {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--bg-light);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible,
+  &[aria-expanded='true'] {
+    border-color: var(--primary);
+    background: var(--white);
+  }
+}
+
+.picker__toggle--empty .picker__value {
+  color: var(--subtle);
+}
+
+.picker__chevron {
+  color: var(--navy);
+  transition: rotate 0.2s ease;
+
+  [aria-expanded='true'] > & {
+    rotate: 180deg;
+  }
+}
+
+.picker__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'private business'
+    'private other';
+  align-content: start;
+  gap: 8px 32px;
+  padding: 22px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.14);
+
+  &[hidden] {
+    display: none;
+  }
+
+  // keskeny űrlapnál egy oszlop
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'private' 'business' 'other';
+    padding: 18px 20px;
+  }
+}
+
+.picker__group[data-group='private'] {
+  grid-area: private;
+}
+
+.picker__group[data-group='business'] {
+  grid-area: business;
+}
+
+.picker__group[data-group='other'] {
+  grid-area: other;
+  margin-top: 8px;
+}
+
+.picker__heading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.picker__option {
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  color: var(--navy);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.picker__option--active {
+  background: var(--bg-light);
+  color: var(--primary);
+}
+
+.picker__option--selected {
+  color: var(--primary);
+  font-weight: 700;
+}

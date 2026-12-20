@@ -36,10 +36,18 @@ import { STEPS } from '../home.content';
       text-align: center;
     }
     .list {
-      --grid-min: 240px;
       list-style: none;
       margin: 0;
       padding: 0;
+      // 4 lépés: egy sorban, középen 2 × 2, mobilon egymás alatt – sosem 3 + 1
+      grid-template-columns: 1fr;
+
+      @media (min-width: 560px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 900px) {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
     .step {
       padding: 28px;

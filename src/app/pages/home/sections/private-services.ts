@@ -46,6 +46,7 @@ import { PRIVATE_SERVICES } from '../home.content';
       gap: 40px;
     }
     .grid {
+      --grid-max-cols: 3;
       list-style: none;
       margin: 0;
       padding: 0;

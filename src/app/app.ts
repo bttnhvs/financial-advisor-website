@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 import { MobileBar } from './layout/mobile-bar/mobile-bar';
+import { ScrollEffects } from './layout/scroll-effects/scroll-effects';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, MobileBar],
+  imports: [RouterOutlet, Header, Footer, MobileBar, ScrollEffects],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

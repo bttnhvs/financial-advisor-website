@@ -47,4 +47,42 @@ describe('Header', () => {
     expect(menu.hidden).toBe(true);
     expect(document.activeElement).toBe(toggle);
   });
+  it('opens the services dropdown with all 9 service pages and closes it on Escape', async () => {
+    const { fixture, el } = await setup();
+    const button = el.querySelector<HTMLButtonElement>('.dropdown__toggle')!;
+    const panel = el.querySelector<HTMLElement>('#szolgaltatasok-menu')!;
+    expect(panel.hidden).toBe(true);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+
+    button.click();
+    await fixture.whenStable();
+    expect(panel.hidden).toBe(false);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.querySelectorAll('a').length).toBe(9);
+    expect(panel.querySelector('a[href="/vallalkozasoknak"]')).not.toBeNull();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(panel.hidden).toBe(true);
+    // (A fókusz visszakerül a gombra – a tesztkörnyezet keskeny nézetében az asztali menü rejtett, ezért ezt böngészőben ellenőriztük.)
+  });
+
+  it('closes the services dropdown on a click outside', async () => {
+    const { fixture, el } = await setup();
+    el.querySelector<HTMLButtonElement>('.dropdown__toggle')!.click();
+    await fixture.whenStable();
+    document.body.click();
+    await fixture.whenStable();
+    expect(el.querySelector<HTMLElement>('#szolgaltatasok-menu')!.hidden).toBe(true);
+  });
+
+  it('expands the services list inside the mobile menu', async () => {
+    const { fixture, el } = await setup();
+    const sub = el.querySelector<HTMLElement>('#mobil-szolgaltatasok')!;
+    expect(sub.hidden).toBe(true);
+    el.querySelector<HTMLButtonElement>('.mobile-menu__toggle')!.click();
+    await fixture.whenStable();
+    expect(sub.hidden).toBe(false);
+    expect(sub.querySelectorAll('a').length).toBe(9);
+  });
 });

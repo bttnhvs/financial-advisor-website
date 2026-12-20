@@ -4,21 +4,55 @@
       <app-logo class="brand__logo" />
       <span class="brand__text">
         <strong class="brand__name">Babarczi Balázs</strong>
-        <span class="brand__role">Pénzügyi tanácsadó · Szeged</span>
+        <span class="brand__role">Pénzügyi tanácsadó</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="Fő navigáció">
-      @for (item of nav; track item.label) {
-        <a
-          class="nav__link"
-          [routerLink]="item.link"
-          [fragment]="item.fragment"
-          routerLinkActive
-          [routerLinkActiveOptions]="activeOptions(item)"
-          ariaCurrentWhenActive="page"
-          >{{ item.label }}</a
+      <div
+        #servicesWrap
+        class="dropdown"
+        (pointerenter)="hoverServices($event, true)"
+        (pointerleave)="hoverServices($event, false)"
+        (focusout)="onServicesFocusOut($event)"
+      >
+        <button
+          #servicesButton
+          type="button"
+          class="nav__link dropdown__toggle"
+          [class.nav__link--active]="onServicePage()"
+          [attr.aria-expanded]="servicesOpen()"
+          aria-controls="szolgaltatasok-menu"
+          (click)="toggleServices()"
         >
+          Szolgáltatások<app-icon name="chevron-down" [size]="16" [strokeWidth]="2.2" class="dropdown__chevron" />
+        </button>
+        <div id="szolgaltatasok-menu" class="dropdown__panel" [hidden]="!servicesOpen()">
+          @for (group of serviceGroups; track group.id) {
+            <div class="dropdown__group">
+              <p class="dropdown__heading" [id]="'menu-' + group.id">{{ group.label }}</p>
+              <ul class="dropdown__list" role="list" [attr.aria-labelledby]="'menu-' + group.id">
+                @for (s of group.items; track s.path) {
+                  <li>
+                    <a
+                      class="dropdown__link"
+                      [routerLink]="'/' + s.path"
+                      routerLinkActive="dropdown__link--active"
+                      ariaCurrentWhenActive="page"
+                      >{{ s.navLabel }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+
+      @for (item of nav; track item.label) {
+        <a class="nav__link" [routerLink]="item.link" routerLinkActive="nav__link--active" ariaCurrentWhenActive="page">{{
+          item.label
+        }}</a>
       }
     </nav>
 
@@ -55,17 +89,37 @@
   <div id="mobil-menu" class="mobile-menu" [hidden]="!menuOpen()">
     <nav aria-label="Mobil navigáció">
       <ul class="mobile-menu__list">
+        <li>
+          <button
+            type="button"
+            class="mobile-menu__link mobile-menu__toggle"
+            [attr.aria-expanded]="mobileServicesOpen()"
+            aria-controls="mobil-szolgaltatasok"
+            (click)="toggleMobileServices()"
+          >
+            Szolgáltatások
+            <app-icon name="chevron-down" [size]="20" [strokeWidth]="2.2" class="mobile-menu__chevron" />
+          </button>
+          <div id="mobil-szolgaltatasok" class="mobile-menu__sub" [hidden]="!mobileServicesOpen()">
+            @for (group of serviceGroups; track group.id) {
+              <p class="mobile-menu__heading">{{ group.label }}</p>
+              <ul class="mobile-menu__sublist" role="list">
+                @for (s of group.items; track s.path) {
+                  <li>
+                    <a class="mobile-menu__sublink" [routerLink]="'/' + s.path" ariaCurrentWhenActive="page" routerLinkActive>{{
+                      s.navLabel
+                    }}</a>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </li>
         @for (item of nav; track item.label) {
           <li>
-            <a
-              class="mobile-menu__link"
-              [routerLink]="item.link"
-              [fragment]="item.fragment"
-              routerLinkActive
-              [routerLinkActiveOptions]="activeOptions(item)"
-              ariaCurrentWhenActive="page"
-              >{{ item.label }}</a
-            >
+            <a class="mobile-menu__link" [routerLink]="item.link" routerLinkActive ariaCurrentWhenActive="page">{{
+              item.label
+            }}</a>
           </li>
         }
       </ul>

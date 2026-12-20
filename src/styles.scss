@@ -70,7 +70,7 @@ button {
 
 // Közös segédosztályok
 .container {
-  // a dizájnban a 1120 px a paddinget is tartalmazza
+  // a max. szélesség a paddinget is tartalmazza (1208 = 1080 px tartalom + 2 × 64 px)
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 var(--page-pad-x);
@@ -170,7 +170,9 @@ button {
   cursor: pointer;
   transition:
     background-color 0.15s,
-    border-color 0.15s;
+    border-color 0.15s,
+    translate 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .btn--bordo {
@@ -207,11 +209,162 @@ button {
   border-radius: 18px;
 }
 
+// Egérkövető fényfolt a kártyákon (a --mx/--my értéket a ScrollEffects állítja, csak egérrel).
+// `.lift-card`: bármely más kártya is kaphatja; `.lift-card--dark` a navy háttérre.
+.card,
+.situation,
+.lift-card {
+  position: relative;
+  transition:
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(3, 105, 161, 0.09),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+.lift-card--dark::after {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(141, 180, 255, 0.16),
+    transparent 70%
+  );
+}
+
+// ---- Hover-emelkedés (mint a Valentovics-oldalon) ----
+// Kártyák 7 px-t, gombok 3 px-t emelkednek, árnyékkal. Külön `translate` tulajdonság,
+// így nem ütközik a beúszás `transform`-jával. Az `html` előtag a komponens-stílusok fölé emeli.
+// Csak egérrel, és csak ha a látogató nem kért csökkentett mozgást.
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html :is(.card, .situation, .lift-card):hover {
+    translate: 0 -7px;
+    box-shadow: 0 18px 50px rgba(11, 31, 58, 0.1);
+    border-color: #c9d9f5;
+  }
+
+  html .lift-card--dark:hover {
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    border-color: rgba(141, 180, 255, 0.45);
+  }
+
+  html :is(.btn, .btn-phone, .btn-whatsapp, .btn-cta, .act):not(:disabled):hover {
+    translate: 0 -3px;
+    box-shadow: 0 8px 22px rgba(11, 31, 58, 0.18);
+  }
+}
+
+// ---- Belépő animáció az aloldalak tetején ----
+// A főoldal herójának saját animációja van (hero.scss); a többi oldal első képernyője itt kap mozgást.
+// Tisztán CSS: az előrenderelt HTML-lel együtt indul, oldalváltáskor újra lefut.
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes page-enter-media {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    app-service-page :is(.crumbs, .hero__text > *),
+    app-about-page app-home-about .text > *,
+    app-contact-page app-home-contact .info > *,
+    app-contact-page app-home-contact .form,
+    app-legal-page .head > *,
+    app-subscription-action :is(.head > *, .card)
+  ) {
+    animation: page-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  :is(app-service-page .hero__media, app-about-page app-home-about .portrait-wrap) {
+    animation: page-enter-media 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  // egymás után érkeznek (felirat → cím → bevezető → gombok …)
+  @for $i from 2 through 8 {
+    :is(
+      app-service-page .hero__text,
+      app-about-page app-home-about .text,
+      app-contact-page app-home-contact .info,
+      app-legal-page .head,
+      app-subscription-action .head
+    ) > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 90}ms;
+    }
+  }
+
+  :is(app-contact-page app-home-contact .form, app-subscription-action .card) {
+    animation-delay: 0.2s;
+  }
+}
+
+// ---- Beúszás görgetéskor ----
+// A `reveal` osztályt csak a böngészőben, a hajtás alatti elemekre teszi rá a ScrollEffects,
+// így az előrenderelt (és JS nélküli) oldalon minden azonnal látszik.
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  // a hover-emelkedés (translate, árnyék, keret) átmenete itt is megmarad, késleltetés nélkül
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @media print {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 // Rácsok: a dizájn auto-fit oszlopai
 .grid {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 260px), 100%), 1fr));
+  // --grid-max-cols: legfeljebb ennyi oszlop (pl. 6 kártyánál 3, hogy ne törjön 4+2-re).
+  // A minimum oszlopszélesség ilyenkor nagyobb, mint ami (max+1) oszlophoz kellene.
+  --grid-col-floor: calc((100% - var(--grid-max-cols, 99) * 24px) / (var(--grid-max-cols, 99) + 1) + 1px);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(max(var(--grid-min, 260px), var(--grid-col-floor)), 100%), 1fr)
+  );
 }
 
 // Bordó ikondoboz (élethelyzetek, elismerések)

@@ -27,6 +27,7 @@ const ICONS = {
   },
   menu: { shapes: ['M4 7h16M4 12h16M4 17h16'] },
   close: { shapes: ['M6 6l12 12M18 6 6 18'] },
+  'chevron-down': { shapes: ['m6 9 6 6 6-6'] },
   home: { shapes: ['M3 10.5 12 3l9 7.5V21H3Z', 'M9 21v-6h6v6'] },
   car: { shapes: ['M5 17h14v-5l-2-5H7l-2 5Z', 'c:7.5,17.5,1.5', 'c:16.5,17.5,1.5', 'M5 12h14'] },
   heart: {
@@ -45,6 +46,7 @@ const ICONS = {
   linkedin: { shapes: ['r:2,2,20,20,4', 'M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0'] },
   pin: { shapes: ['M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z', 'c:12,10,3'] },
   'arrow-right': { shapes: ['M5 12h14M13 6l6 6-6 6'] },
+  'arrow-up': { shapes: ['M12 19V5M6 11l6-6 6 6'] },
   quote: {
     filled: true,
     shapes: [

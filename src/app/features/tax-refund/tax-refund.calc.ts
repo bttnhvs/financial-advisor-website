@@ -16,6 +16,16 @@ export interface TaxRefundResult {
   overCap: boolean;
 }
 
+/**
+ * A számmezőbe írt szöveg → forint. Minden nem-számjegyet eldob („12 500 Ft”, „12.500” → 12500),
+ * a felső határra vág; üres vagy számjegy nélküli bemenetnél `null`.
+ */
+export function parseMonthlyInput(raw: string, max: number): number | null {
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return null;
+  return Math.min(Number(digits), max);
+}
+
 export function calcTaxRefund(monthly: number, rules = RULES.pensionTaxCredit): TaxRefundResult {
   const m = Number.isFinite(monthly) && monthly > 0 ? monthly : 0;
   const yearly = m * 12;

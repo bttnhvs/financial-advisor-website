@@ -10,12 +10,35 @@
 .header {
   background: var(--white);
   border-bottom: 1px solid var(--border);
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+// Kicsit átlátszó, homályosított fejléc (ahol a böngésző tudja a backdrop-filtert).
+// Nyitott mobilmenünél tömör marad, hogy a menüpontok jól olvashatók legyenek.
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .header {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  .header:has(.mobile-menu:not([hidden])) {
+    background: var(--white);
+  }
+}
+
+// Görgetés után (a ScrollEffects teszi a <html>-re) a fejléc finom árnyékot kap.
+:host-context(html.is-scrolled) .header {
+  box-shadow: 0 6px 24px rgba(11, 31, 58, 0.08);
 }
 
 .header__inner {
-  max-width: var(--header-max);
+  // ugyanott kezdődik és végződik, mint az oldal tartalma (.container)
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 14px clamp(20px, 3vw, 48px);
+  padding: 14px var(--page-pad-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,7 +46,7 @@
   white-space: nowrap;
 
   @include bp.mobile {
-    padding: 12px 16px;
+    padding: 12px var(--page-pad-x);
   }
 }
 
@@ -75,11 +98,108 @@
   }
 }
 
+.nav {
+  align-items: center;
+}
+
 .nav__link {
   color: var(--nav-link);
 
-  &:hover {
+  &:hover,
+  &--active {
     color: var(--primary);
+  }
+}
+
+// „Szolgáltatások ▾” lenyíló menü
+.dropdown {
+  position: relative;
+}
+
+.dropdown__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-expanded='true'] {
+    color: var(--primary);
+
+    .dropdown__chevron {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.dropdown__chevron {
+  transition: transform 0.15s;
+}
+
+.dropdown__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -28px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 8px 40px;
+  padding: 22px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.14);
+  white-space: normal;
+
+  // Láthatatlan híd a gomb és a panel között, hogy egérrel ne csukódjon be átmenet közben.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.dropdown__heading {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.dropdown__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown__link {
+  display: block;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  color: var(--navy);
+  font-weight: 500;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--bg-light);
+    color: var(--primary);
+  }
+
+  &--active {
+    color: var(--primary);
+    font-weight: 700;
   }
 }
 
@@ -105,7 +225,9 @@
   font-size: 14px;
   transition:
     background-color 0.15s,
-    color 0.15s;
+    color 0.15s,
+    translate 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .btn-phone {
@@ -193,6 +315,7 @@
 .mobile-menu__link {
   display: flex;
   align-items: center;
+  width: 100%;
   min-height: 52px;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-heading);
@@ -202,6 +325,65 @@
 
   &[aria-current='page'] {
     color: var(--primary);
+  }
+}
+
+// A mobil menü „Szolgáltatások” lenyitható alistája
+.mobile-menu__toggle {
+  justify-content: space-between;
+  padding: 0;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--border);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+
+  &[aria-expanded='true'] .mobile-menu__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.mobile-menu__chevron {
+  transition: transform 0.15s;
+}
+
+.mobile-menu__sub {
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--border);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mobile-menu__heading {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.mobile-menu__sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-menu__sublink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--navy);
+
+  &[aria-current='page'] {
+    color: var(--primary);
+    font-weight: 700;
   }
 }
 

@@ -18,7 +18,7 @@ import { BUSINESS_ITEMS } from '../home.content';
           </p>
           <ul class="items" role="list">
             @for (b of items; track b.title) {
-              <li class="item">
+              <li class="item lift-card lift-card--dark">
                 <h3 class="item__title">{{ b.title }}</h3>
                 <p class="item__text">{{ b.text }}</p>
                 <a class="item__link" [routerLink]="b.link"
@@ -29,7 +29,7 @@ import { BUSINESS_ITEMS } from '../home.content';
           </ul>
         </div>
 
-        <div class="split__media">
+        <div class="split__media" data-reveal>
           <div class="photo">
             <img ngSrc="images/vallalkozasok-csapat.jpg" alt="Csapatmegbeszélés laptopokkal" fill
               sizes="(max-width: 768px) 100vw, 45vw" />
@@ -110,6 +110,12 @@ import { BUSINESS_ITEMS } from '../home.content';
 
       img {
         object-fit: cover;
+        transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .split__media:hover .photo img {
+        scale: 1.04;
       }
     }
     .badge {

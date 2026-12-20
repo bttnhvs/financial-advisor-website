@@ -24,8 +24,14 @@ describe('CallbackForm', () => {
     const el = fixture.nativeElement as HTMLElement;
     const message = el.querySelector<HTMLTextAreaElement>('#cb-uzenet')!;
     const name = el.querySelector<HTMLInputElement>('#cb-nev')!;
-    const chip = (id: string) => el.querySelector<HTMLInputElement>(`input[type=radio][value="${id}"]`)!;
-    return { fixture, el, message, name, chip };
+    const select = el.querySelector<HTMLButtonElement>('#cb-terulet')!;
+    /** Terület kiválasztása a legördülőből: megnyitja, és rákattint az opcióra. */
+    const pick = (id: string) => {
+      select.click();
+      fixture.detectChanges();
+      el.querySelector<HTMLElement>(`[role=option][id$="-${id}"]`)!.click();
+    };
+    return { fixture, el, message, name, select, pick };
   }
 
   function type(input: HTMLInputElement | HTMLTextAreaElement, value: string) {
@@ -33,39 +39,39 @@ describe('CallbackForm', () => {
     input.dispatchEvent(new Event('input'));
   }
 
-  it('prefills a general message with no chip selected', async () => {
-    const { message, chip } = await setup();
+  it('prefills a general message with no area selected', async () => {
+    const { message, select } = await setup();
     expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
-    expect(chip('lakas').checked).toBe(false);
+    expect(select.textContent?.trim()).toBe('Válasszon területet (nem kötelező)');
   });
 
-  it('updates the message when the name or the chip changes', async () => {
-    const { fixture, message, name, chip } = await setup();
+  it('updates the message when the name or the selected area changes', async () => {
+    const { fixture, message, name, pick } = await setup();
     type(name, 'Anna');
-    chip('hitel').click();
+    pick('hitel');
     await fixture.whenStable();
     expect(message.value).toBe('Jó napot kívánok! Anna vagyok. Szeretnék tájékoztatást kérni a hitellehetőségekkel kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('stops overwriting the message once the user edits it', async () => {
-    const { fixture, message, name, chip } = await setup();
+    const { fixture, message, name, pick } = await setup();
     type(message, 'Saját szöveg');
     type(name, 'Anna');
-    chip('auto').click();
+    pick('auto');
     await fixture.whenStable();
     expect(message.value).toBe('Saját szöveg');
   });
 
-  it('preselects the chip from the ?erdeklodes= query param', async () => {
-    const { fixture, message, chip } = await setup({ erdeklodes: 'nyugdij' });
+  it('preselects the area from the ?erdeklodes= query param', async () => {
+    const { fixture, message, select } = await setup({ erdeklodes: 'nyugdij' });
     await fixture.whenStable();
-    expect(chip('nyugdij').checked).toBe(true);
+    expect(select.textContent?.trim()).toBe('Önkéntes nyugdíjpénztár');
     expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni az önkéntes nyugdíjpénztárral kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('ignores an unknown query param value', async () => {
-    const { chip, message } = await setup({ erdeklodes: 'kitalalt' });
-    expect(chip('lakas').checked).toBe(false);
+    const { select, message } = await setup({ erdeklodes: 'kitalalt' });
+    expect(select.textContent?.trim()).toBe('Válasszon területet (nem kötelező)');
     expect(message.value).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni. Kérem, hívjon vissza.');
   });
 
@@ -87,8 +93,8 @@ describe('CallbackForm', () => {
   }
 
   it('sends a valid request and thanks the visitor by name', async () => {
-    const { fixture, el, chip } = await setup();
-    chip('hitel').click();
+    const { fixture, el, pick } = await setup();
+    pick('hitel');
     await fillValid(fixture, el);
     expect(sendCallback).toHaveBeenCalledWith(
       expect.objectContaining({ name: 'Kovács Anna', interestLabel: 'Hitel', honeypot: '' }),
