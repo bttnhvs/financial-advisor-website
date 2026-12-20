@@ -91,7 +91,7 @@ Kell: AWS-fiók, AWS CLI bejelentkezéssel (`aws configure sso` vagy admin hozz�
 **Most (domain nélkül):** a `main` ágon utána a `deploy-preview` job `npm run build:demo` + `cdk deploy BabarcziPreview` (eu-north-1) – a bemutató oldal minden push után frissül.
 Ehhez a fiókban kézzel létrehozva (AWS CLI-vel, nem CDK-val):
 - GitHub OIDC provider: `arn:aws:iam::185590438294:oidc-provider/token.actions.githubusercontent.com`
-- szerep: `babarczibalazs-github-preview-deploy` – csak a `bttnhvs/financial-advisor-website` repó `main` ágáról vehető fel, és csak a `cdk-hnb659fds-*-eu-north-1` szerepeket veheti fel.
+- szerep: `babarczibalazs-github-preview-deploy` – csak a `bttnhvs/financial-advisor-website` repó `main` ágáról vehető fel (a GitHub új `sub` formátuma azonosítókkal: `repo:bttnhvs@37378271/financial-advisor-website@1491332826:ref:refs/heads/main` – a GlobalStack szerepének feltételét élesítéskor ehhez kell igazítani), és csak a `cdk-hnb659fds-*-eu-north-1` szerepeket veheti fel.
 
 **Élesítéskor (domain után):** a job visszaáll `cdk deploy --all`-ra (a régi változat a git-történetben, `bdccf94`).
 Mivel az OIDC provider már létezik, a `GITHUB_OIDC_PROVIDER_ARN` változóba a fenti ARN kerüljön (fiókonként csak egy lehet).

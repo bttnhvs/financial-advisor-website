@@ -80,11 +80,12 @@ Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px
 | `/tarsashaz-biztositas` | `10-…` |
 | `/rolam` | `11-rolam.html` |
 | `/kapcsolat` | `12-kapcsolat.html` |
+| `/blog`, `/blog/{slug}` | nincs dizájn – Bettina döntése; tartalom: `src/app/pages/blog/blog.content.ts` (új bejegyzés a tömb elejére) |
 | `/impresszum`, `/adatkezeles`, `/panaszkezeles`, `/sutik` | még nincs dizájn – egyszerű szövegoldal-sablon, adatok Balázstól |
 
 ## Közös elemek (komponensek)
 
-- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 2 oldal; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
+- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 2 oldal; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Blog, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
 - **Mobil alsó sáv** (≤768 px, fixed): „Hívás” (kék) + „WhatsApp” (zöld) gomb, `env(safe-area-inset-bottom)`.
 - **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek, elérhetőség, jogi linkek, „© Babarczi Balázs EV · Szeged · Felügyeleti hatóság: Magyar Nemzeti Bank”, és „A weboldalt készítette: rocket.web” jelvény (kék négyzet rakéta ikonnal).
 - **Szolgáltatásoldal sablon** (a 9 aloldal ugyanaz a szerkezet, más tartalommal): breadcrumb → split hero képpel → „Kinek ajánlom?” (4 kártya) → „Erre figyeljen” (5 pont) → „Hogyan segítek” (3 lépés) → GYIK (3 kérdés, `<details>`) → „Ez is érdekelheti” (3 kapcsolódó kártya) → sötét CTA sáv. Érdemes egy adatvezérelt `ServicePageComponent`-et írni, a tartalmat pedig oldalanként TS/JSON fájlba tenni.

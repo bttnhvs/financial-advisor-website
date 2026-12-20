@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { LEGAL_PAGES, SERVICES, SITE_NAME, TITLE_SUFFIX } from './core/site';
 import { HERO } from './pages/home/home.content';
 import { SERVICE_CONTENT } from './pages/service/service.content';
+import { BLOG_POSTS } from './pages/blog/blog.content';
 
 const leadOf = (slug: string) => SERVICE_CONTENT.find((c) => c.slug === slug)?.lead ?? '';
 
@@ -37,6 +38,22 @@ export const routes: Routes = [
     },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
   },
+  {
+    path: 'blog',
+    title: `Blog – ${TITLE_SUFFIX}`,
+    data: {
+      description:
+        'Rövid, érthető írások biztosításról, megtakarításról, nyugdíjpénztárról és határidőkről – Babarczi Balázs pénzügyi tanácsadó blogja.',
+    },
+    loadComponent: () => import('./pages/blog/blog-list').then((m) => m.BlogListPage),
+  },
+  // Bejegyzésenként külön útvonal, hogy paraméter nélkül előrenderelhető legyen.
+  ...BLOG_POSTS.map((post) => ({
+    path: `blog/${post.slug}`,
+    title: `${post.title} – ${TITLE_SUFFIX}`,
+    data: { slug: post.slug, description: post.excerpt },
+    loadComponent: () => import('./pages/blog/blog-post').then((m) => m.BlogPostPage),
+  })),
   ...LEGAL_PAGES.map((l) => ({
     path: l.path,
     title: `${l.title} – ${TITLE_SUFFIX}`,

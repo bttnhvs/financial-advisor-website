@@ -38,6 +38,7 @@ export interface NavItem {
 /** A „Szolgáltatások ▾” lenyíló menü után következő menüpontok. */
 export const MAIN_NAV: readonly NavItem[] = [
   { label: 'Rólam', link: '/rolam' },
+  { label: 'Blog', link: '/blog' },
   { label: 'Kapcsolat', link: '/kapcsolat' },
 ];
 

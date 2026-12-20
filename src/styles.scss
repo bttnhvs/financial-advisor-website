@@ -296,12 +296,14 @@ button {
     app-contact-page app-home-contact .info > *,
     app-contact-page app-home-contact .form,
     app-legal-page .head > *,
+    app-blog-list .head > *,
+    app-blog-post :is(.crumbs, .hero__text > *),
     app-subscription-action :is(.head > *, .card)
   ) {
     animation: page-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  :is(app-service-page .hero__media, app-about-page app-home-about .portrait-wrap) {
+  :is(app-service-page .hero__media, app-blog-post .hero__media, app-about-page app-home-about .portrait-wrap) {
     animation: page-enter-media 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
   }
 
@@ -312,6 +314,8 @@ button {
       app-about-page app-home-about .text,
       app-contact-page app-home-contact .info,
       app-legal-page .head,
+      app-blog-list .head,
+      app-blog-post .hero__text,
       app-subscription-action .head
     ) > :nth-child(#{$i}) {
       animation-delay: #{($i - 1) * 90}ms;
