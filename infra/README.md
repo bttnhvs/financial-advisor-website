@@ -86,9 +86,17 @@ Kell: AWS-fiók, AWS CLI bejelentkezéssel (`aws configure sso` vagy admin hozz�
 
 ## GitHub Actions
 
-`.github/workflows/deploy.yml`: minden push/PR-nál tesztek és build; a `main` ágon utána `cdk deploy --all`.
+`.github/workflows/deploy.yml`: minden push/PR-nál tesztek és build.
+
+**Most (domain nélkül):** a `main` ágon utána a `deploy-preview` job `npm run build:demo` + `cdk deploy BabarcziPreview` (eu-north-1) – a bemutató oldal minden push után frissül.
+Ehhez a fiókban kézzel létrehozva (AWS CLI-vel, nem CDK-val):
+- GitHub OIDC provider: `arn:aws:iam::185590438294:oidc-provider/token.actions.githubusercontent.com`
+- szerep: `babarczibalazs-github-preview-deploy` – csak a `bttnhvs/financial-advisor-website` repó `main` ágáról vehető fel, és csak a `cdk-hnb659fds-*-eu-north-1` szerepeket veheti fel.
+
+**Élesítéskor (domain után):** a job visszaáll `cdk deploy --all`-ra (a régi változat a git-történetben, `bdccf94`).
+Mivel az OIDC provider már létezik, a `GITHUB_OIDC_PROVIDER_ARN` változóba a fenti ARN kerüljön (fiókonként csak egy lehet).
 Az első helyi telepítés után állítsa be a fenti secreteket és változókat (Settings → Secrets and variables → Actions),
-és hozza létre a `production` environmentet (opcionálisan jóváhagyással).
+és hozza létre a `production` environmentet (opcionálisan jóváhagyással). A bemutató szerep ezután törölhető.
 
 ## Hírlevél küldése
 

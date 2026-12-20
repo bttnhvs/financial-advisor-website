@@ -1,4 +1,4 @@
-# Tesztek minden push-ra és PR-ra; a main ágon utána deploy AWS-re (OIDC – nincs tárolt AWS-kulcs).
+# Tesztek minden push-ra és PR-ra; a main ágon utána a bemutató oldal deployja AWS-re (OIDC – nincs tárolt AWS-kulcs).
 # Beállítás: infra/README.md („GitHub Actions”).
 name: CI / Deploy
 
@@ -36,11 +36,13 @@ jobs:
           path: dist/babarczi-balazs/browser
           retention-days: 3
 
-  deploy:
+  # Amíg nincs domain: a bemutató oldal (BabarcziPreview, eu-north-1) frissül minden main-push után.
+  # A végleges telepítés (cdk deploy --all, production környezet) a domain megvétele után kerül ide vissza
+  # – leírás: infra/README.md.
+  deploy-preview:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: production
     permissions:
       contents: read
       id-token: write # OIDC-token az AWS-szerepkör felvételéhez
@@ -51,20 +53,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/babarczi-balazs/browser
+      - run: npm run build:demo
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: eu-central-1
-      - name: CDK deploy
+          # Csak a main ágról vehető fel, és csak a CDK bootstrap-szerepeket (eu-north-1) veheti fel.
+          role-to-assume: arn:aws:iam::185590438294:role/babarczibalazs-github-preview-deploy
+          aws-region: eu-north-1
+      - name: CDK deploy (bemutató)
         working-directory: infra
         env:
-          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
-          FORWARD_TO: ${{ secrets.FORWARD_TO }}
-          ORIGIN_SECRET: ${{ secrets.ORIGIN_SECRET }}
-          GITHUB_REPO: ${{ github.repository }}
-          GITHUB_OIDC_PROVIDER_ARN: ${{ vars.GITHUB_OIDC_PROVIDER_ARN }}
-        run: npx cdk deploy --all --require-approval never
+          PREVIEW: "1"
+        run: npx cdk deploy BabarcziPreview --require-approval never
