@@ -7,9 +7,11 @@
  */
 export const RULES = {
   /** Mikor vetették utoljára össze az értékeket a jogszabállyal (ÉÉÉÉ-HH-NN). */
-  lastChecked: '2026-12-09', // TODO: a dizájn értékei – az SZJA-törvénnyel még ellenőrizni kell.
+  // 2026-12-28: Szja tv. 44/A–44/D. § és KGFB tv. (2009. évi LXII.) 7. § (njt.hu); a 2027-es módosítás
+  // (2026. évi LXXVII. tv.) ezeket nem érinti.
+  lastChecked: '2026-12-28',
   /** A kalkulátor apró betűjében: „a {validForYear}-ban érvényes szabályok szerint”. */
-  validForYear: 2026,
+  validForYear: 2027,
 
   /** Önkéntes nyugdíjpénztári befizetés utáni adó-visszatérítés. */
   pensionTaxCredit: {

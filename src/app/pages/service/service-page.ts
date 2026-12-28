@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, faqJsonLd, useStructuredData } from '../../core/struc
 import { KgfbReminder } from '../../features/kgfb-reminder/kgfb-reminder';
 import { TaxRefundCalculator } from '../../features/tax-refund/tax-refund-calculator';
 import { CtaBand } from '../../shared/cta-band/cta-band';
-import { INTEREST_QUERY_PARAM } from '../../shared/callback-form/callback-form';
+import { INTEREST_QUERY_PARAM } from '../../core/interests';
 import { Faq } from '../../shared/faq/faq';
 import { Icon } from '../../shared/icon/icon';
 import { SERVICE_CONTENT } from './service.content';

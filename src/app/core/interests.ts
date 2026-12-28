@@ -52,3 +52,6 @@ export function buildCallbackMessage(name: string, interestId: string | null): s
   const topic = interest ? ` ${interest.phrase} kapcsolatban` : '';
   return `Jó napot kívánok!${intro} Szeretnék tájékoztatást kérni${topic}. Kérem, hívjon vissza.`;
 }
+
+/** Query param, amivel a szolgáltatásoldalak előválasztják a területet: `?erdeklodes=lakas`. */
+export const INTEREST_QUERY_PARAM = 'erdeklodes';

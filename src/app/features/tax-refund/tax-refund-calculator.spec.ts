@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TaxRefundCalculator } from './tax-refund-calculator';
+import { RULES } from '../../core/rules';
+import { yearWithInessive } from '../../core/format';
 
 const nb = (s: string | null | undefined) => (s ?? '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -21,7 +23,7 @@ describe('TaxRefundCalculator', () => {
       'A keret 16%-át használja ki. Havi 52 500 Ft-tal többel a teljes 150 000 Ft-ot visszakaphatná.',
     );
     expect(el.querySelector('[aria-pressed="true"]')?.textContent).toContain('10');
-    expect(el.textContent).toContain('a 2026-ban érvényes szabályok szerint');
+    expect(el.textContent).toContain(`a ${yearWithInessive(RULES.validForYear)} érvényes szabályok szerint`);
   });
 
   it('updates from a preset and explains the cap above the maximum', async () => {

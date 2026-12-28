@@ -1,66 +1,10 @@
 <footer class="footer">
-  <!-- Hírlevél -->
-  <div class="newsletter">
-    <div class="newsletter__inner">
-      <div class="newsletter__intro">
-        <span class="newsletter__icon"><app-icon name="mail" [size]="24" /></span>
-        <div class="newsletter__copy">
-          <h2 class="newsletter__title">Hírlevél – szólok, ha határidő közeleg</h2>
-          <p class="newsletter__text">
-            Negyedévente egy rövid levél: kötelezőváltás, év végi pénztári befizetés, fontos változások. Bármikor
-            leiratkozhat.
-          </p>
-        </div>
-      </div>
-
-      @if (status() === 'sent') {
-        <p class="newsletter__done" role="status">
-          <app-icon name="check" [size]="22" [strokeWidth]="2.4" />
-          <span><strong>Már csak egy lépés:</strong> küldtem egy megerősítő e-mailt. Kérjük, kattintson a benne lévő linkre.</span>
-        </p>
-      } @else {
-        <form class="newsletter__form" [formGroup]="newsletterForm" (ngSubmit)="subscribe()" novalidate>
-          <div class="newsletter__row">
-            <label for="hirlevel-email" class="visually-hidden">E-mail-cím a hírlevélhez</label>
-            <input
-              id="hirlevel-email"
-              type="email"
-              formControlName="email"
-              placeholder="E-mail-címe"
-              autocomplete="email"
-              [attr.aria-invalid]="attempted() && newsletterForm.controls.email.invalid"
-              [attr.aria-describedby]="attempted() && newsletterForm.controls.email.invalid ? 'hirlevel-email-hiba' : null"
-            />
-            <button type="submit" [disabled]="status() === 'sending'">{{ status() === 'sending' ? 'Küldés…' : 'Feliratkozom' }}</button>
-          </div>
-          @if (attempted() && newsletterForm.controls.email.invalid) {
-            <p id="hirlevel-email-hiba" class="newsletter__error">Kérjük, adjon meg egy érvényes e-mail-címet.</p>
-          }
-          <label class="newsletter__consent">
-            <input
-              type="checkbox"
-              formControlName="consent"
-              [attr.aria-invalid]="attempted() && newsletterForm.controls.consent.invalid"
-            />
-            <span
-              >Hozzájárulok, hogy hírlevelet küldjenek nekem. Az
-              <a routerLink="/adatkezeles">adatkezelési tájékoztatót</a> elolvastam.</span
-            >
-          </label>
-          @if (attempted() && newsletterForm.controls.consent.invalid) {
-            <p class="newsletter__error">A feliratkozáshoz kérjük, fogadja el a hozzájárulást.</p>
-          }
-          <div class="hp-field" aria-hidden="true">
-            <label for="hirlevel-website">Weboldal</label>
-            <input id="hirlevel-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
-          </div>
-          @if (errorText()) {
-            <p class="newsletter__error" role="alert">{{ errorText() }}</p>
-          }
-        </form>
-      }
-    </div>
-  </div>
+  <!-- Hírlevél: a kódja (űrlapkezelővel együtt) nem az induló csomagban van, hanem az oldal betöltése után, üresjáratban töltődik be -->
+  @defer (on idle; hydrate on idle) {
+    <app-newsletter />
+  } @placeholder {
+    <div class="newsletter-placeholder"></div>
+  }
 
   <!-- Fő rész -->
   <div class="main">

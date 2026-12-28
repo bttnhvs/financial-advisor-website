@@ -1,10 +1,7 @@
 import { Routes } from '@angular/router';
 import { LEGAL_PAGES, SERVICES, SITE_NAME, TITLE_SUFFIX } from './core/site';
 import { HOME_DESCRIPTION, SERVICE_SEO } from './core/seo.content';
-import { SERVICE_CONTENT } from './pages/service/service.content';
 import { BLOG_POSTS } from './pages/blog/blog.content';
-
-const imageOf = (slug: string) => SERVICE_CONTENT.find((c) => c.slug === slug)?.image.src;
 
 export const routes: Routes = [
   {
@@ -18,7 +15,7 @@ export const routes: Routes = [
     path: s.path,
     // A fülcím és a leírás a keresésekhez igazodik, ezért külön fájlban van (core/seo.content.ts).
     title: `${SERVICE_SEO[s.path].title} – ${TITLE_SUFFIX}`,
-    data: { slug: s.path, description: SERVICE_SEO[s.path].description, image: imageOf(s.path) },
+    data: { slug: s.path, description: SERVICE_SEO[s.path].description, image: SERVICE_SEO[s.path].image },
     loadComponent: () => import('./pages/service/service-page').then((m) => m.ServicePage),
   })),
   {

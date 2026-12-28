@@ -2,13 +2,10 @@ import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { buildCallbackMessage, findInterest, INTERESTS } from '../../core/interests';
+import { buildCallbackMessage, findInterest, INTEREST_QUERY_PARAM, INTERESTS } from '../../core/interests';
 import { LeadService, SEND_ERROR_TEXT } from '../../core/lead.service';
 import { Icon } from '../icon/icon';
 import { InterestPicker } from './interest-picker';
-
-/** Query param, amivel a szolgáltatásoldalak előválasztják a területet: `?erdeklodes=lakas`. */
-export const INTEREST_QUERY_PARAM = 'erdeklodes';
 
 /**
  * Visszahívás-kérő űrlap (főoldal, Kapcsolat oldal).

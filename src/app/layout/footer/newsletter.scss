@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+
+a {
+  color: var(--on-dark);
+
+  &:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+%row {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-left: var(--page-pad-x);
+  padding-right: var(--page-pad-x);
+}
+
+// Hírlevél
+.newsletter {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.newsletter__inner {
+  @extend %row;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.newsletter__intro {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.newsletter__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--bordo-on-dark);
+}
+
+.newsletter__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.newsletter__title {
+  font-size: 20px;
+  color: var(--white);
+}
+
+.newsletter__text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.newsletter__form {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.newsletter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+
+    &::placeholder {
+      color: var(--on-dark);
+      opacity: 0.85;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--bordo-on-dark);
+    }
+  }
+
+  button {
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--bordo);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--bordo-hover);
+    }
+  }
+}
+
+.newsletter__consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+
+  input {
+    margin: 2px 0 0;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  a {
+    color: var(--white);
+    text-decoration: underline;
+  }
+}
+
+.newsletter__error {
+  font-size: 13px;
+  color: var(--bordo-on-dark);
+}

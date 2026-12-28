@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { formatFt, yearWithInessive } from '../../core/format';
 import { RULES } from '../../core/rules';
-import { INTEREST_QUERY_PARAM } from '../../shared/callback-form/callback-form';
+import { INTEREST_QUERY_PARAM } from '../../core/interests';
 import { FeatureSection } from '../../shared/feature-section/feature-section';
 import { calcTaxRefund, parseMonthlyInput } from './tax-refund.calc';
 

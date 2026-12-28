@@ -67,7 +67,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: 'Mire figyeljen?',
         bullets: [
-          'Legfeljebb annyi jár vissza, amennyi személyi jövedelemadót az adott évben befizetett.',
+          'Legfeljebb annyi jár vissza, amennyi személyi jövedelemadója az adókedvezmények (például a családi kedvezmény) levonása után marad.',
           `A ${huf(pension.annualCap)}-os keret közös az egészség- és önsegélyező pénztárral: ha oda is fizet, a visszatérítések összeadódnak.`,
           'Csak az számít bele az adott évbe, ami december 31-ig megérkezik a pénztárhoz. Év végén ezért érdemes néhány nappal korábban utalni.',
           'A visszatérítést az SZJA-bevallásban kell kérni – ellenőrizze, hogy a pénztár adatai szerepelnek-e a bevallási tervezetben.',

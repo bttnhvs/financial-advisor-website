@@ -135,11 +135,12 @@ export class ScrollEffects {
       root.classList.toggle('is-scrolled', y > SCROLLED_AT);
       // Nagyon gyors görgetésnél (vagy horgonyra ugráskor) egy elem átugorhatja a látómezőt
       // anélkül, hogy a figyelő jelezne: ami már a képernyő alja fölé került, az is jelenjen meg.
-      for (const el of this.document.querySelectorAll<HTMLElement>('main .reveal:not(.is-revealed)')) {
-        if (el.getBoundingClientRect().top < win.innerHeight) {
-          el.classList.add('is-revealed');
-          this.revealObserver?.unobserve(el);
-        }
+      const passed = [...this.document.querySelectorAll<HTMLElement>('main .reveal:not(.is-revealed)')].filter(
+        (el) => el.getBoundingClientRect().top < win.innerHeight,
+      );
+      for (const el of passed) {
+        el.classList.add('is-revealed');
+        this.revealObserver?.unobserve(el);
       }
     };
     const onScroll = () => {
@@ -194,24 +195,27 @@ export class ScrollEffects {
     const candidates = [...this.document.querySelectorAll<HTMLElement>(`main :is(${REVEAL_SELECTOR})`)];
     // Csak a legbelső jelölt úszik be (a kártyákat tartalmazó blokk helyett maguk a kártyák),
     // és az sem, aminek saját belépő animációja van (aloldalak teteje).
-    const elements = candidates.filter(
-      (el) =>
-        !candidates.some((other) => other !== el && el.contains(other)) &&
-        win.getComputedStyle(el).animationName === 'none',
-    );
+    const outer = new Set<Element>();
+    for (const el of candidates) {
+      for (let p = el.parentElement; p && !outer.has(p); p = p.parentElement) outer.add(p);
+    }
+    // Előbb minden mérés, csak utána a módosítás: felváltva a böngésző elemenként újraszámolná az elrendezést.
+    const elements = candidates
+      .filter((el) => !outer.has(el) && win.getComputedStyle(el).animationName === 'none')
+      .map((el) => ({ el, top: el.getBoundingClientRect().top, position: positionInRow(el) }));
 
-    for (const el of elements) {
+    for (const { el, top, position } of elements) {
       if (el.classList.contains('reveal')) {
         // egy korábbi futás már elrejtette: az új figyelő vegye át, különben láthatatlan maradna
         if (!el.classList.contains('is-revealed')) observer.observe(el);
         continue;
       }
       // Ami már most látszik (vagy fölöttünk van), azt nem rejtjük el – nincs villanás.
-      if (el.getBoundingClientRect().top < viewportBottom) continue;
+      if (top < viewportBottom) continue;
 
       // Egy sorban lévő testvérkártyák balról jobbra, kicsit egymás után érkeznek
       // (a sorban elfoglalt hely számít, így 3, 4 vagy bármennyi oszlopnál jó a sorrend).
-      el.style.setProperty('--reveal-delay', `${Math.min(positionInRow(el), 5) * 80}ms`);
+      el.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 80}ms`);
       el.classList.add('reveal');
       observer.observe(el);
     }
