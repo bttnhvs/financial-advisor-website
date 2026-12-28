@@ -86,6 +86,7 @@ Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px
 
 ## Közös elemek (komponensek)
 
+- **„Fejlesztés alatt” csík** minden oldal tetején (`DEV_NOTICE`, `src/app/core/site.ts`) – Bettina döntése; **élesítéskor `null`-ra állítani**.
 - **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 6 oldal; a `/vallalkozasoknak` összefoglaló oldal nincs a menüben, kártyái a témák oldalaira visznek; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Blog, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
 - **Mobil alsó sáv** (≤768 px, fixed): „Hívás” (kék) + „WhatsApp” (zöld) gomb, `env(safe-area-inset-bottom)`.
 - **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek (a fejléc menüjével azonos két csoport), elérhetőség, jogi linkek, „© Babarczi Balázs EV · Felügyeleti hatóság: Magyar Nemzeti Bank” (Szeged nélkül – Bettina döntése), és „A weboldalt készítette: RocketWeb” jelvény (türkiz négyzet rakéta ikonnal; aláhúzott felirat „↗” nyíllal, hogy látszódjon, hogy link; a Rocket Web oldalára visz, rámutatáskor az ottani görgetésjelző színei futnak végig rajta – Bettina döntése).

@@ -1,4 +1,7 @@
 <a class="skip-link" href="#main" (click)="skipToMain($event)">Ugrás a tartalomra</a>
+@if (devNotice) {
+  <p class="dev-notice" role="note">{{ devNotice }}</p>
+}
 <app-header />
 <main #main id="main" tabindex="-1">
   <router-outlet />

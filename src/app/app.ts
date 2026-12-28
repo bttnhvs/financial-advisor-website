@@ -1,6 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { DEV_NOTICE } from './core/site';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 import { MobileBar } from './layout/mobile-bar/mobile-bar';
@@ -14,6 +15,8 @@ import { ScrollEffects } from './layout/scroll-effects/scroll-effects';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  protected readonly devNotice = DEV_NOTICE;
+
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {

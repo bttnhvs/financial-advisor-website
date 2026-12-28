@@ -15,6 +15,18 @@
   }
 }
 
+// „Fejlesztés alatt” csík (site.ts, DEV_NOTICE) – görgetéskor kiúszik, a fejléc marad.
+.dev-notice {
+  margin: 0;
+  padding: 8px var(--page-pad-x);
+  background: var(--bordo-soft);
+  color: #7a1534;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
 main {
   display: block;
   min-height: 50vh;

@@ -23,6 +23,12 @@ export const CONTACT = {
   city: 'Szeged',
 } as const;
 
+/**
+ * Vékony figyelmeztető csík minden oldal tetején. ÉLESÍTÉSKOR: null – ekkor a csík eltűnik.
+ */
+export const DEV_NOTICE: string | null =
+  'Az oldal fejlesztés alatt áll. A tartalma még nem végleges, és nem minősül ajánlatnak vagy tanácsadásnak.';
+
 /** TODO: Balázs Google Cégprofil értékelései – amíg null, a link nem látszik. */
 export const GOOGLE_REVIEWS_URL: string | null = null;
 
