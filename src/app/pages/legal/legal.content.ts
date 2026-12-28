@@ -99,6 +99,11 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
               'Visszahívás-kérés: a weboldal nem tárolja, e-mailben érkezik hozzám, és [ ] után törlöm. Hírlevél: a leiratkozásig. KGFB-emlékeztető: az emlékeztető kiküldéséig, utána automatikusan törlődik. Meg nem erősített feliratkozás: 7 nap után automatikusan törlődik.',
           },
           {
+            label: 'Látogatottság-mérés',
+            value:
+              'A megnyitott oldalak, a hivatkozó oldal, a böngésző és az eszköz típusa, a hozzávetőleges hely (ország, régió, város), valamint az, hogy hívás-, WhatsApp- vagy e-mail-linkre kattintott, illetve űrlapot küldött-e – sütik nélkül, az űrlapokba írt adatok nélkül. Az IP-címet a szolgáltató a kérés kiszolgálásához és a látogatások megkülönböztetéséhez dolgozza fel, a statisztikában nem tárolja, de az üzemeltetési és biztonsági naplóiban szerepelhet. Célja a weboldal fejlesztése, a statisztika megőrzési ideje 6 hónap. [Jogalap: jogos érdek – jogi átnézéskor megerősítendő]',
+          },
+          {
             label: 'Visszaélések kiszűrése',
             value:
               'Az űrlapok túlterhelése elleni védelemhez az IP-cím egyirányúan kódolt (hash) változatát legfeljebb 1 óráig tároljuk.',
@@ -114,6 +119,11 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
               'Tárhely, e-mailek küldése és fogadása, a feliratkozások tárolása. Az adatok az Európai Unióban (Frankfurt) vannak. [Székhely: Luxemburg – ellenőrizendő; adatfeldolgozói feltételek linkje]',
           },
           { label: 'Google (Gmail)', value: 'Az info@ címre érkező levelek az én Gmail-postafiókomba kerülnek. [ellenőrizendő]' },
+          {
+            label: 'Umami Software, Inc.',
+            value:
+              'Látogatottság-mérés (Umami Cloud). Székhely: 28 Geary St, Suite 650 #243, San Francisco, Kalifornia, Egyesült Államok. Egyes adatokat (például az üzemeltetési naplókat) az Európai Unión kívül is feldolgozhat, az adattovábbítás alapja az Európai Bizottság általános szerződési feltételei. [A statisztika tárolási helye: EU – ellenőrizendő]',
+          },
           { label: 'Domainregisztrátor', value: '[ ]' },
         ],
       },
@@ -163,7 +173,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       {
         title: 'Amit a weboldal használ',
         rows: [
-          { label: 'Látogatottság-mérés', value: '[Plausible vagy Umami – sütimentes, személyes adatot nem tárol]' },
+          { label: 'Látogatottság-mérés', value: 'Umami – sütiket nem használ. Részletek az adatkezelési tájékoztatóban.' },
           {
             label: 'Spamvédelem',
             value: 'Rejtett csapdamező és kérésszám-korlátozás az űrlapokon – sütit nem használ.',

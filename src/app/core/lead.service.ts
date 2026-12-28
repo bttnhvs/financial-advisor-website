@@ -1,4 +1,5 @@
 import { Injectable, InjectionToken, inject, isDevMode } from '@angular/core';
+import { Analytics } from './analytics';
 import { CONTACT } from './site';
 import { IS_DEMO_BUILD } from './build';
 import { API } from './integrations';
@@ -60,6 +61,7 @@ export const SEND_ERROR_TEXT = `Nem sikerült elküldeni. Kérjük, próbálja �
 @Injectable({ providedIn: 'root' })
 export class LeadService {
   private readonly config = inject(LEAD_CONFIG);
+  private readonly analytics = inject(Analytics);
 
   async sendCallback(req: CallbackRequest): Promise<void> {
     if (req.honeypot) return; // robotnak „sikert” mutatunk, de nem küldünk semmit
@@ -72,11 +74,13 @@ export class LeadService {
       consent: true,
       website: req.honeypot,
     });
+    this.analytics.track('visszahivas');
   }
 
   async subscribeNewsletter(req: NewsletterRequest): Promise<void> {
     if (req.honeypot) return;
     await this.post('hírlevél', this.config.api.subscribe, { email: req.email, consent: true, website: req.honeypot });
+    this.analytics.track('hirlevel');
   }
 
   async requestKgfbReminder(req: KgfbRequest): Promise<void> {
@@ -88,6 +92,7 @@ export class LeadService {
       consent: true,
       website: req.honeypot,
     });
+    this.analytics.track('kgfb-emlekezteto');
   }
 
   async confirm(token: string): Promise<ConfirmResult> {

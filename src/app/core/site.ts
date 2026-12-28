@@ -35,6 +35,16 @@ export const GOOGLE_REVIEWS_URL: string | null = null;
 /** A láblécben lévő RocketWeb jelvény linkje. TODO: ha él a rocketweb.hu domain, arra cserélni. */
 export const CREDIT_URL: string | null = 'https://d852mtg35xrwk.cloudfront.net';
 
+/**
+ * Umami látogatottságmérés: az Umami felületén felvett webhely követőkódjának `src` és `data-website-id` értéke
+ * (nem titkos). Csak az éles buildben és az éles domainen mér; null esetén semmi nem töltődik be.
+ * Ha a szolgáltató változik, az adatkezelési és a süti-tájékoztatót is módosítani kell (legal.content.ts).
+ */
+export const ANALYTICS: { scriptUrl: string; websiteId: string } | null = {
+  scriptUrl: 'https://cloud.umami.is/script.js',
+  websiteId: 'ced29e52-d04b-4671-b829-cf25a99b05da',
+};
+
 export interface NavItem {
   label: string;
   link: string;
