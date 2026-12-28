@@ -140,6 +140,33 @@
   padding: 24px;
 }
 
+// Miben segítek? (3 + 2 kártya)
+.offerings {
+  display: flex;
+  flex-wrap: wrap;
+
+  > li {
+    flex: 1 1 min(300px, 100%);
+    min-width: 0;
+  }
+}
+
+.offerings__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  color: var(--navy);
+}
+
+.offerings__more {
+  margin-top: auto;
+  padding-top: 6px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
 // Erre figyeljen
 .watch {
   display: flex;

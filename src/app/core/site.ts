@@ -26,8 +26,8 @@ export const CONTACT = {
 /** TODO: Balázs Google Cégprofil értékelései – amíg null, a link nem látszik. */
 export const GOOGLE_REVIEWS_URL: string | null = null;
 
-/** TODO: a rocket.web oldal URL-je – amíg null, a jelvény nem link. */
-export const CREDIT_URL: string | null = null;
+/** A láblécben lévő RocketWeb jelvény linkje. TODO: ha él a rocketweb.hu domain, arra cserélni. */
+export const CREDIT_URL: string | null = 'https://d852mtg35xrwk.cloudfront.net';
 
 export interface NavItem {
   label: string;
@@ -55,9 +55,11 @@ export interface ServiceEntry extends PageEntry {
   /** A fejléc „Szolgáltatások” lenyíló menüjének csoportja és felirata. */
   group: 'private' | 'business';
   navLabel: string;
+  /** Összefoglaló oldal: van útvonala, de a menüben és a láblécben a saját témái szerepelnek helyette. */
+  overview?: true;
 }
 
-/** A 9 szolgáltatásoldal – a lábléc sorrendjében. */
+/** A szolgáltatásoldalak – a menü és a lábléc sorrendjében. A `footerLabel` itt a böngészőfül-cím eleje. */
 export const SERVICES: readonly ServiceEntry[] = [
   { path: 'lakas-vagyonbiztositas', title: 'Lakás- és vagyonbiztosítás', footerLabel: 'Lakásbiztosítás', group: 'private', navLabel: 'Lakás- és vagyonbiztosítás' },
   { path: 'gepjarmu-biztositas', title: 'Gépjármű-biztosítás', footerLabel: 'Gépjármű-biztosítás', group: 'private', navLabel: 'Gépjármű-biztosítás' },
@@ -65,16 +67,24 @@ export const SERVICES: readonly ServiceEntry[] = [
   { path: 'megtakaritas', title: 'Megtakarítás', footerLabel: 'Megtakarítások', group: 'private', navLabel: 'Megtakarítás' },
   { path: 'nyugdij', title: 'Nyugdíj-előtakarékosság', footerLabel: 'Nyugdíjcélú megoldások', group: 'private', navLabel: 'Nyugdíj-előtakarékosság' },
   { path: 'egeszsegpenztar', title: 'Egészségpénztár', footerLabel: 'Egészségpénztár', group: 'private', navLabel: 'Egészségpénztár' },
-  { path: 'hitel', title: 'Hitel', footerLabel: 'Hitelek', group: 'private', navLabel: 'Hitel' },
-  { path: 'vallalkozasoknak', title: 'Vállalkozásoknak', footerLabel: 'Vállalkozásoknak', group: 'business', navLabel: 'Vállalati bankszámla, hitel, biztosítás' },
+  { path: 'hitel', title: 'Hitel', footerLabel: 'Hitelek', group: 'private', navLabel: 'Bankszámla, hitel' },
+  { path: 'vallalkozasoknak', title: 'Vállalkozásoknak', footerLabel: 'Vállalkozásoknak', group: 'business', navLabel: 'Vállalkozásoknak', overview: true },
+  { path: 'vallalati-bankszamla-hitel', title: 'Vállalati bankszámla, hitel', footerLabel: 'Vállalati bankszámla, hitel', group: 'business', navLabel: 'Vállalati bankszámla, hitel' },
+  { path: 'vallalati-biztositas', title: 'Vállalati biztosítás', footerLabel: 'Vállalati biztosítás', group: 'business', navLabel: 'Vállalati biztosítás' },
+  { path: 'csoportos-balesetbiztositas', title: 'Vállalati csoportos balesetbiztosítás', footerLabel: 'Vállalati csoportos balesetbiztosítás', group: 'business', navLabel: 'Vállalati csoportos balesetbiztosítás' },
+  { path: 'biztositasi-szerzodes-audit', title: 'Biztosítási szerződés audit', footerLabel: 'Biztosítási szerződés audit', group: 'business', navLabel: 'Biztosítási szerződés audit' },
+  { path: 'adokedvezmeny-allami-tamogatas', title: 'Adókedvezmény, állami támogatás', footerLabel: 'Adókedvezmény, állami támogatás', group: 'business', navLabel: 'Adókedvezmény, állami támogatás' },
   { path: 'tarsashaz-biztositas', title: 'Társasház-biztosítás', footerLabel: 'Társasház-biztosítás', group: 'business', navLabel: 'Társasház-biztosítás' },
 ];
 
-/** A lenyíló menü két oszlopa. */
-export const SERVICE_GROUPS = [
-  { id: 'private', label: 'Magánszemélyeknek', items: SERVICES.filter((s) => s.group === 'private') },
-  { id: 'business', label: 'Vállalkozásoknak', items: SERVICES.filter((s) => s.group === 'business') },
-] as const;
+const menuItems = (group: ServiceEntry['group']): readonly NavItem[] =>
+  SERVICES.filter((s) => s.group === group && !s.overview).map((s) => ({ label: s.navLabel, link: '/' + s.path }));
+
+/** A lenyíló menü és a lábléc két oszlopa. */
+export const SERVICE_GROUPS: readonly { id: ServiceEntry['group']; label: string; items: readonly NavItem[] }[] = [
+  { id: 'private', label: 'Magánszemélyeknek', items: menuItems('private') },
+  { id: 'business', label: 'Vállalkozásoknak', items: menuItems('business') },
+];
 
 /** Jogi oldalak – a lábléc alsó sorának sorrendjében. */
 export const LEGAL_PAGES: readonly PageEntry[] = [

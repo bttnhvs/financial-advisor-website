@@ -36,6 +36,27 @@
     }
   }
 
+  @if (c.offerings; as offerings) {
+    <!-- Miben segítek? -->
+    <section class="section section--mid block" aria-labelledby="temak-cim">
+      <div class="container stack">
+        <span class="eyebrow">Miben segítek?</span>
+        <h2 id="temak-cim" class="title">Amiben a cége számíthat rám</h2>
+        <ul class="grid offerings" role="list">
+          @for (o of offerings; track o.slug) {
+            <li>
+              <a class="card offerings__card" [routerLink]="'/' + o.slug">
+                <h3>{{ o.title }}</h3>
+                <p>{{ o.text }}</p>
+                <span class="offerings__more" aria-hidden="true">Részletek →</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
   <!-- Kinek ajánlom? -->
   <section class="section block" aria-labelledby="kinek-cim">
     <div class="container stack">

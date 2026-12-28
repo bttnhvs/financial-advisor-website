@@ -27,6 +27,10 @@ export const INTERESTS: readonly Interest[] = [
   { id: 'egeszseg', label: 'Egészségpénztár', phrase: 'az egészségpénztárral', group: 'private' },
   { id: 'megtakaritas', label: 'Megtakarítás', phrase: 'a megtakarítási lehetőségekkel', group: 'private' },
   { id: 'vallalati', label: 'Vállalati bankszámla / hitel', phrase: 'a vállalati bankszámlával vagy hitellel', group: 'business' },
+  { id: 'vallalati-biztositas', label: 'Vállalati biztosítás', phrase: 'a vállalati biztosítással', group: 'business' },
+  { id: 'csoportos-baleset', label: 'Csoportos balesetbiztosítás', phrase: 'a csoportos balesetbiztosítással', group: 'business' },
+  { id: 'szerzodes-audit', label: 'Biztosítási szerződés audit', phrase: 'a biztosítási szerződések átnézésével', group: 'business' },
+  { id: 'tamogatas', label: 'Adókedvezmény, állami támogatás', phrase: 'az adókedvezményekkel és állami támogatásokkal', group: 'business' },
   { id: 'tarsashaz', label: 'Társasház-biztosítás', phrase: 'a társasház-biztosítással', group: 'business' },
   { id: 'egyeb', label: 'Egyéb', phrase: 'egy személyes pénzügyi tanácsadással', group: 'other' },
 ];

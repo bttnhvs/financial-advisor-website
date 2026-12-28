@@ -7,7 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, NavigationSkipped, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { CONTACT, MAIN_NAV, SERVICE_GROUPS, SERVICES } from '../../core/site';
 import { Icon } from '../../shared/icon/icon';
@@ -48,6 +48,16 @@ export class Header {
 
   constructor() {
     const router = inject(Router);
+    // Ugyanarra a menüpontra újra kattintva nincs navigáció, de a menünek akkor is be kell zárulnia.
+    router.events
+      .pipe(
+        filter((e) => e instanceof NavigationSkipped),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        this.menuOpen.set(false);
+        this.servicesOpen.set(false);
+      });
     router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),

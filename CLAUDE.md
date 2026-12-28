@@ -78,6 +78,7 @@ Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px
 | `/hitel` | `08-…` |
 | `/vallalkozasoknak` | `09-…` |
 | `/tarsashaz-biztositas` | `10-…` |
+| `/vallalati-bankszamla-hitel`, `/vallalati-biztositas`, `/csoportos-balesetbiztositas`, `/biztositasi-szerzodes-audit`, `/adokedvezmeny-allami-tamogatas` | nincs dizájn – a szolgáltatásoldal-sablonnal (Bettina döntése); a szövegek Balázs jóváhagyására várnak |
 | `/rolam` | `11-rolam.html` |
 | `/kapcsolat` | `12-kapcsolat.html` |
 | `/blog`, `/blog/{slug}` | nincs dizájn – Bettina döntése; tartalom: `src/app/pages/blog/blog.content.ts` (új bejegyzés a tömb elejére) |
@@ -85,10 +86,10 @@ Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px
 
 ## Közös elemek (komponensek)
 
-- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 2 oldal; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Blog, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
+- **Fejléc** (egy sor, sticky): logó + „Babarczi Balázs / Pénzügyi tanácsadó · Szeged” (a főoldalra visz), menü: „Szolgáltatások ▾” lenyíló menü (két oszlop: Magánszemélyeknek 7 oldal, Vállalkozásoknak 6 oldal; a `/vallalkozasoknak` összefoglaló oldal nincs a menüben, kártyái a témák oldalaira visznek; egérrel rámutatva és kattintással nyílik, mobilon lenyitható alista), Rólam, Blog, Kapcsolat – a dizájntól eltérően, Bettina döntése; telefon gomb (`tel:+36303311106`), zöld WhatsApp ikon (`https://wa.me/36303311106`), bordó „Ingyenes konzultáció” CTA → `/kapcsolat` (a dizájnban kék, de a döntés: bordó). Mobilon hamburger menü.
 - **Mobil alsó sáv** (≤768 px, fixed): „Hívás” (kék) + „WhatsApp” (zöld) gomb, `env(safe-area-inset-bottom)`.
-- **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek, elérhetőség, jogi linkek, „© Babarczi Balázs EV · Felügyeleti hatóság: Magyar Nemzeti Bank” (Szeged nélkül – Bettina döntése), és „A weboldalt készítette: rocket.web” jelvény (kék négyzet rakéta ikonnal).
-- **Szolgáltatásoldal sablon** (a 9 aloldal ugyanaz a szerkezet, más tartalommal): breadcrumb → split hero képpel → „Kinek ajánlom?” (4 kártya) → „Erre figyeljen” (5 pont) → „Hogyan segítek” (3 lépés) → GYIK (3 kérdés, `<details>`) → „Ez is érdekelheti” (3 kapcsolódó kártya) → sötét CTA sáv. Érdemes egy adatvezérelt `ServicePageComponent`-et írni, a tartalmat pedig oldalanként TS/JSON fájlba tenni.
+- **Lábléc** (navy): tetején hírlevél-feliratkozás (e-mail + hozzájárulás checkbox + „Feliratkozom”), alatta logó, szolgáltatás-linkek (a fejléc menüjével azonos két csoport), elérhetőség, jogi linkek, „© Babarczi Balázs EV · Felügyeleti hatóság: Magyar Nemzeti Bank” (Szeged nélkül – Bettina döntése), és „A weboldalt készítette: RocketWeb” jelvény (türkiz négyzet rakéta ikonnal; aláhúzott felirat „↗” nyíllal, hogy látszódjon, hogy link; a Rocket Web oldalára visz, rámutatáskor az ottani görgetésjelző színei futnak végig rajta – Bettina döntése).
+- **Szolgáltatásoldal sablon** (a 14 aloldal ugyanaz a szerkezet, más tartalommal): breadcrumb → split hero képpel → „Kinek ajánlom?” (4 kártya) → „Erre figyeljen” (5 pont) → „Hogyan segítek” (3 lépés) → GYIK (3 kérdés, `<details>`) → „Ez is érdekelheti” (3 kapcsolódó kártya) → sötét CTA sáv. Érdemes egy adatvezérelt `ServicePageComponent`-et írni, a tartalmat pedig oldalanként TS/JSON fájlba tenni.
 
 ## Főoldal szekciói
 
@@ -99,7 +100,7 @@ Hero (navy, statisztikák: 0 Ft, Kötelezettség nélkül, Több szolgáltató) 
 ### Visszahívás-kérő űrlap
 Mezők: Név, Telefonszám, E-mail, „Milyen terület érdekli?” legördülő lista (nem kötelező; a dizájn chipjei helyett – Bettina döntése), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). A „24 órán belül visszahívom” ígéret nem szerepelhet az oldalon.
 Opciók (id → címke → mondatrész az üzenetben):
-`lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
+`lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `vallalati-biztositas` Vállalati biztosítás · `csoportos-baleset` Csoportos balesetbiztosítás · `szerzodes-audit` Biztosítási szerződés audit · `tamogatas` Adókedvezmény, állami támogatás · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
 Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék tájékoztatást kérni {phrase} kapcsolatban. Kérem, hívjon vissza.` (név nélkül a „{név} vagyok.” kimarad; alapból nincs kiválasztott terület, ilyenkor a „{phrase} kapcsolatban” rész is kimarad) – a terület és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő terület legyen kiválasztva.
 
 ### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)

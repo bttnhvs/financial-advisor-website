@@ -252,6 +252,33 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     title: 'Vállalkozásoknak',
     lead: 'Vállalati bankszámla, hitel és vállalati biztosítások – egy kapcsolattartó a cég pénzügyeihez.',
     image: { src: 'images/vallalkozasok-csapat.jpg', alt: 'Csapatmegbeszélés' },
+    offerings: [
+      {
+        slug: 'vallalati-bankszamla-hitel',
+        title: 'Vállalati bankszámla, hitel',
+        text: 'A cég méretéhez és forgalmához illő számlacsomag, beruházási és forgóeszközhitel.',
+      },
+      {
+        slug: 'vallalati-biztositas',
+        title: 'Vállalati biztosítás',
+        text: 'Vagyon- és felelősségbiztosítás a cég tevékenységéhez igazítva.',
+      },
+      {
+        slug: 'csoportos-balesetbiztositas',
+        title: 'Vállalati csoportos balesetbiztosítás',
+        text: 'Balesetbiztosítás a munkavállalóknak, egyetlen közös szerződésben.',
+      },
+      {
+        slug: 'biztositasi-szerzodes-audit',
+        title: 'Biztosítási szerződés audit',
+        text: 'Átnézem a cég meglévő biztosításait: mire terjednek ki, mi hiányzik, és hol van átfedés.',
+      },
+      {
+        slug: 'adokedvezmeny-allami-tamogatas',
+        title: 'Adókedvezmény, állami támogatás',
+        text: 'Megnézzük, milyen kedvezmény vagy támogatott konstrukció jöhet szóba. Az adózási részleteket a könyvelőjével érdemes egyeztetni.',
+      },
+    ],
     audience: [
       { title: 'Most indítja a vállalkozását', text: 'Számlanyitás, biztosítás, első lépések.' },
       { title: 'Fejlesztene, beruházna', text: 'Beruházási hitel vagy támogatott konstrukció.' },
@@ -271,6 +298,187 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
       { q: 'Társasházakkal is foglalkozik?', a: 'Igen, erről a Társasház-biztosítás oldalon olvashat.' },
     ],
     related: ['tarsashaz-biztositas', 'hitel', 'elet-balesetbiztositas'],
+  },
+  // A vállalati témák oldalai – a szövegeket Balázsnak jóvá kell hagynia (nincs hozzájuk dizájn).
+  {
+    slug: 'vallalati-bankszamla-hitel',
+    group: 'business',
+    interestId: 'vallalati',
+    title: 'Vállalati bankszámla, hitel',
+    lead: 'Számlacsomag, amely a cég forgalmához illik, és finanszírozás beruházáshoz vagy a napi működéshez – több bank ajánlatát átnézzük együtt.',
+    image: { src: 'images/hitel-illusztracio.jpg', alt: 'Hitelszerződés, számológép és pénz illusztrációja' },
+    audience: [
+      { title: 'Most alapít céget', text: 'Összenézzük, melyik számlacsomag illik az induló vállalkozáshoz.' },
+      { title: 'Sokat fizet a számlavezetésért', text: 'Átnézzük a díjakat, és összevetjük más bankok ajánlatával.' },
+      { title: 'Beruházna, bővülne', text: 'Gép, jármű, telephely – megnézzük, milyen hitel jöhet szóba.' },
+      { title: 'Átmeneti forrás kell', text: 'Forgóeszközhitel, ha a kiadás előbb jön, mint a bevétel.' },
+    ],
+    watchOut: [
+      'Mennyi utalás, készpénzforgalom és kártyahasználat várható havonta.',
+      'A havidíj mellett a tranzakciós költségek is számítanak.',
+      'A hitelnél a kamaton túl a díjak és a teljes visszafizetendő összeg.',
+      'Milyen fedezetet vagy kezességet kér a bank.',
+      'Elérhető-e állami támogatású konstrukció a cég számára.',
+    ],
+    faq: [
+      {
+        q: 'Egyéni vállalkozóként is kérhetek segítséget?',
+        a: 'Igen, egyéni vállalkozóktól a kis- és középvállalkozásokig.',
+      },
+      {
+        q: 'Mennyi idő egy számlanyitás vagy hiteligénylés?',
+        a: 'Banktól és konstrukciótól függ. A szükséges dokumentumokat előre összeszedjük, hogy ne ezen múljon.',
+      },
+      {
+        q: 'Induló cég is kaphat hitelt?',
+        a: 'Ez a banktól és a cég helyzetétől függ. A konzultáción megnézzük, milyen lehetőség jöhet szóba.',
+      },
+    ],
+    related: ['adokedvezmeny-allami-tamogatas', 'vallalati-biztositas', 'biztositasi-szerzodes-audit'],
+  },
+  {
+    slug: 'vallalati-biztositas',
+    group: 'business',
+    interestId: 'vallalati-biztositas',
+    title: 'Vállalati biztosítás',
+    lead: 'Vagyon- és felelősségbiztosítás a cég tevékenységéhez igazítva, hogy egy váratlan kár ne állítsa meg a működést.',
+    image: { src: 'images/vallalkozasok-csapat.jpg', alt: 'Csapatmegbeszélés laptopokkal' },
+    audience: [
+      { title: 'Irodája, üzlete, telephelye van', text: 'Az épület, a berendezés és az eszközök védelme.' },
+      { title: 'Készletet, gépeket tart', text: 'Fontos, hogy a biztosított érték kövesse a valós értéket.' },
+      { title: 'Ügyfeleknek dolgozik', text: 'A felelősségbiztosítás a másoknak okozott károknál segíthet.' },
+      { title: 'Szerződéshez kérik', text: 'Megrendelő, bérbeadó vagy bank is előírhat biztosítást.' },
+    ],
+    watchOut: [
+      'Mi az, aminek a kiesése megállítaná a céget.',
+      'A biztosítási összeg megfelel-e az eszközök valós értékének.',
+      'Milyen károkra nem terjed ki a szerződés.',
+      'Mekkora az önrész, és hogyan zajlik a kárrendezés.',
+      'Változott-e a tevékenység vagy a telephely a szerződéskötés óta.',
+    ],
+    faq: [
+      {
+        q: 'Kis cégnek is érdemes biztosítást kötni?',
+        a: 'Egy kisebb cégnél egyetlen kár is nagy teher lehet. A konzultáción megnézzük, mely kockázatokra érdemes fedezetet kérni.',
+      },
+      {
+        q: 'Mennyibe kerül?',
+        a: 'A tevékenységtől, a biztosított értéktől és a választott fedezetektől függ – konkrét ajánlatokat hasonlítunk össze.',
+      },
+      {
+        q: 'Van már biztosításunk. Érdemes átnézni?',
+        a: 'Igen, főleg ha azóta változott a cég. Erről a Biztosítási szerződés audit oldalon olvashat.',
+      },
+    ],
+    related: ['csoportos-balesetbiztositas', 'biztositasi-szerzodes-audit', 'tarsashaz-biztositas'],
+  },
+  {
+    slug: 'csoportos-balesetbiztositas',
+    group: 'business',
+    interestId: 'csoportos-baleset',
+    title: 'Vállalati csoportos balesetbiztosítás',
+    lead: 'Balesetbiztosítás a munkavállalóknak, egyetlen közös szerződésben – gondoskodás, amelyet a csapat is értékel.',
+    image: { src: 'images/kezfogas-oltony.jpg', alt: 'Kézfogás öltönyben' },
+    audience: [
+      { title: 'Fizikai munkát végez a csapat', text: 'Építőipar, gyártás, raktár – ahol nagyobb a sérülés kockázata.' },
+      { title: 'Sokat vannak úton', text: 'Sofőrök, szerelők, területi képviselők.' },
+      { title: 'Megtartaná a jó embereit', text: 'A biztosítás a juttatási csomag része is lehet.' },
+      { title: 'Egyszerű megoldást keres', text: 'Egy szerződés a teljes csapatra, egy kapcsolattartóval.' },
+    ],
+    watchOut: [
+      'Csak munkaidőben vagy azon kívül is érvényes a fedezet.',
+      'Milyen eseményekre fizet: például csonttörés, műtét, rokkantság, haláleset.',
+      'Mekkora összegek járnak az egyes eseményeknél.',
+      'Hogyan jelenthető be az új belépő és a kilépő munkavállaló.',
+      'Hogyan kell adózni utána – ezt a könyvelőjével érdemes egyeztetni.',
+    ],
+    faq: [
+      {
+        q: 'Hány fő kell a csoportos szerződéshez?',
+        a: 'Biztosítónként eltérő. A létszám ismeretében megnézzük, melyik ajánlat jöhet szóba.',
+      },
+      {
+        q: 'Kell orvosi vizsgálat a munkavállalóknak?',
+        a: 'A biztosítótól és a választott fedezettől függ, ezt az ajánlatoknál előre tisztázzuk.',
+      },
+      {
+        q: 'Mi történik, ha valaki kilép?',
+        a: 'A változást be kell jelenteni a biztosítónak. Ennek módját és határidejét a szerződés tartalmazza.',
+      },
+    ],
+    related: ['vallalati-biztositas', 'adokedvezmeny-allami-tamogatas', 'elet-balesetbiztositas'],
+  },
+  {
+    slug: 'biztositasi-szerzodes-audit',
+    group: 'business',
+    interestId: 'szerzodes-audit',
+    title: 'Biztosítási szerződés audit',
+    lead: 'Átnézem a cég meglévő biztosításait: mire terjednek ki, mi hiányzik, és hol fizet kétszer ugyanazért.',
+    image: { src: 'images/nyugdij-konzultacio.jpg', alt: 'Dokumentumok közös átnézése' },
+    audience: [
+      { title: 'Régen kötötték a szerződéseket', text: 'A cég változott, a biztosítás talán nem követte.' },
+      { title: 'Több biztosítónál vannak', text: 'Egy helyen összesítjük, mi mire vonatkozik.' },
+      { title: 'Nem tudja, mire fizet', text: 'Érthetően végigvesszük a feltételeket.' },
+      { title: 'Bővült vagy átalakult a cég', text: 'Új telephely, új gépek, új tevékenység – új kockázatok.' },
+    ],
+    watchOut: [
+      'Minden érvényes szerződés és kötvény legyen kéznél.',
+      'A biztosítási összegek megfelelnek-e a mai értékeknek.',
+      'Van-e átfedés vagy hiányzó fedezet a szerződések között.',
+      'Mikor van az évforduló, és meddig lehet felmondani.',
+      'Új szerződés előtt ne maradjon fedezet nélküli időszak.',
+    ],
+    faq: [
+      {
+        q: 'Mit kell előkészítenem?',
+        a: 'A meglévő kötvényeket és szerződési feltételeket, valamint a cég tevékenységének és eszközeinek rövid leírását.',
+      },
+      {
+        q: 'Kötelező utána váltanom?',
+        a: 'Nem. Ha a meglévő szerződés megfelelő, azt is megmondom.',
+      },
+      {
+        q: 'Milyen gyakran érdemes átnézni a szerződéseket?',
+        a: 'Évente egyszer, az évforduló előtt, és minden nagyobb változásnál a cég életében.',
+      },
+    ],
+    related: ['vallalati-biztositas', 'csoportos-balesetbiztositas', 'tarsashaz-biztositas'],
+  },
+  {
+    slug: 'adokedvezmeny-allami-tamogatas',
+    group: 'business',
+    interestId: 'tamogatas',
+    title: 'Adókedvezmény, állami támogatás',
+    lead: 'Megnézzük, milyen adókedvezmény vagy állami támogatású konstrukció jöhet szóba a cégénél, és mik a feltételei.',
+    image: { src: 'images/hero-kezfogas.jpg', alt: 'Kézfogás egy megbeszélésen' },
+    audience: [
+      { title: 'Beruházást tervez', text: 'Támogatott hitel vagy más konstrukció is szóba jöhet.' },
+      { title: 'Juttatást adna a dolgozóknak', text: 'Átnézzük, milyen biztosítási és pénztári megoldások vannak.' },
+      { title: 'A saját jövőjére is gondol', text: 'Vállalkozóként a nyugdíjcélú megtakarítás különösen fontos.' },
+      { title: 'Nem tudja, mi jár a cégének', text: 'Összeszedjük a lehetőségeket és a feltételeket.' },
+    ],
+    watchOut: [
+      'A feltételek változhatnak, mindig az aktuális szabály számít.',
+      'Mekkora a cég, mi a tevékenysége, és mire kellene a forrás.',
+      'Milyen kötelezettséggel jár a támogatás, és meddig.',
+      'Mi történik, ha egy feltétel később nem teljesül.',
+      'Az adózási kérdéseket a könyvelőjével együtt érdemes eldönteni.',
+    ],
+    faq: [
+      {
+        q: 'Biztosan kap támogatást a cégem?',
+        a: 'Ezt nem lehet előre megígérni, a feltételektől és a bírálattól függ. Abban segítek, hogy lássa, mire érdemes jelentkezni.',
+      },
+      {
+        q: 'Adótanácsadást is ad?',
+        a: 'Nem, az adózási részletekben a könyvelője vagy adótanácsadója illetékes. A pénzügyi megoldásokat hozzájuk igazítva nézzük át.',
+      },
+      {
+        q: 'Magánszemélyként is jár adókedvezmény?',
+        a: 'Az önkéntes nyugdíjpénztári befizetések után járhat adó-visszatérítés, erről a Nyugdíjcélú megoldások oldalon olvashat.',
+      },
+    ],
+    related: ['vallalati-bankszamla-hitel', 'csoportos-balesetbiztositas', 'nyugdij'],
   },
   {
     slug: 'tarsashaz-biztositas',

@@ -44,20 +44,18 @@ export const LIFE_SITUATIONS: readonly {
   {
     icon: 'heart',
     title: 'Babát várunk',
-    text: 'Ha bővül a család, a biztonságra és a jövőre is gondolni kell.',
+    text: 'Ha bővül a család, a biztonságra és a jövőre is gondolni kell. Gondoskodjunk gyermeke jövőjéről úgy, hogy a fizetéséhez hozzá sem nyúlunk!',
     links: [
       { label: 'Életbiztosítás', link: '/elet-balesetbiztositas' },
       { label: 'Megtakarítás', link: '/megtakaritas' },
+      { label: 'Adókedvezmény, állami támogatás', link: '/megtakaritas', fragment: 'figyeljen-cim' },
     ],
   },
   {
     icon: 'clock',
     title: 'A nyugdíjamra gondolok',
     text: 'Minél korábban kezdi, annál többet dolgozik a pénz – és az állam is hozzátesz.',
-    links: [
-      { label: 'Nyugdíjcélú megoldások', link: '/nyugdij' },
-      { label: 'Egészségpénztár', link: '/egeszsegpenztar' },
-    ],
+    links: [{ label: 'Nyugdíjcélú megoldások', link: '/nyugdij' }],
   },
   {
     icon: 'briefcase',
@@ -131,17 +129,17 @@ export const BUSINESS_ITEMS: readonly { title: string; text: string; link: strin
   {
     title: 'Vállalati bankszámlák',
     text: 'A cég méretéhez illő számlacsomag, kedvező díjakkal.',
-    link: '/vallalkozasoknak',
+    link: '/vallalati-bankszamla-hitel',
   },
   {
     title: 'Hitelek',
     text: 'Beruházási és forgóeszközhitel, állami támogatású konstrukciók.',
-    link: '/vallalkozasoknak',
+    link: '/vallalati-bankszamla-hitel',
   },
   {
     title: 'Vállalati termékek',
     text: 'Vagyon-, felelősség- és munkavállalói biztosítások.',
-    link: '/vallalkozasoknak',
+    link: '/vallalati-biztositas',
   },
   {
     title: 'Társasház-biztosítás',

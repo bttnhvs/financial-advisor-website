@@ -73,11 +73,18 @@
       </p>
     </div>
 
-    <nav class="main__col" aria-labelledby="lablec-szolgaltatasok">
+    <nav class="main__services" aria-labelledby="lablec-szolgaltatasok">
       <strong id="lablec-szolgaltatasok" class="main__heading">Szolgáltatások</strong>
-      @for (s of services; track s.path) {
-        <a [routerLink]="'/' + s.path">{{ s.footerLabel }}</a>
-      }
+      <div class="main__groups">
+        @for (group of serviceGroups; track group.id) {
+          <div class="main__col">
+            <span class="main__subheading">{{ group.label }}</span>
+            @for (s of group.items; track s.link) {
+              <a [routerLink]="s.link">{{ s.label }}</a>
+            }
+          </div>
+        }
+      </div>
     </nav>
 
     <div class="main__col">
@@ -106,7 +113,11 @@
         <span>A weboldalt készítette:</span>
         <span class="credit__badge">
           <span class="credit__icon"><app-icon name="rocket" [size]="17" /></span>
-          <span class="credit__wordmark"><span class="credit__rocket">rocket</span><span class="credit__web">.web</span></span>
+          <span class="credit__wordmark"><span class="credit__rocket">Rocket</span><span class="credit__web">Web</span></span>
+          @if (creditUrl) {
+            <app-icon class="credit__arrow" name="arrow-up-right" [size]="15" />
+            <span class="visually-hidden">(új lapon nyílik)</span>
+          }
         </span>
       </ng-template>
       @if (creditUrl) {

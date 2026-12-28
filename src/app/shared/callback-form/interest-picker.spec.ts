@@ -41,7 +41,7 @@ describe('InterestPicker', () => {
     await fixture.whenStable();
     const headings = [...el.querySelectorAll('.picker__heading')].map((h) => h.textContent?.trim());
     expect(headings).toEqual(['Magánszemélyeknek', 'Vállalkozásoknak', 'Egyéb']);
-    expect(el.querySelectorAll('[role=option]').length).toBe(9);
+    expect(el.querySelectorAll('[role=option]').length).toBe(13);
   });
 
   it('selects with the mouse and closes', async () => {

@@ -47,7 +47,7 @@ describe('Header', () => {
     expect(menu.hidden).toBe(true);
     expect(document.activeElement).toBe(toggle);
   });
-  it('opens the services dropdown with all 9 service pages and closes it on Escape', async () => {
+  it('opens the services dropdown with every service link and closes it on Escape', async () => {
     const { fixture, el } = await setup();
     const button = el.querySelector<HTMLButtonElement>('.dropdown__toggle')!;
     const panel = el.querySelector<HTMLElement>('#szolgaltatasok-menu')!;
@@ -58,8 +58,16 @@ describe('Header', () => {
     await fixture.whenStable();
     expect(panel.hidden).toBe(false);
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(panel.querySelectorAll('a').length).toBe(9);
-    expect(panel.querySelector('a[href="/vallalkozasoknak"]')).not.toBeNull();
+    expect(panel.querySelectorAll('a').length).toBe(13);
+    const business = [...panel.querySelectorAll('.dropdown__group:last-child a')].map((a) => a.getAttribute('href'));
+    expect(business).toEqual([
+      '/vallalati-bankszamla-hitel',
+      '/vallalati-biztositas',
+      '/csoportos-balesetbiztositas',
+      '/biztositasi-szerzodes-audit',
+      '/adokedvezmeny-allami-tamogatas',
+      '/tarsashaz-biztositas',
+    ]);
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await fixture.whenStable();
@@ -83,6 +91,6 @@ describe('Header', () => {
     el.querySelector<HTMLButtonElement>('.mobile-menu__toggle')!.click();
     await fixture.whenStable();
     expect(sub.hidden).toBe(false);
-    expect(sub.querySelectorAll('a').length).toBe(9);
+    expect(sub.querySelectorAll('a').length).toBe(13);
   });
 });

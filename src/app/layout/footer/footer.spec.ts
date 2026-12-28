@@ -20,9 +20,9 @@ describe('Footer', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('lists the 9 service links and 5 legal links', async () => {
+  it('lists the 13 service links and 5 legal links', async () => {
     const { el } = await setup();
-    expect(el.querySelectorAll('nav[aria-labelledby="lablec-szolgaltatasok"] a').length).toBe(9);
+    expect(el.querySelectorAll('nav[aria-labelledby="lablec-szolgaltatasok"] a').length).toBe(13);
     expect(el.querySelectorAll('nav[aria-label="Jogi információk"] a').length).toBe(5);
   });
 

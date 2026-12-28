@@ -13,6 +13,8 @@ export interface ServiceContent {
   image: { src: string; alt: string };
   /** Interaktív szekció a hero után (3. lépésben készül el). */
   feature?: 'kgfb-reminder' | 'tax-calculator';
+  /** „Miben segítek?” – az összefoglaló oldal kártyái, mindegyik a téma saját oldalára (`slug`) visz. */
+  offerings?: readonly { slug: string; title: string; text: string }[];
   /** „Kinek ajánlom?” – 4 kártya. */
   audience: readonly { title: string; text: string }[];
   /** „Erre figyeljen a döntés előtt” – 5 pont. */

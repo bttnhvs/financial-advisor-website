@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
@@ -14,6 +15,11 @@ import { ScrollEffects } from './layout/scroll-effects/scroll-effects';
 })
 export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  constructor() {
+    // Az Angular horgonygörgetése nem veszi figyelembe a CSS scroll-margin-topot (styles.scss) – ugyanaz a 88 px itt is kell.
+    inject(ViewportScroller).setOffset([0, 88]);
+  }
 
   /** A `<base href="/">` miatt a sima `#main` link a főoldalra vinne – ezért kézzel fókuszálunk. */
   protected skipToMain(event: Event): void {

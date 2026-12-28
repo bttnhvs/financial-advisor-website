@@ -46,6 +46,7 @@ const ICONS = {
   linkedin: { shapes: ['r:2,2,20,20,4', 'M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0'] },
   pin: { shapes: ['M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z', 'c:12,10,3'] },
   'arrow-right': { shapes: ['M5 12h14M13 6l6 6-6 6'] },
+  'arrow-up-right': { shapes: ['M7 17 17 7M8 7h9v9'] },
   'arrow-up': { shapes: ['M12 19V5M6 11l6-6 6 6'] },
   quote: {
     filled: true,

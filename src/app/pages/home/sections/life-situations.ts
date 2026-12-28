@@ -24,8 +24,8 @@ import { LIFE_SITUATIONS } from '../home.content';
               <h3 class="situation__title">{{ s.title }}</h3>
               <p class="situation__text">{{ s.text }}</p>
               <div class="situation__links">
-                @for (l of s.links; track l.link) {
-                  <a class="pill-link" [routerLink]="l.link">{{ l.label }} →</a>
+                @for (l of s.links; track l.label) {
+                  <a class="pill-link" [routerLink]="l.link" [fragment]="l.fragment">{{ l.label }} →</a>
                 }
               </div>
             </li>

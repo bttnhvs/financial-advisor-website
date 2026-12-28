@@ -54,6 +54,14 @@ describe('ServicePage', () => {
     expect(el.textContent).toContain('Vállalati ügyfeleknek');
   });
 
+  it('links the overview cards to the business topic pages', async () => {
+    const el = await render('vallalkozasoknak');
+    const topics = SERVICES.filter((s) => s.group === 'business' && !s.overview && s.path !== 'tarsashaz-biztositas');
+    expect(topics).toHaveLength(5);
+    const links = [...el.querySelectorAll('.offerings__card')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(topics.map((s) => '/' + s.path));
+  });
+
   it('renders related cards with the target page title and link', async () => {
     const el = await render('hitel');
     const links = [...el.querySelectorAll<HTMLAnchorElement>('.related__card')].map((a) => a.getAttribute('href'));
