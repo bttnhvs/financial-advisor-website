@@ -1,30 +1,36 @@
-Tárgy: Év végi teendők: pénztári befizetés és éves átnézés
+Tárgy: December 31. előtt: használja ki az idei adókedvezményt
 
 Tisztelt Feliratkozó!
 
-Közeledik az év vége – három dolgot érdemes még idén elintézni, az elsőnek december 31. a határideje.
+Közeledik az év vége. Három dolgot érdemes még idén elintézni, az elsőnek december 31. a határideje.
 
-1. Pénztári befizetés az adó-visszatérítéshez
+1. Használja ki a teljes állami támogatást
 
-Az adó-visszatérítés az adott évben jóváírt befizetések után jár: ami december 31-ig megérkezik a pénztári számlájára, az számít bele az idei keretbe. A befizetés 20%-a, legfeljebb 150 000 Ft jár vissza – a teljes kerethez egész évben összesen 750 000 Ft befizetés kell.
+Az öngondoskodásra befizetett összeg 20%-a visszajár az adójából, de mindegyik formának saját felső határa van:
 
-Ha még hiányzik egy rész, egy egyszeri befizetéssel most pótolhatja. Az utalást érdemes december közepéig elindítani, hogy az ünnepek miatt ne csússzon át a következő évre.
+Önkéntes nyugdíj- és egészségpénztár: évente együtt legfeljebb 150 000 Ft. Ehhez összesen 750 000 Ft befizetés kell.
+Nyugdíjbiztosítás: évente legfeljebb 130 000 Ft. Ehhez 650 000 Ft befizetés kell.
 
-Mennyit kap vissza? Számolja ki:
+A kettő egymás mellett is igénybe vehető, így évente akár 280 000 Ft is visszajárhat, legfeljebb a befizetett szja összegéig.
+
+Az idei kerethez a pénztári befizetésnek december 31-ig meg kell érkeznie. Az utalást érdemes december közepéig elindítani, hogy az ünnepek miatt ne csússzon át a következő évre.
+
+A pénztári visszatérítést itt számolhatja ki:
 https://babarczibalazs.hu/nyugdij#kalkulator
 
-(A visszatérítés legfeljebb a befizetett szja összegéig jár, és a 150 000 Ft-os keret közös a nyugdíj-, egészség- és önsegélyező pénztárakra.)
+2. Január 1. a kötelezője évfordulója?
 
-2. Éves átnézés: még mindig jók a szerződései?
+Sok autó kötelező biztosítása január 1-jén fordul. Ha váltana, a felmondásnak legalább 30 nappal az évforduló előtt, vagyis már december legelején ott kell lennie a biztosítónál. Más évfordulónál is ugyanez a 30 nap érvényes.
 
-Az év vége jó alkalom arra, hogy egyben ránézzen a biztosításaira és megtakarításaira: megvannak-e még, amire szüksége van, és nem fizet-e olyanért, amire már nincs. Egy rövid, díjmentes beszélgetés alatt átnézzük, és ha kell, több ajánlatot is összehasonlítunk.
+Nem tudja fejben tartani a dátumot? Állítson be ingyenes emlékeztetőt, és 45 nappal az évforduló előtt e-mailt kap:
+https://babarczibalazs.hu/gepjarmu-biztositas#emlekezteto
 
-3. Vállalkozása van?
+3. Ha Önnel történne valami, miből élne a családja?
 
-Év végén érdemes a vállalkozás biztosításait és finanszírozását is áttekinteni a következő évre:
-https://babarczibalazs.hu/vallalkozasoknak
+Az élet- és balesetbiztosítás arra való, hogy egy váratlan esemény ne okozzon anyagi gondot is a családnak. Ez különösen fontos, ha hitelt fizetnek vagy gyermeket nevelnek. Nézze meg, van-e ilyen szerződése, és a mostani élethelyzetéhez elég-e még az összeg:
+https://babarczibalazs.hu/elet-balesetbiztositas
+
+Ha szeretné, egy rövid, díjmentes beszélgetés alatt mindhármat átnézzük:
+https://babarczibalazs.hu/kapcsolat
 
 Kellemes ünnepeket kívánok Önnek és a családjának!
-
-Időpontot itt kérhet:
-https://babarczibalazs.hu/kapcsolat

@@ -1,21 +1,22 @@
-Tárgy: Adó-visszatérítés, kötelező, éves átnézés – mire figyeljen 2027 elején?
+Tárgy: Év eleji teendők: adó-visszatérítés és bankszámladíjak
 
 Tisztelt Feliratkozó!
 
-Boldog új évet kívánok! Az év eleje jó alkalom arra, hogy néhány perc alatt rendbe tegye a pénzügyi teendőit. Három dolgot érdemes most átnézni.
+Boldog új évet kívánok! Az év elején két dolgot érdemes átnézni: az egyikkel pénzt kaphat vissza, a másikkal kiadást csökkenthet.
 
-1. Az adó-visszatérítés nem jár magától
+1. Az adó-visszatérítésről rendelkezni kell
 
-Ha tavaly önkéntes nyugdíj- vagy egészségpénztárba fizetett, a befizetés 20%-át, legfeljebb 150 000 Ft-ot visszakaphatja az adójából. Ehhez az szja-bevallásban rendelkeznie kell róla, hogy a visszatérítés a pénztári számlájára kerüljön. A pénztár az év elején igazolást küld a befizetéseiről – ezt érdemes megőrizni, és a bevallás jóváhagyása előtt ellenőrizni, hogy az adat bekerült-e.
+Ha tavaly önkéntes nyugdíj- vagy egészségpénztárba fizetett, a befizetés 20%-a, legfeljebb 150 000 Ft visszajár az adójából. Az összeg a pénztári számlájára érkezik, de csak akkor, ha az szja-bevallásban rendelkezik róla.
 
-2. Mikor jár le a kötelezője?
+Mire figyeljen?
+A pénztár az év elején igazolást küld a tavalyi befizetéseiről. Ezt tegye el, és mielőtt jóváhagyja a bevallási tervezetet, ellenőrizze, hogy szerepel-e benne a rendelkezés és a helyes összeg. Ha nyugdíjbiztosítása van, annál is nézze meg ugyanezt.
 
-A kötelező gépjármű-biztosítást az évfordulón lehet váltani, de a felmondásnak legalább 30 nappal előtte be kell érkeznie a biztosítóhoz. Ha nem szeretné fejben tartani a dátumot, a weboldalon beállíthat egy ingyenes emlékeztetőt, és 45 nappal az évforduló előtt e-mailt kap:
-https://babarczibalazs.hu/gepjarmu-biztositas#emlekezteto
+2. Mennyibe került tavaly a bankszámlája?
 
-3. Változott valami az életében?
+A bankok január végéig küldik el az éves díjkimutatást. Ebben egy helyen látja, mennyit fizetett számlavezetésre, utalásra, készpénzfelvételre és bankkártyára. Sokan ilyenkor szembesülnek vele, mennyi ez összesen egy évben.
 
-Költözés, felújítás, új autó, gyermek érkezése – ilyenkor a régi szerződések gyakran már nem fedezik azt, amit kellene. Egy rövid, díjmentes átnézés alatt megnézzük, hol érdemes módosítani, és hol fizet feleslegesen.
+Keresse meg a kimutatást a postaládájában vagy a netbankjában, és nézze meg az éves végösszeget. Ha soknak találja, szívesen átnézem Önnel, és összevetjük más bankok számlacsomagjaival:
+https://babarczibalazs.hu/hitel
 
-Ha bármelyik témában kérdése van, válaszoljon erre a levélre, vagy kérjen visszahívást:
+Ha bármelyik témában kérdése van, válaszoljon erre a levélre, vagy kérjen díjmentes visszahívást:
 https://babarczibalazs.hu/kapcsolat

@@ -1,23 +1,26 @@
-Tárgy: Viharszezon előtt: valóban fedezi a lakásbiztosítása, amit kell?
+Tárgy: Márciusban évfordulótól függetlenül válthat lakásbiztosítást
 
 Tisztelt Feliratkozó!
 
-Tavasszal és nyáron jönnek a viharok, a jégeső és a hirtelen lezúduló esők – ilyenkor derül ki, hogy egy lakásbiztosítás valóban azt fedezi-e, amire a tulajdonos számít. Három gyakori buktatót mutatok meg.
+A lakásbiztosítást általában csak az évfordulóján lehet felmondani. Március kivétel: ebben a hónapban az évfordulótól függetlenül is válthat, akár lakásról, akár társasházról van szó.
 
-1. Alulbiztosítás
+1. Meddig kell lépnie?
 
-Ha a szerződésben szereplő érték alacsonyabb, mint amennyibe ma kerülne az ingatlan helyreállítása, a biztosító kár esetén arányosan kevesebbet téríthet. Az építési költségek az elmúlt években sokat nőttek, ezért egy néhány éve kötött szerződésnél ezt különösen érdemes megnézni.
+A felmondásnak legkésőbb március 31-ig be kell érkeznie a biztosítóhoz. A régi szerződés április 30-án szűnik meg, az új május 1-jétől élhet. Addig a régi biztosítás díját is fizetni kell. Az új szerződést érdemes még a felmondás előtt kiválasztani, hogy egy napig se maradjon biztosítás nélkül.
 
-2. Felújítás, új berendezés
+2. Mit nézzen meg, mielőtt vált?
 
-Új tető, nyílászárók, napelem, klíma vagy drágább háztartási gépek? Ha ezek nem szerepelnek a szerződésben, kár esetén vita lehet belőlük.
+Ne csak a díjat hasonlítsa össze. Nézze meg, hogy a biztosítási összeg fedezi-e a mai újjáépítési költségeket, és szerepel-e a szerződésben minden, ami azóta került a lakásba, például napelem, klíma vagy új nyílászárók. Ha a régi szerződéshez kedvezmény járt, kérdezze meg, vissza kell-e fizetnie.
 
-3. Mit fed valójában a viharkár?
+Ha hitel van a lakáson, a bankot is értesíteni kell, mert a biztosítás a hitel fedezetéhez tartozik.
 
-A biztosítók eltérően határozzák meg, mi számít viharnak, és mi a helyzet például a beázással vagy a csapadékvíz okozta kárral. Az apró betűs részek között nagy különbségek vannak.
-
-Ha szeretné, hogy átnézzem a mostani szerződését, és összehasonlítsam több biztosító ajánlatával, kérjen díjmentes konzultációt:
+Átnézzem a mostani szerződését? Több biztosító ajánlatával is összehasonlítom, díjmentesen:
 https://babarczibalazs.hu/lakas-vagyonbiztositas
 
-Társasházban lakik? A közös képviselőnek is érdemes ugyanezt átnéznie a társasház-biztosításnál:
+3. Társasházban lakik?
+
+A társasház közös biztosításánál is élhetnek a márciusi lehetőséggel. Itt a közgyűlés dönt, ezért a közös képviselőnek időben kell ajánlatokat kérnie és összehívnia a lakókat. Ha Ön a közös képviselő, vagy szívesen szólna neki, ebben is segítek:
 https://babarczibalazs.hu/tarsashaz-biztositas
+
+Kérdése van? Válaszoljon erre a levélre, vagy kérjen visszahívást:
+https://babarczibalazs.hu/kapcsolat

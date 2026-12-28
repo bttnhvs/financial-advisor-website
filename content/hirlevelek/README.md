@@ -4,10 +4,10 @@ Negyedévente egy levél (a lábléc ezt ígéri: „Negyedévente egy rövid le
 
 | Fájl | Javasolt küldés | Téma |
 |---|---|---|
-| `2027-1-januar` | január közepe–vége | szja-bevallás: rendelkezés a pénztári visszatérítésről, KGFB-évforduló, éves átnézés |
-| `2027-2-aprilis` | április | viharszezon előtt: lakás- és társasház-biztosítás (alulbiztosítás, felújítás, viharkár) |
-| `2027-3-julius` | július | félidő: pénztári keret kihasználása, élet- és balesetbiztosítás |
-| `2027-4-november` | november közepe | év végi pénztári befizetés (dec. 31.), éves átnézés, vállalkozások |
+| `2027-1-januar` | január második fele | adó-visszatérítés: rendelkezés az szja-bevallásban; éves bankszámladíj-kimutatás |
+| `2027-2-aprilis` | **március eleje** (a felmondás határideje március 31.) | lakás- és társasház-biztosítás váltása az évfordulótól függetlenül |
+| `2027-3-julius` | június eleje | félidő: pénztári keret; utasbiztosítás; egészségpénztár és beiskolázás |
+| `2027-4-november` | november közepe | adókedvezmény teljes kihasználása (pénztár, nyugdíjbiztosítás), KGFB-évforduló, élet- és balesetbiztosítás |
 
 - `*.md` – olvasható változat, ezt kell Balázzsal jóváhagyatni. Az első sor a tárgy.
 - `*.proba.json` – próbalevél egy címre. A `testTo` értékét át kell írni (szándékosan érvénytelen, így véletlenül nem megy ki).
@@ -27,4 +27,7 @@ Ha az `.md`-t módosítod, a JSON-okat újra kell generálni (vagy kézzel átí
 
 - A számok (20%, 150 000 Ft, 750 000 Ft / havi 62 500 Ft, 30 nap, 45 nap) a `src/app/core/rules.ts` szerint – évente (dec–jan) ellenőrizni az szja-törvénnyel.
 - A januári levélnél: a pénztári adó-visszatérítés igénylésének aktuális menete (rendelkező nyilatkozat az szja-bevallásban / NAV eSZJA).
+- A márciusi levélnél: 2027-ben is él-e a márciusi váltás, változatlan-e a határidő (március 31-i beérkezés, április 30-i megszűnés), és a társasházakra is érvényes-e (MNB-tájékoztató).
+- A júniusi levélnél: az utasbiztosítás kárrendezésének leírása és az egészségpénztári beiskolázás feltételei (Balázs és a pénztár szabályzata szerint).
+- A novemberi levélnél: a nyugdíjbiztosítás 130 000 Ft-os és az együttes 280 000 Ft-os határa.
 - Balázs jóváhagyása a tartalomra (CLAUDE.md jogi szabályai: nincs „alkusz”, „független”, OVB, garantáltan olcsóbb ár, kitalált vélemény).
