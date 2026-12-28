@@ -1,9 +1,33 @@
 // GENERÁLT FÁJL – ne szerkeszd kézzel. Forrás: scripts/images.mjs (npm run images).
 export const IMAGE_WIDTHS: Readonly<Record<string, readonly number[]>> = {
+  "adokedvezmeny": [
+    400,
+    800,
+    1200,
+    1600
+  ],
   "babarczi-balazs-portre": [
     160,
     400,
     500
+  ],
+  "ceges-bankszamla": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "ceges-biztositas": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "csoportos-baleset": [
+    400,
+    800,
+    1200,
+    1600
   ],
   "egeszsegpenztar-orvos": [
     400,
@@ -60,6 +84,12 @@ export const IMAGE_WIDTHS: Readonly<Record<string, readonly number[]>> = {
     1600
   ],
   "nyugdij-konzultacio": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "szerzodes-audit": [
     400,
     800,
     1200,

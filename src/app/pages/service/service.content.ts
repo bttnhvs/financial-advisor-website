@@ -216,16 +216,20 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     slug: 'hitel',
     group: 'private',
     interestId: 'hitel',
-    title: 'Hitelek',
-    lead: 'Lakáshitel, személyi kölcsön, állami támogatású konstrukciók – több bank ajánlatát átnézzük együtt.',
+    title: 'Bankszámla, hitel',
+    lead: 'Lakossági bankszámla, lakáshitel, személyi kölcsön, állami támogatású konstrukciók – több bank ajánlatát átnézzük együtt.',
     image: { src: 'images/hitel-kulcs.jpg', alt: 'Pár kulcsot tart' },
     audience: [
+      { title: 'Sokat fizet a bankszámlájáért', text: 'Átnézzük a díjakat, és összevetjük más bankok számlacsomagjaival.' },
+      { title: 'Új számlát nyitna', text: 'Első saját számla, közös számla vagy bankváltás – megnézzük, melyik illik Önhöz.' },
       { title: 'Lakást venne', text: 'Megnézzük, mekkora hitelre lehet jogosult, és melyik bank ajánlata a legjobb.' },
       { title: 'Felújítana', text: 'Felújítási hitel vagy támogatás is szóba jöhet.' },
       { title: 'Kiváltaná a régi hitelét', text: 'Egy jobb kamatú hitellel csökkenthető a havi törlesztő.' },
       { title: 'Állami támogatást keres', text: 'Megnézzük, milyen támogatásokra jogosult.' },
     ],
     watchOut: [
+      'Mennyi a számlavezetés havi díja, és milyen feltétellel csökkenthető.',
+      'Mennyibe kerül az utalás, a készpénzfelvétel és a bankkártya.',
       'Mekkora önerő kell, és mennyi a havi törlesztőrészlet.',
       'Fix vagy változó kamat – melyik illik Önhöz.',
       'A THM és a teljes visszafizetendő összeg többet mond, mint a kamat.',
@@ -233,6 +237,14 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
       'Milyen állami támogatásokra lehet jogosult.',
     ],
     faq: [
+      {
+        q: 'Bonyolult bankot váltani?',
+        a: 'Nem feltétlenül. Átnézzük, mit kell átvinni az új számlára, például az állandó megbízásokat és a csoportos beszedéseket.',
+      },
+      {
+        q: 'Hitelhez kell számlát nyitni a banknál?',
+        a: 'Banktól és ajánlattól függ. Előfordul, hogy a kedvezőbb kamat feltétele a számlanyitás vagy a jövedelem átutalása, ezért a kettőt együtt nézzük meg.',
+      },
       { q: 'Kerül valamibe a hiteltanácsadás?', a: '[Balázs adja meg.]' },
       {
         q: 'Mennyi idő a hiteligénylés?',
@@ -306,7 +318,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     interestId: 'vallalati',
     title: 'Vállalati bankszámla, hitel',
     lead: 'Számlacsomag, amely a cég forgalmához illik, és finanszírozás beruházáshoz vagy a napi működéshez – több bank ajánlatát átnézzük együtt.',
-    image: { src: 'images/hitel-illusztracio.jpg', alt: 'Hitelszerződés, számológép és pénz illusztrációja' },
+    image: { src: 'images/ceges-bankszamla.jpg', alt: 'Bankkártyák és szemüveg egy laptopon' },
     audience: [
       { title: 'Most alapít céget', text: 'Összenézzük, melyik számlacsomag illik az induló vállalkozáshoz.' },
       { title: 'Sokat fizet a számlavezetésért', text: 'Átnézzük a díjakat, és összevetjük más bankok ajánlatával.' },
@@ -342,7 +354,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     interestId: 'vallalati-biztositas',
     title: 'Vállalati biztosítás',
     lead: 'Vagyon- és felelősségbiztosítás a cég tevékenységéhez igazítva, hogy egy váratlan kár ne állítsa meg a működést.',
-    image: { src: 'images/vallalkozasok-csapat.jpg', alt: 'Csapatmegbeszélés laptopokkal' },
+    image: { src: 'images/ceges-biztositas.jpg', alt: 'Virágbolt tulajdonosa tablettel a kezében' },
     audience: [
       { title: 'Irodája, üzlete, telephelye van', text: 'Az épület, a berendezés és az eszközök védelme.' },
       { title: 'Készletet, gépeket tart', text: 'Fontos, hogy a biztosított érték kövesse a valós értéket.' },
@@ -378,7 +390,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     interestId: 'csoportos-baleset',
     title: 'Vállalati csoportos balesetbiztosítás',
     lead: 'Balesetbiztosítás a munkavállalóknak, egyetlen közös szerződésben – gondoskodás, amelyet a csapat is értékel.',
-    image: { src: 'images/kezfogas-oltony.jpg', alt: 'Kézfogás öltönyben' },
+    image: { src: 'images/csoportos-baleset.jpg', alt: 'Sisakos munkatársak egy gyárcsarnokban' },
     audience: [
       { title: 'Fizikai munkát végez a csapat', text: 'Építőipar, gyártás, raktár – ahol nagyobb a sérülés kockázata.' },
       { title: 'Sokat vannak úton', text: 'Sofőrök, szerelők, területi képviselők.' },
@@ -414,7 +426,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     interestId: 'szerzodes-audit',
     title: 'Biztosítási szerződés audit',
     lead: 'Átnézem a cég meglévő biztosításait: mire terjednek ki, mi hiányzik, és hol fizet kétszer ugyanazért.',
-    image: { src: 'images/nyugdij-konzultacio.jpg', alt: 'Dokumentumok közös átnézése' },
+    image: { src: 'images/szerzodes-audit.jpg', alt: 'Iratok átnézése tollal a kézben' },
     audience: [
       { title: 'Régen kötötték a szerződéseket', text: 'A cég változott, a biztosítás talán nem követte.' },
       { title: 'Több biztosítónál vannak', text: 'Egy helyen összesítjük, mi mire vonatkozik.' },
@@ -450,7 +462,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     interestId: 'tamogatas',
     title: 'Adókedvezmény, állami támogatás',
     lead: 'Megnézzük, milyen adókedvezmény vagy állami támogatású konstrukció jöhet szóba a cégénél, és mik a feltételei.',
-    image: { src: 'images/hero-kezfogas.jpg', alt: 'Kézfogás egy megbeszélésen' },
+    image: { src: 'images/adokedvezmeny.jpg', alt: 'Számológép és számlák' },
     audience: [
       { title: 'Beruházást tervez', text: 'Támogatott hitel vagy más konstrukció is szóba jöhet.' },
       { title: 'Juttatást adna a dolgozóknak', text: 'Átnézzük, milyen biztosítási és pénztári megoldások vannak.' },

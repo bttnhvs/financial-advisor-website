@@ -51,7 +51,7 @@ describe('InterestPicker', () => {
     el.querySelector<HTMLElement>('[role=option][id$="-hitel"]')!.click();
     await fixture.whenStable();
     expect(host.value()).toBe('hitel');
-    expect(toggle.textContent?.trim()).toBe('Hitel');
+    expect(toggle.textContent?.trim()).toBe('Bankszámla, hitel');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 

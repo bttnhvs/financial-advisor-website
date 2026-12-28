@@ -22,7 +22,7 @@ export const INTEREST_GROUPS: readonly { id: InterestGroup; label: string }[] = 
 export const INTERESTS: readonly Interest[] = [
   { id: 'lakas', label: 'Lakásbiztosítás', phrase: 'a lakásbiztosítással', group: 'private' },
   { id: 'auto', label: 'Gépjármű-biztosítás', phrase: 'a gépjármű-biztosítással', group: 'private' },
-  { id: 'hitel', label: 'Hitel', phrase: 'a hitellehetőségekkel', group: 'private' },
+  { id: 'hitel', label: 'Bankszámla, hitel', phrase: 'a lakossági bankszámlával vagy hitellel', group: 'private' },
   { id: 'nyugdij', label: 'Önkéntes nyugdíjpénztár', phrase: 'az önkéntes nyugdíjpénztárral', group: 'private' },
   { id: 'egeszseg', label: 'Egészségpénztár', phrase: 'az egészségpénztárral', group: 'private' },
   { id: 'megtakaritas', label: 'Megtakarítás', phrase: 'a megtakarítási lehetőségekkel', group: 'private' },

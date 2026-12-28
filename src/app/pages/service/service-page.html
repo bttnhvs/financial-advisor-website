@@ -62,7 +62,7 @@
     <div class="container stack">
       <span class="eyebrow">Kinek ajánlom?</span>
       <h2 id="kinek-cim" class="title">Ismerős helyzet?</h2>
-      <ul class="grid audience" role="list">
+      <ul class="grid audience" [class.audience--six]="c.audience.length === 6" role="list">
         @for (a of c.audience; track a.title) {
           <li class="card audience__card">
             <h3>{{ a.title }}</h3>

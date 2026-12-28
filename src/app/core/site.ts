@@ -73,7 +73,7 @@ export const SERVICES: readonly ServiceEntry[] = [
   { path: 'megtakaritas', title: 'Megtakarítás', footerLabel: 'Megtakarítások', group: 'private', navLabel: 'Megtakarítás' },
   { path: 'nyugdij', title: 'Nyugdíj-előtakarékosság', footerLabel: 'Nyugdíjcélú megoldások', group: 'private', navLabel: 'Nyugdíj-előtakarékosság' },
   { path: 'egeszsegpenztar', title: 'Egészségpénztár', footerLabel: 'Egészségpénztár', group: 'private', navLabel: 'Egészségpénztár' },
-  { path: 'hitel', title: 'Hitel', footerLabel: 'Hitelek', group: 'private', navLabel: 'Bankszámla, hitel' },
+  { path: 'hitel', title: 'Bankszámla, hitel', footerLabel: 'Bankszámla, hitel', group: 'private', navLabel: 'Bankszámla, hitel' },
   { path: 'vallalkozasoknak', title: 'Vállalkozásoknak', footerLabel: 'Vállalkozásoknak', group: 'business', navLabel: 'Vállalkozásoknak', overview: true },
   { path: 'vallalati-bankszamla-hitel', title: 'Vállalati bankszámla, hitel', footerLabel: 'Vállalati bankszámla, hitel', group: 'business', navLabel: 'Vállalati bankszámla, hitel' },
   { path: 'vallalati-biztositas', title: 'Vállalati biztosítás', footerLabel: 'Vállalati biztosítás', group: 'business', navLabel: 'Vállalati biztosítás' },

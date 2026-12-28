@@ -50,7 +50,7 @@ describe('CallbackForm', () => {
     type(name, 'Anna');
     pick('hitel');
     await fixture.whenStable();
-    expect(message.value).toBe('Jó napot kívánok! Anna vagyok. Szeretnék tájékoztatást kérni a hitellehetőségekkel kapcsolatban. Kérem, hívjon vissza.');
+    expect(message.value).toBe('Jó napot kívánok! Anna vagyok. Szeretnék tájékoztatást kérni a lakossági bankszámlával vagy hitellel kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('stops overwriting the message once the user edits it', async () => {
@@ -97,7 +97,7 @@ describe('CallbackForm', () => {
     pick('hitel');
     await fillValid(fixture, el);
     expect(sendCallback).toHaveBeenCalledWith(
-      expect.objectContaining({ name: 'Kovács Anna', interestLabel: 'Hitel', honeypot: '' }),
+      expect.objectContaining({ name: 'Kovács Anna', interestLabel: 'Bankszámla, hitel', honeypot: '' }),
     );
     expect(el.querySelector('.done__title')?.textContent).toBe('Köszönöm, Kovács Anna!');
 

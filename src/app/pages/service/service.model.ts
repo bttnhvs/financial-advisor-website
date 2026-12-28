@@ -15,7 +15,7 @@ export interface ServiceContent {
   feature?: 'kgfb-reminder' | 'tax-calculator';
   /** „Miben segítek?” – az összefoglaló oldal kártyái, mindegyik a téma saját oldalára (`slug`) visz. */
   offerings?: readonly { slug: string; title: string; text: string }[];
-  /** „Kinek ajánlom?” – 4 kártya. */
+  /** „Kinek ajánlom?” – 4 kártya (a két témát összevonó Bankszámla, hitel oldalon 6). */
   audience: readonly { title: string; text: string }[];
   /** „Erre figyeljen a döntés előtt” – 5 pont. */
   watchOut: readonly string[];

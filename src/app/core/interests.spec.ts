@@ -10,7 +10,7 @@ describe('interests', () => {
 
   it('leaves out the name sentence when the name is empty or blank', () => {
     expect(buildCallbackMessage('', 'lakas')).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni a lakásbiztosítással kapcsolatban. Kérem, hívjon vissza.');
-    expect(buildCallbackMessage('   ', 'hitel')).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni a hitellehetőségekkel kapcsolatban. Kérem, hívjon vissza.');
+    expect(buildCallbackMessage('   ', 'hitel')).toBe('Jó napot kívánok! Szeretnék tájékoztatást kérni a lakossági bankszámlával vagy hitellel kapcsolatban. Kérem, hívjon vissza.');
   });
 
   it('uses the trimmed name and the phrase of the chosen interest', () => {

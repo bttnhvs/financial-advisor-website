@@ -75,7 +75,7 @@ Tartalom és fejléc: 1080 px tartalom + oldalsó padding `clamp(20px, 5vw, 64px
 | `/megtakaritas` | `05-…` |
 | `/nyugdij` | `06-…` (adó-visszatérítés kalkulátorral) |
 | `/egeszsegpenztar` | `07-…` |
-| `/hitel` | `08-…` |
+| `/hitel` | `08-…` (kiegészítve a lakossági bankszámlával – Bettina döntése) |
 | `/vallalkozasoknak` | `09-…` |
 | `/tarsashaz-biztositas` | `10-…` |
 | `/vallalati-bankszamla-hitel`, `/vallalati-biztositas`, `/csoportos-balesetbiztositas`, `/biztositasi-szerzodes-audit`, `/adokedvezmeny-allami-tamogatas` | nincs dizájn – a szolgáltatásoldal-sablonnal (Bettina döntése); a szövegek Balázs jóváhagyására várnak |
@@ -101,7 +101,7 @@ Hero (navy, statisztikák: 0 Ft, Kötelezettség nélkül, Több szolgáltató) 
 ### Visszahívás-kérő űrlap
 Mezők: Név, Telefonszám, E-mail, „Milyen terület érdekli?” legördülő lista (nem kötelező; a dizájn chipjei helyett – Bettina döntése), Üzenet, adatkezelési hozzájárulás (kötelező checkbox). A „24 órán belül visszahívom” ígéret nem szerepelhet az oldalon.
 Opciók (id → címke → mondatrész az üzenetben):
-`lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `vallalati-biztositas` Vállalati biztosítás · `csoportos-baleset` Csoportos balesetbiztosítás · `szerzodes-audit` Biztosítási szerződés audit · `tamogatas` Adókedvezmény, állami támogatás · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
+`lakas` Lakásbiztosítás · `auto` Gépjármű-biztosítás · `hitel` Bankszámla, hitel · `nyugdij` Önkéntes nyugdíjpénztár · `egeszseg` Egészségpénztár · `megtakaritas` Megtakarítás · `vallalati` Vállalati bankszámla / hitel · `vallalati-biztositas` Vállalati biztosítás · `csoportos-baleset` Csoportos balesetbiztosítás · `szerzodes-audit` Biztosítási szerződés audit · `tamogatas` Adókedvezmény, állami támogatás · `tarsashaz` Társasház-biztosítás · `egyeb` Egyéb.
 Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék tájékoztatást kérni {phrase} kapcsolatban. Kérem, hívjon vissza.` (név nélkül a „{név} vagyok.” kimarad; alapból nincs kiválasztott terület, ilyenkor a „{phrase} kapcsolatban” rész is kimarad) – a terület és a név változásakor frissül, amíg a felhasználó kézzel át nem írja. A szolgáltatásoldalakról érkezve (query param, pl. `?erdeklodes=lakas`) a megfelelő terület legyen kiválasztva.
 
 ### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)

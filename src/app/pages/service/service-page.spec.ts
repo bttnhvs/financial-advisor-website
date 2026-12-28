@@ -10,10 +10,17 @@ describe('Service content', () => {
     expect(SERVICE_CONTENT.map((s) => s.slug).sort()).toEqual(SERVICES.map((s) => s.path).sort());
   });
 
+  it('uses a different photo on every service page', () => {
+    const photos = SERVICE_CONTENT.map((s) => s.image.src);
+    expect(new Set(photos).size).toBe(photos.length);
+  });
+
   it.each(SERVICE_CONTENT.map((s) => [s.slug, s] as const))('%s follows the template shape', (_slug, s) => {
-    expect(s.audience).toHaveLength(4);
-    expect(s.watchOut).toHaveLength(5);
-    expect(s.faq).toHaveLength(3);
+    // A Bankszámla, hitel oldal két témát fog össze, ezért hosszabb.
+    const [audience, watchOut, faq] = s.slug === 'hitel' ? [6, 7, 5] : [4, 5, 3];
+    expect(s.audience).toHaveLength(audience);
+    expect(s.watchOut).toHaveLength(watchOut);
+    expect(s.faq).toHaveLength(faq);
     expect(s.related).toHaveLength(3);
     expect(s.related).not.toContain(s.slug);
     for (const r of s.related) expect(SERVICE_CONTENT.some((x) => x.slug === r)).toBe(true);

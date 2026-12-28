@@ -133,6 +133,11 @@
   --grid-min: 230px;
 }
 
+.audience--six {
+  --grid-max-cols: 3;
+  gap: 24px; // a legfeljebb 3 oszlop számítása 24 px-es közzel dolgozik (styles.scss)
+}
+
 .audience__card {
   display: flex;
   flex-direction: column;
