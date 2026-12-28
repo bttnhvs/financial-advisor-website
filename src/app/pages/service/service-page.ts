@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTACT } from '../../core/site';
+import { breadcrumbJsonLd, faqJsonLd, useStructuredData } from '../../core/structured-data';
 import { KgfbReminder } from '../../features/kgfb-reminder/kgfb-reminder';
 import { TaxRefundCalculator } from '../../features/tax-refund/tax-refund-calculator';
 import { CtaBand } from '../../shared/cta-band/cta-band';
@@ -48,4 +49,12 @@ export class ServicePage {
 
   protected readonly steps = STEPS;
   protected readonly contact = CONTACT;
+
+  constructor() {
+    useStructuredData('faq', () => faqJsonLd(this.content()?.faq ?? []));
+    useStructuredData('morzsa', () => {
+      const c = this.content();
+      return c ? breadcrumbJsonLd([[c.title, `/${c.slug}`]]) : null;
+    });
+  }
 }

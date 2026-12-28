@@ -17,7 +17,11 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
-  /** Kártyán és meta description-ként is. */
+  /** Rövid cím a keresőnek, a névvel együtt legfeljebb kb. 65 karakter. */
+  seoTitle: string;
+  /** Leírás a keresőnek, legfeljebb 160 karakter. */
+  seoDescription: string;
+  /** A kártyán és a bejegyzés elején. */
   excerpt: string;
   /** ISO dátum (ÉÉÉÉ-HH-NN). */
   date: string;
@@ -36,13 +40,16 @@ const kgfb = RULES.kgfb;
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
     slug: 'nyugdijpenztar-adovisszaterites-ev-vegen',
+    seoTitle: 'Nyugdíjpénztár: adó-visszatérítés év végén',
+    seoDescription:
+      'Mennyit kell befizetni a nyugdíjpénztárba a teljes adó-visszatérítésért, és mire figyeljen az év végén? Rövid, érthető összefoglaló.',
     title: `Nyugdíjpénztár: így kaphat vissza évente akár ${huf(pension.annualCap)}-ot`,
     excerpt:
       'Az önkéntes nyugdíjpénztári befizetés után az állam visszautalja az adója egy részét. Megmutatom, mennyit kell befizetni a teljes összegért, és mire figyeljen az év végén.',
     date: '2026-12-15',
     readingMinutes: 4,
     category: 'Nyugdíj',
-    image: { src: 'images/nyugdij-konzultacio.jpg', alt: 'Pénzügyi terv átbeszélése' },
+    image: { src: 'images/blog-nyugdijpenztar-par.jpg', alt: 'Idősebb pár összeölelkezve egy téli tájban' },
     service: { path: 'nyugdij', label: 'Nyugdíj-előtakarékosság', interest: 'nyugdij' },
     sections: [
       {
@@ -77,13 +84,16 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: 'kgfb-evfordulo-valtas',
+    seoTitle: 'Kötelező biztosítás évfordulója és váltás',
+    seoDescription:
+      'A kötelező biztosítást az évforduló előtt legalább 30 nappal kell felmondani. Mutatom, mikor kell lépnie, és mire figyeljen a váltáskor.',
     title: 'Kötelező biztosítás évfordulója: így válthat időben',
     excerpt:
       'A kötelező gépjármű-felelősségbiztosítást évente egyszer, az évforduló előtt lehet felmondani. Ha lekési a határidőt, egy évig marad a régi díj. Mutatom, mikor kell lépnie.',
     date: '2026-11-24',
     readingMinutes: 3,
     category: 'Gépjármű',
-    image: { src: 'images/gepjarmu-autoszalon.jpg', alt: 'Ügyfelek egy autókereskedésben' },
+    image: { src: 'images/blog-kgfb-csalad-auto.jpg', alt: 'Család utazik együtt egy autóban' },
     service: { path: 'gepjarmu-biztositas', label: 'Gépjármű-biztosítás', interest: 'auto' },
     sections: [
       {
@@ -122,13 +132,16 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: 'alulbiztositas-lakasbiztositas',
+    seoTitle: 'Alulbiztosítás a lakásbiztosításnál',
+    seoDescription:
+      'Ha a lakásbiztosításban szereplő érték régi, kár esetén a biztosító csak arányosan téríthet. Elmondom, hogyan veheti észre, és mit ellenőrizzen.',
     title: 'Alulbiztosítás: amikor a biztosító kevesebbet fizet, mint amennyibe a kár kerül',
     excerpt:
       'Ha a lakásbiztosításban szereplő érték régi, egy kárnál a biztosító csak arányosan téríthet. Elmondom, hogyan veheti észre, és mit érdemes ellenőrizni.',
     date: '2026-10-28',
     readingMinutes: 4,
     category: 'Lakásbiztosítás',
-    image: { src: 'images/lakas-kulcsatadas.jpg', alt: 'Kulcsátadás új otthonban' },
+    image: { src: 'images/blog-alulbiztositas-otthon.jpg', alt: 'Fiatal család a nappalijuk szőnyegén' },
     service: { path: 'lakas-vagyonbiztositas', label: 'Lakás- és vagyonbiztosítás', interest: 'lakas' },
     sections: [
       {
@@ -162,13 +175,16 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: 'egeszsegpenztar-mire-hasznalhato',
+    seoTitle: 'Egészségpénztár: mire használhatja?',
+    seoDescription:
+      'Szemüveg, gyógyszer, magánorvos adókedvezménnyel, akár a családja számára is: mire használható az egészségpénztár, és mire figyeljen.',
     title: 'Egészségpénztár: mire használhatja, és miért éri meg?',
     excerpt:
       'Az egészségpénztárral adókedvezménnyel tehet félre szemüvegre, gyógyszerre vagy magánorvosra – akár a családja számára is. Összefoglalom, mire figyeljen.',
     date: '2026-09-30',
     readingMinutes: 3,
     category: 'Egészségpénztár',
-    image: { src: 'images/egeszsegpenztar-orvos.jpg', alt: 'Orvosi konzultáció' },
+    image: { src: 'images/blog-egeszsegpenztar-patika.jpg', alt: 'Idősebb nő egy patikában, a gyógyszerész segít neki választani' },
     service: { path: 'egeszsegpenztar', label: 'Egészségpénztár', interest: 'egeszseg' },
     sections: [
       {

@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { faqJsonLd, useStructuredData } from '../../core/structured-data';
+import { FAQ } from './home.content';
 import { HomeAbout } from './sections/about';
 import { HomeBusiness } from './sections/business';
 import { HomeContact } from './sections/contact-section';
@@ -42,4 +44,8 @@ import { HomeTestimonials } from './sections/testimonials';
     <app-home-contact />
   `,
 })
-export class HomePage {}
+export class HomePage {
+  constructor() {
+    useStructuredData('faq', () => faqJsonLd(FAQ));
+  }
+}

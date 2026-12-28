@@ -48,7 +48,7 @@ export const LIFE_SITUATIONS: readonly {
     links: [
       { label: 'Életbiztosítás', link: '/elet-balesetbiztositas' },
       { label: 'Megtakarítás', link: '/megtakaritas' },
-      { label: 'Adókedvezmény, állami támogatás', link: '/megtakaritas', fragment: 'figyeljen-cim' },
+      { label: 'Adókedvezmény, állami támogatás', link: '/egeszsegpenztar', fragment: 'figyeljen' },
     ],
   },
   {

@@ -10,7 +10,18 @@
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
-    <!-- Strukturált adat a keresőknek. TODO: pontos cím (streetAddress, postalCode) Balázs megerősítése után. -->
+    <!-- Strukturált adat a keresőknek. TODO: telephone és pontos cím (streetAddress, postalCode), ha Balázs megadta. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://babarczibalazs.hu/#weboldal",
+        "url": "https://babarczibalazs.hu/",
+        "name": "Babarczi Balázs",
+        "inLanguage": "hu",
+        "publisher": { "@id": "https://babarczibalazs.hu/#szolgaltato" }
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -24,7 +35,6 @@
         "url": "https://babarczibalazs.hu/",
         "logo": "https://babarczibalazs.hu/logo.svg",
         "image": "https://babarczibalazs.hu/images/babarczi-balazs-portre-500.webp",
-        "telephone": "+3630xxxxxxx",
         "email": "info@babarczibalazs.hu",
         "address": {
           "@type": "PostalAddress",

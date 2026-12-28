@@ -1,5 +1,5 @@
 // Build után fut (npm run build): az előrenderelt oldalakból sitemap.xml-t készít.
-import { readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const SITE_URL = 'https://babarczibalazs.hu';
@@ -24,14 +24,18 @@ if (!existsSync(root)) {
 }
 
 const legal = new Set(['impresszum', 'adatkezeles', 'panaszkezeles', 'sutik', 'kozvetitoi-tajekoztato']);
-const today = new Date().toISOString().slice(0, 10);
+/** Csak a blogbejegyzéseknél ismert a dátum; a többi oldalnál nem írunk hamis lastmodot. */
+const published = (p) =>
+  readFileSync(join(root, p, 'index.html'), 'utf8').match(/article:published_time" content="([\d-]+)"/)?.[1];
 const urls = collect(root)
   .filter((p) => !EXCLUDE.has(p))
   .sort()
   .map((p) => {
     const loc = p ? `${SITE_URL}/${p}` : `${SITE_URL}/`;
     const priority = p === '' ? '1.0' : legal.has(p) ? '0.3' : '0.8';
-    return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
+    const date = published(p);
+    const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
+    return `  <url><loc>${loc}</loc>${lastmod}<priority>${priority}</priority></url>`;
   });
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;

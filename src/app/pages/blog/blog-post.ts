@@ -2,6 +2,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { formatDateHu } from '../../core/format';
+import { webpImageLoader } from '../../core/image-loader';
+import { blogPostingJsonLd, breadcrumbJsonLd, useStructuredData } from '../../core/structured-data';
 import { CtaBand } from '../../shared/cta-band/cta-band';
 import { BLOG_POSTS, blogPostBySlug } from './blog.content';
 
@@ -266,4 +268,15 @@ export class BlogPostPage {
     return p ? formatDateHu(new Date(`${p.date}T12:00:00`)) : '';
   });
   protected readonly others = computed(() => BLOG_POSTS.filter((p) => p.slug !== this.slug()).slice(0, 3));
+
+  constructor() {
+    useStructuredData('morzsa', () => {
+      const p = this.post();
+      return p ? breadcrumbJsonLd([['Blog', '/blog'], [p.title, `/blog/${p.slug}`]]) : null;
+    });
+    useStructuredData('bejegyzes', () => {
+      const p = this.post();
+      return p ? blogPostingJsonLd({ ...p, imagePath: '/' + webpImageLoader({ src: p.image.src, width: 1200 }) }) : null;
+    });
+  }
 }

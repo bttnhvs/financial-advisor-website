@@ -11,6 +11,30 @@ export const IMAGE_WIDTHS: Readonly<Record<string, readonly number[]>> = {
     400,
     500
   ],
+  "blog-alulbiztositas-otthon": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "blog-egeszsegpenztar-patika": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "blog-kgfb-csalad-auto": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "blog-nyugdijpenztar-par": [
+    400,
+    800,
+    1200,
+    1600
+  ],
   "ceges-bankszamla": [
     400,
     800,

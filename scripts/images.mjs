@@ -26,6 +26,10 @@ for (const file of readdirSync(SRC).sort()) {
   for (const w of unique) {
     await sharp(join(SRC, file)).resize({ width: w }).webp({ quality: QUALITY }).toFile(join(OUT, `${name}-${w}.webp`));
   }
+  // Az oldal saját megosztási képe (core/seo-title-strategy.ts: ogImageUrl) – ugyanaz a 1200 px-es feltétel.
+  if (width >= 1200) {
+    await sharp(join(SRC, file)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(OUT, `og-${name}.jpg`));
+  }
   manifest[name] = unique;
   console.log(`${file}: ${unique.join(', ')} px`);
 }

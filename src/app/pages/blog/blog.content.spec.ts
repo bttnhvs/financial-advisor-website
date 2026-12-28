@@ -1,8 +1,16 @@
+import { SERVICE_CONTENT } from '../service/service.content';
 import { routes } from '../../app.routes';
 import { MAIN_NAV } from '../../core/site';
 import { BLOG_POSTS } from './blog.content';
 
 describe('BLOG_POSTS', () => {
+  it('uses its own photo for every post, not one from the service pages', () => {
+    const photos = BLOG_POSTS.map((p) => p.image.src);
+    expect(new Set(photos).size).toBe(photos.length);
+    const servicePhotos = SERVICE_CONTENT.map((s) => s.image.src);
+    for (const src of photos) expect(servicePhotos).not.toContain(src);
+  });
+
   it('has unique slugs, newest first, and a route for each post', () => {
     const slugs = BLOG_POSTS.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
