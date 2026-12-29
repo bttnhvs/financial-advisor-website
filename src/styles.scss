@@ -155,6 +155,20 @@ button {
   line-height: 1.6;
 }
 
+// Gyorsabb első betöltés mobilon: a képernyőn kívüli szekciókat a böngésző egyelőre nem rendezi el.
+// Csak a betöltés idejére: a ScrollEffects utána (vagy az első érintésre, görgetésre) leveszi (`is-settled`).
+// Horgonyos linknél (:target) nem él, mert a becsült magasságok miatt rossz helyre ugrana az oldal.
+@include bp.mobile {
+  html:not(.is-settled, :has(:target)) :is(
+      main > * > section:not(:first-child),
+      main > * > :not(:first-child) > section,
+      app-footer > footer
+    ) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
 // ---- Gombok és linkek ----
 .btn {
   display: inline-flex;
@@ -289,6 +303,13 @@ button {
   }
 }
 
+// Mobilon a fő kép azonnal látszik (nem halványan indul), csak finoman nagyul: ott ez a leglassabban megjelenő elem.
+@keyframes page-enter-media-mobile {
+  from {
+    transform: scale(0.96);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :is(
     app-service-page :is(.crumbs, .hero__text > *),
@@ -305,6 +326,11 @@ button {
 
   :is(app-service-page .hero__media, app-blog-post .hero__media, app-about-page app-home-about .portrait-wrap) {
     animation: page-enter-media 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+
+    @include bp.mobile {
+      animation-name: page-enter-media-mobile;
+      animation-delay: 0s;
+    }
   }
 
   // egymás után érkeznek (felirat → cím → bevezető → gombok …)

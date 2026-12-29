@@ -97,6 +97,7 @@ export class ScrollEffects {
       if (!win) return;
       this.reduceMotion = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      this.settleSections(win);
       this.listenToScroll(win);
       this.listenToPointer(win);
 
@@ -122,6 +123,38 @@ export class ScrollEffects {
       ?.focus({ preventScroll: true });
   }
 
+  /**
+   * Mobilon betöltéskor a képernyőn kívüli szekciók elrendezése kimarad (styles.scss, `is-settled`).
+   * Itt pótoljuk: üresjáratban egyesével, vagy azonnal, amint a látogató az oldalhoz ér – így a horgonyok pontosak.
+   */
+  private settleSections(win: Window): void {
+    const root = this.document.documentElement;
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel', 'scroll'] as const;
+    const queue = [...this.document.querySelectorAll<HTMLElement>('main section, app-footer > footer')];
+    const pending = new Set(queue);
+    const whenIdle = (fn: () => void) =>
+      'requestIdleCallback' in win ? win.requestIdleCallback(fn, { timeout: 1000 }) : (win as Window).setTimeout(fn, 50);
+
+    const settle = () => {
+      root.classList.add('is-settled');
+      for (const el of queue) el.style.removeProperty('content-visibility');
+      for (const event of events) win.removeEventListener(event, settle, true);
+      pending.clear();
+    };
+    const next = () => {
+      if (root.classList.contains('is-settled')) return;
+      const [el] = pending;
+      if (!el) return settle();
+      pending.delete(el);
+      el.style.setProperty('content-visibility', 'visible');
+      win.requestAnimationFrame(() => whenIdle(next));
+    };
+
+    for (const event of events) win.addEventListener(event, settle, { capture: true, passive: true });
+    this.destroyRef.onDestroy(settle);
+    whenIdle(next);
+  }
+
   private listenToScroll(win: Window): void {
     const root = this.document.documentElement;
     let ticking = false;
@@ -133,15 +166,6 @@ export class ScrollEffects {
       this.progress.set(max > 0 ? Math.min(1, y / max) : 0);
       this.showToTop.set(y > BACK_TO_TOP_AT);
       root.classList.toggle('is-scrolled', y > SCROLLED_AT);
-      // Nagyon gyors görgetésnél (vagy horgonyra ugráskor) egy elem átugorhatja a látómezőt
-      // anélkül, hogy a figyelő jelezne: ami már a képernyő alja fölé került, az is jelenjen meg.
-      const passed = [...this.document.querySelectorAll<HTMLElement>('main .reveal:not(.is-revealed)')].filter(
-        (el) => el.getBoundingClientRect().top < win.innerHeight,
-      );
-      for (const el of passed) {
-        el.classList.add('is-revealed');
-        this.revealObserver?.unobserve(el);
-      }
     };
     const onScroll = () => {
       if (!ticking) {
@@ -156,7 +180,7 @@ export class ScrollEffects {
       win.removeEventListener('scroll', onScroll);
       win.removeEventListener('resize', onScroll);
     });
-    update();
+    onScroll();
   }
 
   /** Egy delegált figyelő: a kártya kapja meg az egér helyét (--mx, --my), a CSS rajzolja a foltot. */
@@ -179,45 +203,48 @@ export class ScrollEffects {
     this.revealObserver?.disconnect();
     if (this.reduceMotion || !('IntersectionObserver' in win)) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
-    );
-    this.revealObserver = observer;
-
-    const viewportBottom = win.innerHeight;
     const candidates = [...this.document.querySelectorAll<HTMLElement>(`main :is(${REVEAL_SELECTOR})`)];
-    // Csak a legbelső jelölt úszik be (a kártyákat tartalmazó blokk helyett maguk a kártyák),
-    // és az sem, aminek saját belépő animációja van (aloldalak teteje).
     const outer = new Set<Element>();
     for (const el of candidates) {
       for (let p = el.parentElement; p && !outer.has(p); p = p.parentElement) outer.add(p);
     }
-    // Előbb minden mérés, csak utána a módosítás: felváltva a böngésző elemenként újraszámolná az elrendezést.
-    const elements = candidates
-      .filter((el) => !outer.has(el) && win.getComputedStyle(el).animationName === 'none')
-      .map((el) => ({ el, top: el.getBoundingClientRect().top, position: positionInRow(el) }));
 
-    for (const { el, top, position } of elements) {
-      if (el.classList.contains('reveal')) {
-        // egy korábbi futás már elrejtette: az új figyelő vegye át, különben láthatatlan maradna
-        if (!el.classList.contains('is-revealed')) observer.observe(el);
-        continue;
-      }
-      // Ami már most látszik (vagy fölöttünk van), azt nem rejtjük el – nincs villanás.
-      if (top < viewportBottom) continue;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Előbb minden mérés, csak utána a módosítás: felváltva elemenként újraszámolódna az elrendezés.
+        const hide: HTMLElement[] = [];
+        const show: { el: HTMLElement; position: number }[] = [];
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          if (el.classList.contains('reveal')) {
+            if (entry.isIntersecting) show.push({ el, position: positionInRow(el) });
+            continue;
+          }
+          // Első jelzés: ami már most látszik (vagy fölöttünk van), azt nem rejtjük el – nincs villanás.
+          // Aminek nincs mérete, az egy még ki nem rajzolt, képernyőn kívüli szekcióban van.
+          const { top, height } = entry.boundingClientRect;
+          const visible = entry.isIntersecting || (height > 0 && top < win.innerHeight);
+          // Aminek saját belépő animációja van (aloldalak teteje), az sem úszik be.
+          if (visible || win.getComputedStyle(el).animationName !== 'none') observer.unobserve(el);
+          else hide.push(el);
+        }
+        for (const el of hide) el.classList.add('reveal');
+        for (const { el, position } of show) {
+          // Egy sorban lévő testvérkártyák balról jobbra, kicsit egymás után érkeznek
+          // (a sorban elfoglalt hely számít, így 3, 4 vagy bármennyi oszlopnál jó a sorrend).
+          el.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 80}ms`);
+          el.classList.add('is-revealed');
+          observer.unobserve(el);
+        }
+      },
+      // A nagy felső margó miatt az is „látszik”, amit gyors görgetéskor vagy horgonyra ugráskor átléptünk.
+      { threshold: 0.08, rootMargin: '100000px 0px -24px 0px' },
+    );
+    this.revealObserver = observer;
 
-      // Egy sorban lévő testvérkártyák balról jobbra, kicsit egymás után érkeznek
-      // (a sorban elfoglalt hely számít, így 3, 4 vagy bármennyi oszlopnál jó a sorrend).
-      el.style.setProperty('--reveal-delay', `${Math.min(position, 5) * 80}ms`);
-      el.classList.add('reveal');
-      observer.observe(el);
+    for (const el of candidates) {
+      // Csak a legbelső jelölt úszik be: a kártyákat tartalmazó blokk helyett maguk a kártyák.
+      if (!outer.has(el) && !el.classList.contains('is-revealed')) observer.observe(el);
     }
   }
 }
