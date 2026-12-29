@@ -41,10 +41,16 @@ function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
+/** A felmondásnak a biztosítási időszak utolsó napját (az évforduló előtti napot) kell ennyi nappal megelőznie. */
+function noticeDeadline(anniversary: Date, noticeDays: number): Date {
+  return addDays(anniversary, -1 - noticeDays);
+}
+
 /**
  * KGFB-évforduló, felmondási határidő és emlékeztető dátuma (CLAUDE.md):
  * - évforduló: a kezdet hónap/napja idén; ha ma vagy korábbi, jövőre;
- * - határidő: évforduló − 30 nap; ha már elmúlt, a következő évfordulóval számol;
+ * - határidő: a biztosítási időszak utolsó napja (az évforduló előtti nap) − 30 nap, mert a törvény ettől számol
+ *   (2009. évi LXII. tv. 7. § (1); január 1-jei kezdetnél december 1.); ha már elmúlt, a következő évfordulóval számol;
  * - emlékeztető: évforduló − 45 nap, de legkorábban ma.
  */
 export function calcKgfbDates(start: Date, today: Date, rules = RULES.kgfb): KgfbDates {
@@ -56,11 +62,11 @@ export function calcKgfbDates(start: Date, today: Date, rules = RULES.kgfb): Kgf
   let anniversary = anniversaryIn(year, start);
   while (anniversary <= notBefore) anniversary = anniversaryIn(++year, start);
 
-  let deadline = addDays(anniversary, -rules.noticeDays);
+  let deadline = noticeDeadline(anniversary, rules.noticeDays);
   const skippedToNextYear = deadline < now;
   if (skippedToNextYear) {
     anniversary = anniversaryIn(++year, start);
-    deadline = addDays(anniversary, -rules.noticeDays);
+    deadline = noticeDeadline(anniversary, rules.noticeDays);
   }
 
   const reminder = addDays(anniversary, -rules.reminderLeadDays);

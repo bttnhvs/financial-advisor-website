@@ -25,7 +25,7 @@ export const RULES = {
 
   /** Kötelező gépjármű-felelősségbiztosítás (KGFB) váltása. */
   kgfb: {
-    /** A felmondásnak legalább ennyi nappal az évforduló előtt be kell érkeznie. */
+    /** A felmondásnak legalább ennyi nappal a biztosítási időszak utolsó napja előtt be kell érkeznie. */
     noticeDays: 30,
     /** Az emlékeztető e-mail ennyi nappal az évforduló előtt megy ki. */
     reminderLeadDays: 45,

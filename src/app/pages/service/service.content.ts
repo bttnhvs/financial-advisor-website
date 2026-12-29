@@ -52,13 +52,13 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     feature: 'kgfb-reminder',
     audience: [
       { title: 'Új vagy használt autót vett', text: 'Az átírással együtt új kötelező biztosítás is kell.' },
-      { title: 'Évfordulója közeleg', text: 'A felmondásnak legalább 30 nappal előtte be kell érkeznie.' },
+      { title: 'Évfordulója közeleg', text: 'A felmondásnak legalább 30 nappal a biztosítási időszak utolsó napja előtt be kell érkeznie.' },
       { title: 'Új autója van', text: 'CASCO-val a saját autója kárai is fedezhetők.' },
       { title: 'Céges autót használ', text: 'Flottás és vállalati megoldásokban is segítek.' },
     ],
     watchOut: [
       'A kötelező gépjármű-felelősségbiztosítás minden üzembentartónak kötelező.',
-      'Váltani a biztosítási évfordulón lehet; a felmondásnak legalább 30 nappal előtte meg kell érkeznie a biztosítóhoz.',
+      'Váltani a biztosítási évfordulón lehet; a felmondásnak legalább 30 nappal a biztosítási időszak utolsó napja előtt meg kell érkeznie a biztosítóhoz.',
       'A CASCO a saját autóban keletkezett károkat is fedezheti.',
       'Érdemes összevetni az önrészt, az asszisztenciát és a csereautó-szolgáltatást.',
       'A bonus-malus besorolás befolyásolja a díjat.',
@@ -66,7 +66,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     faq: [
       {
         q: 'Mikor válthatok kötelezőt?',
-        a: 'A biztosítási évfordulón. A régi szerződés felmondásának legalább 30 nappal előtte meg kell érkeznie a biztosítóhoz.',
+        a: 'A biztosítási évfordulón. A régi szerződés felmondásának legalább 30 nappal a biztosítási időszak utolsó napja előtt meg kell érkeznie a biztosítóhoz – január 1-jén indult szerződésnél december 1-jéig.',
       },
       {
         q: 'Megéri CASCO-t kötni?',
@@ -222,7 +222,7 @@ export const SERVICE_CONTENT: readonly ServiceContent[] = [
     audience: [
       { title: 'Sokat fizet a bankszámlájáért', text: 'Átnézzük a díjakat, és összevetjük más bankok számlacsomagjaival.' },
       { title: 'Új számlát nyitna', text: 'Első saját számla, közös számla vagy bankváltás – megnézzük, melyik illik Önhöz.' },
-      { title: 'Lakást venne', text: 'Megnézzük, mekkora hitelre lehet jogosult, és melyik bank ajánlata a legjobb.' },
+      { title: 'Lakást venne', text: 'Megnézzük, mekkora hitelre lehet jogosult, és melyik bank ajánlata illik Önhöz.' },
       { title: 'Felújítana', text: 'Felújítási hitel vagy támogatás is szóba jöhet.' },
       { title: 'Kiváltaná a régi hitelét', text: 'Egy jobb kamatú hitellel csökkenthető a havi törlesztő.' },
       { title: 'Állami támogatást keres', text: 'Megnézzük, milyen támogatásokra jogosult.' },

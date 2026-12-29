@@ -107,10 +107,10 @@ Az üzenet mező előtöltése: `Jó napot kívánok! {név} vagyok. Szeretnék 
 ### KGFB-évforduló emlékeztető (`/gepjarmu-biztositas#emlekezteto`)
 Bemenet: a jelenlegi kötelező kockázatviselési kezdete (dátum).
 - Következő évforduló = a dátum hónap/nap értéke az aktuális évben; ha ma vagy korábbi, akkor a következő évben.
-- Felmondási határidő = évforduló − 30 nap (eddig kell **beérkeznie** a felmondásnak).
+- Felmondási határidő = a biztosítási időszak utolsó napja (az évforduló előtti nap) − 30 nap, vagyis évforduló − 31 nap (eddig kell **beérkeznie** a felmondásnak; 2009. évi LXII. tv. 7. § (1); január 1-jei kezdetnél december 1.).
 - Ha a határidő már elmúlt, a következő évi évfordulóval számol, és kiírja: „Az idei határidő már lejárt – a következő évfordulóra számoltam.”
 - Emlékeztető dátuma = évforduló − 45 nap (ha az már elmúlt, akkor ma).
-- Kimenet: évforduló, határidő (kiemelve), hátralévő napok, majd név + e-mail + hozzájárulás → `POST /api/kgfb` (a szerver a kezdő dátumból maga is újraszámolja a dátumokat) → megerősítő e-mail → EventBridge Scheduler küldi az emlékeztetőt. Sikeres küldés után zöld „Beállítva!” visszajelzés.
+- Kimenet: évforduló, határidő (kiemelve), hátralévő napok, majd név + e-mail + hozzájárulás → `POST /api/kgfb` (a szerver a kezdő dátumból maga is újraszámolja a dátumokat) → megerősítő e-mail → EventBridge Scheduler küldi az emlékeztetőt. Sikeres küldés után zöld „Már csak egy lépés van hátra…” visszajelzés (a megerősítésig még nincs beállítva); a megerősítő levélben lemondó link is van.
 - Dátumformátum: `toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' })`. Figyelni a február 29-re.
 
 ### Adó-visszatérítés kalkulátor (`/nyugdij#kalkulator`)

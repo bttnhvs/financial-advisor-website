@@ -18,7 +18,7 @@ import { Icon } from '../../../shared/icon/icon';
           } @else {
             <h2 id="kapcsolat-cim" class="h2">Kérjen ingyenes konzultációt</h2>
           }
-          <p class="lead">Írja meg, mi érdekli – visszahívom, és együtt megtaláljuk a legjobb megoldást.</p>
+          <p class="lead">Írja meg, mi érdekli – visszahívom, és együtt megkeressük az Önnek megfelelő megoldást.</p>
 
           <div class="photo">
             <img ngSrc="images/hitel-illusztracio.jpg" alt="Hitel és pénzügyek illusztráció kék háttéren" fill [priority]="asPage()"

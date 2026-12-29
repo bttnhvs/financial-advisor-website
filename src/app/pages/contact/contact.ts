@@ -3,7 +3,7 @@ import { Icon } from '../../shared/icon/icon';
 import { HomeContact } from '../home/sections/contact-section';
 import { HomeFaq } from '../home/sections/faq-section';
 
-export const PROMISES = ['Ingyenes', 'Kötelezettség nélkül', 'Személyesen vagy online', 'Érthető nyelven, apróbetű nélkül'];
+export const PROMISES = ['Ingyenes', 'Kötelezettség nélkül', 'Személyesen vagy online', 'Érthető nyelven'];
 
 /** „Így zajlik az első beszélgetés”. A 30–45 perc Balázs megerősítésére vár (CLAUDE.md – hiányzó adatok). */
 export const FIRST_MEETING: readonly { title: string; text: string }[] = [

@@ -175,10 +175,11 @@ describe('KGFB: kgfb → confirm → ütemezés', () => {
       kind: 'kgfb',
       status: 'pending',
       anniversary: '2027-03-14',
-      deadline: '2027-02-12',
+      deadline: '2027-02-11',
       remindOn: '2027-01-28',
     });
-    expect(deps.mailer.sent[0].text).toContain('2027. február 12.');
+    expect(deps.mailer.sent[0].text).toContain('2027. február 11.');
+    expect(deps.mailer.sent[0].text).toContain(`/leiratkozas?token=${item.token}`); // egyszerű lemondás
     expect(deps.scheduler.schedules.size).toBe(0); // megerősítésig nincs ütemezés
   });
 

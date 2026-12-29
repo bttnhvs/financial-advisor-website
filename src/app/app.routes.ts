@@ -31,7 +31,7 @@ export const routes: Routes = [
     path: 'kapcsolat',
     title: `Kapcsolat – ${TITLE_SUFFIX}`,
     data: {
-      description: 'Kérjen ingyenes konzultációt: írja meg, mi érdekli – visszahívom, és együtt megtaláljuk a legjobb megoldást.',
+      description: 'Kérjen ingyenes konzultációt: írja meg, mi érdekli – visszahívom, és együtt megkeressük az Önnek megfelelő megoldást.',
     },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
   },

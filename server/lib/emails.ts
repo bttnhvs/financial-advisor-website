@@ -29,7 +29,7 @@ export function oneClickUnsubscribeUrl(siteUrl: string, token: string): string {
   return `${siteUrl}/api/unsubscribe?token=${token}`;
 }
 
-const NOT_YOU = `Ha nem Ön adta meg ezt a címet, nincs teendője: ${PENDING_DAYS} napon belül automatikusan töröljük.`;
+const NOT_YOU = `Ha nem Ön adta meg ezt a címet, nincs teendője: a kérés ${PENDING_DAYS} nap után lejár, és utána automatikusan töröljük.`;
 
 export function newsletterConfirmMail(to: string, siteUrl: string, token: string): MailMessage {
   return {
@@ -65,6 +65,9 @@ Az emlékeztető bekapcsolásához nyissa meg ezt a linket:
 
 ${confirmUrl(siteUrl, item.token)}
 
+Ha meggondolta magát, itt bármikor lemondhatja (később is):
+${unsubscribeUrl(siteUrl, item.token)}
+
 ${NOT_YOU}
 
 ${SIGNATURE}
@@ -79,7 +82,7 @@ export function kgfbReminderMail(item: KgfbSubscription, siteUrl: string): MailM
     text: `Kedves ${item.name}!
 
 Ahogy kérte, szólok: ${huDate(item.anniversary)} a kötelező gépjármű-felelősségbiztosítása évfordulója.
-Ha váltani szeretne, a felmondásnak legkésőbb ${huDate(item.deadline)} napig be kell érkeznie a biztosítóhoz.
+Ha váltani szeretne, a felmondásnak legkésőbb eddig a napig be kell érkeznie a biztosítóhoz: ${huDate(item.deadline)}
 
 Szívesen összehasonlítom Önnek több biztosító ajánlatát – díjmentesen, kötelezettség nélkül.
 Kérjen visszahívást: ${siteUrl}/kapcsolat?erdeklodes=auto

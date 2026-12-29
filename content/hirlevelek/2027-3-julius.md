@@ -19,9 +19,9 @@ Külföldön egy baleset vagy egy váratlan kórházi kezelés nagyon sokba ker�
 
 Mentse el a telefonjába a biztosító segélyhívó számát, és baj esetén minél előbb hívja fel. A segélyszolgálat megszervezi az ellátást, és sok esetben a biztosító közvetlenül a kórházzal rendezi a számlát. A kisebb számlákat általában a helyszínen kell kifizetni, ezért ezeket őrizze meg. Indulás előtt nézze meg az összeghatárokat és azt is, mire nem érvényes a biztosítás, például extrém sportokra vagy meglévő betegségre.
 
-3. Iskolakezdés: az egészségpénztárból is fizethető
+3. Iskolakezdés: pénztárból is fizethető lehet
 
-Kevesen tudják, hogy az egészségpénztári megtakarítás beiskolázásra is felhasználható: tanszerre, tankönyvre, sőt a gyermek ruházatára is. A számlát a pénztár szabályai szerint kell kérni, és gyermekenként éves felső határ van. Vásárlás előtt ezért nézze meg a saját pénztára feltételeit.
+Ha a pénztára önsegélyező szolgáltatást is nyújt, a megtakarítás beiskolázásra is felhasználható: tanszerre, tankönyvre, sőt a gyermek ruházatára is, ha a gyermek után családi pótlékra jogosult. A számlát a pénztár szabályai szerint kell kérni, és gyermekenként éves felső határ van. Vásárlás előtt ezért nézze meg a saját pénztára feltételeit.
 
 Ha még nincs egészségpénztára, itt olvashat róla:
 https://babarczibalazs.hu/egeszsegpenztar

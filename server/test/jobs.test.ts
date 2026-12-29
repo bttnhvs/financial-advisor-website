@@ -13,7 +13,7 @@ const kgfb: KgfbSubscription = {
   name: 'Kovács Anna',
   start: '2024-03-14',
   anniversary: '2027-03-14',
-  deadline: '2027-02-12',
+  deadline: '2027-02-11',
   remindOn: '2027-01-28',
   status: 'confirmed',
   createdAt: '2026-12-10T10:00:00.000Z',
@@ -28,7 +28,7 @@ describe('kgfb-send', () => {
     await store.put(kgfb);
     expect(await makeKgfbSend({ config, mailer, store })({ pk: 'kgfb#abc' })).toEqual({ sent: true });
     expect(mailer.sent[0].subject).toBe('Közeleg a kötelező biztosítása évfordulója (2027. március 14.)');
-    expect(mailer.sent[0].text).toContain('legkésőbb 2027. február 12. napig');
+    expect(mailer.sent[0].text).toContain('be kell érkeznie a biztosítóhoz: 2027. február 11.');
     expect(mailer.sent[0].text).toContain('https://babarczibalazs.hu/kapcsolat?erdeklodes=auto');
     expect(store.items.size).toBe(0);
   });

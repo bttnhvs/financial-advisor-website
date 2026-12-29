@@ -87,7 +87,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
           },
           {
             label: 'Hírlevél',
-            value: 'E-mail-cím – a hírlevél küldéséhez, az Ön hozzájárulása alapján, megerősítő e-maillel (double opt-in).',
+            value: 'E-mail-cím – a hírlevél küldéséhez, az Ön hozzájárulása alapján, megerősítő e-maillel (double opt-in). A hozzájárulás igazolásához a feliratkozás és a megerősítés időpontját, valamint az elfogadott szöveg változatát is tárolom; ugyanez érvényes a KGFB-emlékeztetőre.',
           },
           {
             label: 'KGFB-emlékeztető',
@@ -96,7 +96,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
           {
             label: 'Megőrzési idő',
             value:
-              'Visszahívás-kérés: a weboldal nem tárolja, e-mailben érkezik hozzám, és [ ] után törlöm. Hírlevél: a leiratkozásig. KGFB-emlékeztető: az emlékeztető kiküldéséig, utána automatikusan törlődik. Meg nem erősített feliratkozás: 7 nap után automatikusan törlődik.',
+              'Visszahívás-kérés: a weboldal adatbázisban nem tárolja, e-mailben érkezik hozzám, és [ ] után törlöm; a levelezőrendszer átmeneti tárhelyéről a továbbítás után, hiba esetén legfeljebb 7 nap múlva törlődik. Hírlevél: a leiratkozásig. KGFB-emlékeztető: az emlékeztető kiküldéséig, utána automatikusan törlődik. Meg nem erősített feliratkozás: 7 nap után lejár, és ezt követően, jellemzően néhány napon belül automatikusan törlődik.',
           },
           {
             label: 'Látogatottság-mérés',
@@ -106,7 +106,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
           {
             label: 'Visszaélések kiszűrése',
             value:
-              'Az űrlapok túlterhelése elleni védelemhez az IP-cím egyirányúan kódolt (hash) változatát legfeljebb 1 óráig tároljuk.',
+              'Az űrlapok túlterhelése elleni védelemhez az IP-cím egyirányúan kódolt (hash) változatát körülbelül 1 óráig használjuk, ezt követően jellemzően néhány napon belül automatikusan törlődik.',
           },
         ],
       },
@@ -116,7 +116,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
           {
             label: 'Amazon Web Services EMEA SARL',
             value:
-              'Tárhely, e-mailek küldése és fogadása, a feliratkozások tárolása. Az adatok az Európai Unióban (Frankfurt) vannak. [Székhely: Luxemburg – ellenőrizendő; adatfeldolgozói feltételek linkje]',
+              'Tárhely, e-mailek küldése és fogadása, a feliratkozások tárolása. Az adatokat az Európai Unióban (Frankfurt) tároljuk. [Székhely: Luxemburg – ellenőrizendő; adatfeldolgozói feltételek linkje]',
           },
           { label: 'Google (Gmail)', value: 'Az info@ címre érkező levelek az én Gmail-postafiókomba kerülnek. [ellenőrizendő]' },
           {
@@ -142,7 +142,7 @@ export const LEGAL_CONTENT: Record<string, LegalContent> = {
       {
         title: 'Jogorvoslat',
         paragraphs: [
-          `Kérését a ${CONTACT.email} címen jelezheti, és legfeljebb egy hónapon belül válaszolok.`,
+          `Kérését az ${CONTACT.email} címen jelezheti, és legfeljebb egy hónapon belül válaszolok.`,
           'Panaszával a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH) fordulhat, vagy bírósághoz is fordulhat.',
         ],
         rows: [{ label: 'NAIH', value: 'naih.hu', href: 'https://naih.hu' }],

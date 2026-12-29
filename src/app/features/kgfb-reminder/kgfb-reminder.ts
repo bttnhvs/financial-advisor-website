@@ -55,10 +55,10 @@ export class KgfbReminder {
   });
 
   protected readonly intro = {
-    lead: `A kötelező biztosítást az évfordulón lehet váltani, de a felmondásnak legalább ${RULES.kgfb.noticeDays} nappal előtte meg kell érkeznie a biztosítóhoz. Sokan ezért maradnak le róla. Adja meg a szerződése kezdetét, és kiszámolom a határidőt.`,
+    lead: `A kötelező biztosítást az évfordulón lehet váltani, de a felmondásnak legalább ${RULES.kgfb.noticeDays} nappal a biztosítási időszak utolsó napja előtt meg kell érkeznie a biztosítóhoz. Sokan ezért maradnak le róla. Adja meg a szerződése kezdetét, és kiszámolom a határidőt.`,
     points: [
       `${RULES.kgfb.reminderLeadDays} nappal az évforduló előtt e-mailben szólok`,
-      'Addigra több biztosító ajánlatát összehasonlítom',
+      'Kérésére több biztosító ajánlatát is összehasonlítom',
       'Ha marad a régi, az is rendben – nincs kötelezettség',
     ],
   };

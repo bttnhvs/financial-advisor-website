@@ -82,7 +82,7 @@ export const PRIVATE_SERVICES: readonly {
     image: 'images/lakas-kulcsatadas.jpg',
     alt: 'Kulcsátadás új otthonban',
     title: 'Lakás- és gépjármű-biztosítás',
-    text: 'Lakásbiztosítás, kötelező (KGFB) és CASCO – a legjobb ajánlatok összehasonlítva.',
+    text: 'Lakásbiztosítás, kötelező (KGFB) és CASCO – több biztosító ajánlatát összehasonlítva.',
     links: [
       { label: 'Lakás', link: '/lakas-vagyonbiztositas' },
       { label: 'Gépjármű', link: '/gepjarmu-biztositas' },
@@ -92,7 +92,7 @@ export const PRIVATE_SERVICES: readonly {
     image: 'images/megtakaritas-malacpersely.jpg',
     alt: 'Malacpersely érmékkel',
     title: 'Megtakarítások',
-    text: 'Rendszeres és egyszeri megtakarítás, gyermekjövő, vagyonépítés – adókedvezményekkel.',
+    text: 'Rendszeres és egyszeri megtakarítás, gyermekjövő, vagyonépítés – egyes nyugdíjcélú formáknál adó-visszatérítéssel.',
     links: [{ label: 'Részletek', link: '/megtakaritas' }],
   },
   {
@@ -128,7 +128,7 @@ export const PRIVATE_SERVICES: readonly {
 export const BUSINESS_ITEMS: readonly { title: string; text: string; link: string }[] = [
   {
     title: 'Vállalati bankszámlák',
-    text: 'A cég méretéhez illő számlacsomag, kedvező díjakkal.',
+    text: 'A cég méretéhez illő számlacsomag, a forgalmához illő díjakkal.',
     link: '/vallalati-bankszamla-hitel',
   },
   {
@@ -150,7 +150,7 @@ export const BUSINESS_ITEMS: readonly { title: string; text: string; link: strin
 
 export const ABOUT = {
   title: 'Babarczi Balázs vagyok, pénzügyi tanácsadó',
-  text: 'Segítek magánszemélyeknek és vállalkozásoknak eligazodni a biztosítások, megtakarítások és hitelek világában. Több szolgáltató ajánlatát hasonlítom össze, így mindig azt javaslom, ami valóban az Ön helyzetéhez illik.',
+  text: 'Segítek magánszemélyeknek és vállalkozásoknak eligazodni a biztosítások, megtakarítások és hitelek világában. Több szolgáltató ajánlatát hasonlítom össze, hogy az Ön helyzetéhez illő megoldást javasolhassam.',
   bullets: ['Több szolgáltató ajánlata', 'Érthető magyarázat', 'Hosszú távú kapcsolat'],
   awards: [
     { icon: 'graduation', title: 'Biztosítási ügynöki, brókeri tevékenység', meta: 'Magyar Nemzeti Bank · 2023' },
@@ -219,7 +219,7 @@ export const SEASONAL: readonly { tag: string; title: string; text: string; cta?
   {
     tag: 'Évforduló előtt',
     title: 'Kötelező biztosítás váltása',
-    text: 'A kötelezőt az évfordulón lehet váltani, de a felmondásnak legalább 30 nappal előtte be kell érkeznie. Szóljon időben, és összehasonlítom az ajánlatokat.',
+    text: 'A kötelezőt az évfordulón lehet váltani, de a felmondásnak legalább 30 nappal a biztosítási időszak utolsó napja előtt be kell érkeznie. Szóljon időben, és összehasonlítom az ajánlatokat.',
     cta: { label: 'Évforduló-emlékeztető beállítása', link: '/gepjarmu-biztositas', fragment: 'emlekezteto' },
   },
   {
@@ -246,7 +246,7 @@ export const FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: 'Mikor válthatok kötelező biztosítást?',
-    a: 'A biztosítási évfordulón. A régi szerződés felmondásának legalább 30 nappal az évforduló előtt meg kell érkeznie a biztosítóhoz.',
+    a: 'A biztosítási évfordulón. A régi szerződés felmondásának legalább 30 nappal a biztosítási időszak utolsó napja előtt meg kell érkeznie a biztosítóhoz – január 1-jén indult szerződésnél december 1-jéig.',
   },
   {
     q: 'Személyesen vagy online is lehet egyeztetni?',

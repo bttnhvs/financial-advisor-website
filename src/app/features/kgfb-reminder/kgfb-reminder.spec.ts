@@ -63,7 +63,7 @@ describe('KgfbReminder', () => {
     expect(subscribe).toHaveBeenCalledWith(
       { name: 'Kovács Anna', email: 'anna@pelda.hu', start: '2020-03-14', honeypot: '' },
     );
-    expect(el.querySelector('.success')?.textContent).toContain('Beállítva!');
+    expect(el.querySelector('.success')?.textContent).toContain('Már csak egy lépés van hátra');
     expect(el.querySelector('#kgfb-nev')).toBeNull();
   });
 });

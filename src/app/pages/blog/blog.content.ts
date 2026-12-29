@@ -54,7 +54,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          'Sokan fizetnek nyugdíjpénztárba, de csak kevesen használják ki teljesen az adó-visszatérítést. Pedig ez az egyik legbiztosabb „hozam”: a befizetés egy részét az állam az Ön pénztári számlájára utalja vissza.',
+          'Ha nyugdíjpénztárba fizet, érdemes figyelnie az adó-visszatérítésre is: a befizetés egy részét az állam az Ön pénztári számlájára utalhatja vissza.',
         ],
       },
       {
@@ -86,10 +86,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: 'kgfb-evfordulo-valtas',
     seoTitle: 'Kötelező biztosítás évfordulója és váltás',
     seoDescription:
-      'A kötelező biztosítást az évforduló előtt legalább 30 nappal kell felmondani. Mutatom, mikor kell lépnie, és mire figyeljen a váltáskor.',
+      'A kötelező biztosítás felmondásának legalább 30 nappal az időszak utolsó napja előtt be kell érkeznie. Mutatom, mikor lépjen, és mire figyeljen.',
     title: 'Kötelező biztosítás évfordulója: így válthat időben',
     excerpt:
-      'A kötelező gépjármű-felelősségbiztosítást évente egyszer, az évforduló előtt lehet felmondani. Ha lekési a határidőt, egy évig marad a régi díj. Mutatom, mikor kell lépnie.',
+      'A kötelező gépjármű-felelősségbiztosítást évente egyszer, az évforduló előtt lehet felmondani. Ha lekési a határidőt, a szerződése a következő évre közölt díjjal folytatódik. Mutatom, mikor kell lépnie.',
     date: '2026-11-24',
     readingMinutes: 3,
     category: 'Gépjármű',
@@ -98,20 +98,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          'A kötelező biztosítás díja évről évre változhat, és gyakran előfordul, hogy egy másik biztosító kedvezőbb ajánlatot ad ugyanarra az autóra. Váltani azonban csak évente egyszer lehet, és a határidő szigorú.',
+          'A kötelező biztosítás díja évről évre változhat, és gyakran előfordul, hogy egy másik biztosító kedvezőbb ajánlatot ad ugyanarra az autóra. Váltani azonban általában csak évente egyszer lehet, és a határidő szigorú.',
         ],
       },
       {
         heading: 'Mikor van az évforduló?',
         paragraphs: [
-          'Az évforduló a szerződés kockázatviselésének kezdőnapja – vagyis az a nap, amelytől a mostani biztosítása él. Ez nem mindig január 1., és nem is feltétlenül az autó vásárlásának napja. A kötvényén vagy a díjértesítőn megtalálja.',
+          'Az évforduló a szerződés kockázatviselésének kezdetéhez igazodik – vagyis ahhoz a naphoz, amelytől a mostani biztosítása él. Ha például március 14-én indult, a biztosítási időszak utolsó napja március 13., és az új szerződés március 14-én indulhat. Ez nem mindig január 1., és nem is feltétlenül az autó vásárlásának napja. A kötvényén vagy a díjértesítőn megtalálja.',
         ],
       },
       {
         heading: 'Meddig kell felmondani?',
         paragraphs: [
-          `A felmondásnak legalább ${kgfb.noticeDays} nappal az évforduló előtt be kell érkeznie a biztosítóhoz. Nem az elküldés napja számít, hanem a beérkezésé – ezért érdemes néhány nap tartalékkal számolni.`,
-          'Ha lekési, a szerződés a régi biztosítónál folytatódik a következő évfordulóig.',
+          `A felmondásnak legalább ${kgfb.noticeDays} nappal a biztosítási időszak utolsó napja előtt be kell érkeznie a biztosítóhoz. Ha a szerződés január 1-jén indult, ez december 1. Nem az elküldés napja számít, hanem a beérkezésé – ezért érdemes néhány nap tartalékkal számolni.`,
+          'Ha lekési, a szerződés a régi biztosítónál folytatódik a következő évfordulóig, a következő évre közölt díjjal.',
         ],
       },
       {

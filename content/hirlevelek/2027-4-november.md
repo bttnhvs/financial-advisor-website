@@ -20,7 +20,7 @@ https://babarczibalazs.hu/nyugdij#kalkulator
 
 2. Január 1. a kötelezője évfordulója?
 
-Sok autó kötelező biztosítása január 1-jén fordul. Ha váltana, a felmondásnak legalább 30 nappal az évforduló előtt, vagyis már december legelején ott kell lennie a biztosítónál. Más évfordulónál is ugyanez a 30 nap érvényes.
+Sok autó kötelező biztosítása január 1-jén fordul. Ha váltana, a felmondásnak legkésőbb december 1-jén ott kell lennie a biztosítónál. Más évfordulónál is a biztosítási időszak utolsó napja előtt legalább 30 nappal kell beérkeznie.
 
 Nem tudja fejben tartani a dátumot? Állítson be ingyenes emlékeztetőt, és 45 nappal az évforduló előtt e-mailt kap:
 https://babarczibalazs.hu/gepjarmu-biztositas#emlekezteto
